@@ -1,0 +1,98 @@
+// Mitarbeitende anlegen, ändern, sperren und entsperren. Nur für Manager und Inhaber.
+import { adminClient, getCaller, HttpError, isManagerCaller, isOwnerCaller, json, serve } from '../_shared/http.ts';
+import { ensureAuthUser, setActive, setDepartments } from '../_shared/employees.ts';
+import { normalizePhone } from '../_shared/phone.ts';
+
+type EmployeeInput = {
+  first_name: string;
+  last_name?: string;
+  phone: string;
+  email?: string | null;
+  role?: 'employee' | 'manager' | 'owner';
+  language?: 'de' | 'en' | 'ar';
+  department_ids?: string[];
+};
+
+function clean(input: EmployeeInput) {
+  const first_name = (input.first_name ?? '').trim();
+  if (!first_name) throw new HttpError(400, 'first_name_required');
+  const phone = normalizePhone(input.phone ?? '');
+  if (!phone) throw new HttpError(400, 'phone_invalid');
+  const email = (input.email ?? '').trim() || null;
+  const role = input.role ?? 'employee';
+  if (!['employee', 'manager', 'owner'].includes(role)) throw new HttpError(400, 'role_invalid');
+  const language = input.language ?? 'de';
+  if (!['de', 'en', 'ar'].includes(language)) throw new HttpError(400, 'language_invalid');
+  return { first_name, last_name: (input.last_name ?? '').trim(), phone, email, role, language };
+}
+
+serve(async (req) => {
+  const admin = adminClient();
+  const caller = await getCaller(req, admin);
+  if (!isManagerCaller(caller)) throw new HttpError(403, 'not_allowed');
+
+  const body = await req.json();
+  const action: string = body.action;
+
+  if (action === 'create') {
+    const data = clean(body.employee);
+    if (data.role === 'owner' && !isOwnerCaller(caller)) throw new HttpError(403, 'owner_only');
+
+    const { data: existing } = await admin.from('employees').select('id').eq('phone', data.phone).maybeSingle();
+    if (existing) throw new HttpError(409, 'phone_exists');
+
+    const user_id = await ensureAuthUser(admin, data.phone);
+    const { data: emp, error } = await admin
+      .from('employees')
+      .insert({ ...data, user_id })
+      .select('id')
+      .single();
+    if (error) throw error;
+    await setDepartments(admin, emp.id, body.employee.department_ids ?? []);
+    return json({ id: emp.id });
+  }
+
+  if (action === 'update') {
+    const id: string = body.id;
+    const data = clean(body.employee);
+    const { data: current, error: curErr } = await admin
+      .from('employees')
+      .select('id, role, phone, user_id')
+      .eq('id', id)
+      .single();
+    if (curErr) throw new HttpError(404, 'not_found');
+    if ((current.role === 'owner' || data.role === 'owner') && !isOwnerCaller(caller)) {
+      throw new HttpError(403, 'owner_only');
+    }
+    if (!('service' in caller) && caller.employeeId === id && data.role !== current.role) {
+      throw new HttpError(400, 'cannot_change_own_role');
+    }
+
+    if (data.phone !== current.phone) {
+      const { data: clash } = await admin.from('employees').select('id').eq('phone', data.phone).maybeSingle();
+      if (clash) throw new HttpError(409, 'phone_exists');
+      if (current.user_id) {
+        const { error } = await admin.auth.admin.updateUserById(current.user_id, { phone: data.phone, phone_confirm: true });
+        if (error) throw new HttpError(400, `auth_update_failed: ${error.message}`);
+      }
+    }
+
+    const { error } = await admin.from('employees').update(data).eq('id', id);
+    if (error) throw error;
+    await setDepartments(admin, id, body.employee.department_ids ?? []);
+    return json({ id });
+  }
+
+  if (action === 'set_active') {
+    const id: string = body.id;
+    const active = Boolean(body.active);
+    const { data: target } = await admin.from('employees').select('role').eq('id', id).single();
+    if (!target) throw new HttpError(404, 'not_found');
+    if (target.role === 'owner' && !isOwnerCaller(caller)) throw new HttpError(403, 'owner_only');
+    if (!('service' in caller) && caller.employeeId === id) throw new HttpError(400, 'cannot_block_self');
+    await setActive(admin, id, active);
+    return json({ id, active });
+  }
+
+  throw new HttpError(400, 'unknown_action');
+});

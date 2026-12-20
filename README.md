@@ -1,0 +1,57 @@
+# Rundai.Team
+
+Team-App des Bodenmaiser Hof (ersetzt Connecteam). Installierbare Web-App (PWA) mit React und Supabase.
+
+**Für die Betreuung ohne Technikkenntnisse:** siehe [docs/ANLEITUNG.md](docs/ANLEITUNG.md).
+
+## Stand: Stufe 1 (Grundgerüst)
+
+- Anmeldung per SMS-Code (Supabase Phone Auth, keine Selbstregistrierung)
+- Mitarbeitende, Abteilungen (mehrfach möglich), Rollen (`employee`, `manager`, `owner`), Sperren
+- Import der Mitarbeiterliste aus Connecteam (Vorschau und Übernahme)
+- Web Push mit selbst einstellbaren Ruhezeiten (Zeitzone Europe/Berlin)
+- Oberfläche in Deutsch, Englisch und Arabisch (RTL), Gestaltung nach CI
+- Chat, Aufgaben und Schulungen als Platzhalter für die nächsten Stufen
+
+## Aufbau
+
+```
+src/                     App (React, Vite, vite-plugin-pwa)
+  sw.ts                  Service Worker: Offline-Start, Push-Anzeige
+  i18n/                  Texte de/en/ar (en und ar sind gegen de typgeprüft)
+  pages/                 Login, Einrichtung, Profil, Verwaltung
+supabase/
+  migrations/            Datenbank mit Zugriffsregeln (RLS)
+  functions/
+    admin-employees/     Mitarbeitende anlegen, ändern, sperren (Manager/Inhaber)
+    import-connecteam/   Import aus Connecteam (Inhaber)
+    send-push/           Push senden, beachtet Ruhezeiten
+    _shared/             gemeinsamer Code (Telefonnummern, Ruhezeiten) – auch von der App genutzt
+docs/ANLEITUNG.md        Anleitung für die Betreuung
+```
+
+## Entwickeln
+
+```bash
+npm install
+cp .env.example .env     # Werte eintragen
+npm run dev
+npm test                 # Tests für Telefonnummern und Ruhezeiten
+npm run build
+```
+
+## Einrichten auf Supabase
+
+```bash
+npx supabase link --project-ref <ref>
+npx supabase db push
+npx web-push generate-vapid-keys            # einmalig
+npx supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:...
+npx supabase secrets set CONNECTEAM_API_KEY=...          # nur für den Import
+npx supabase functions deploy admin-employees import-connecteam send-push
+```
+
+Im Dashboard: Phone-Provider (SMS-Dienst) aktivieren und „Allow new users to sign up“ ausschalten.
+Die erste Inhaberin wird mit dem Service-Schlüssel über `admin-employees` (`action: create`, `role: owner`) angelegt.
+
+Optionales Secret `CONNECTEAM_DEPARTMENT_FIELD`: Name des Connecteam-Auswahlfelds für Abteilungen, falls es nicht „Abteilung“ oder „Department“ heißt.

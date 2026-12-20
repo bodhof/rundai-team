@@ -1,0 +1,19 @@
+# Einstellungen für die Supabase-Kommandozeile (nur für die Einrichtung nötig).
+project_id = "rundai-team"
+
+[auth]
+# Neue Nummern dürfen sich nicht selbst registrieren. Nur in der App angelegte Personen können sich anmelden.
+enable_signup = false
+
+[auth.sms]
+enable_signup = false
+enable_confirmations = false
+
+[functions.admin-employees]
+verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
+
+[functions.import-connecteam]
+verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
+
+[functions.send-push]
+verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
