@@ -13,7 +13,7 @@ precacheAndRoute(self.__WB_MANIFEST);
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
 
 self.addEventListener('push', (event) => {
-  let data: { title?: string; body?: string; url?: string } = {};
+  let data: { title?: string; body?: string; url?: string; tag?: string } = {};
   try {
     data = event.data?.json() ?? {};
   } catch {
@@ -25,6 +25,7 @@ self.addEventListener('push', (event) => {
       icon: '/icons/icon-192.png',
       badge: '/icons/badge-96.png',
       data: { url: data.url || '/' },
+      ...(data.tag ? { tag: data.tag, renotify: true } : {}),
     }),
   );
 });

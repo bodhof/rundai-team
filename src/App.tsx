@@ -4,7 +4,12 @@ import { useAuth } from './lib/auth';
 import { Layout } from './components/Layout';
 import { Login } from './pages/Login';
 import { Setup } from './pages/Setup';
-import { Soon } from './pages/Soon';
+import { ChatList } from './pages/chat/ChatList';
+import { ChatRoom } from './pages/chat/ChatRoom';
+import { Tasks } from './pages/tasks/Tasks';
+import { TrainingList } from './pages/training/TrainingList';
+import { CourseView } from './pages/training/CourseView';
+import { UnreadProvider } from './lib/unread';
 import { Profile } from './pages/Profile';
 import { Admin } from './pages/admin/Admin';
 
@@ -31,15 +36,20 @@ export function App() {
   if (!employee.onboarded_at) return <Setup />;
 
   return (
+    <UnreadProvider>
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/chat" element={<Soon module="chat" />} />
-        <Route path="/aufgaben" element={<Soon module="tasks" />} />
-        <Route path="/schulungen" element={<Soon module="training" />} />
+        <Route path="/chat" element={<ChatList />} />
+        <Route path="/chat/:id" element={<ChatRoom />} />
+        <Route path="/aufgaben" element={<Tasks />} />
+        <Route path="/aufgaben/:key" element={<Tasks />} />
+        <Route path="/schulungen" element={<TrainingList />} />
+        <Route path="/schulungen/:id" element={<CourseView />} />
         <Route path="/profil" element={<Profile />} />
         <Route path="/verwaltung/*" element={<Admin />} />
         <Route path="*" element={<Navigate to="/chat" replace />} />
       </Route>
     </Routes>
+    </UnreadProvider>
   );
 }

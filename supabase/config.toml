@@ -16,3 +16,9 @@ verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
 
 [functions.send-push]
 verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
+
+[functions.notify]
+verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
+
+[functions.translate]
+verify_jwt = false  # Die Funktion prüft die Anmeldung selbst

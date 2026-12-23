@@ -4,14 +4,17 @@ Team-App des Bodenmaiser Hof (ersetzt Connecteam). Installierbare Web-App (PWA) 
 
 **Für die Betreuung ohne Technikkenntnisse:** siehe [docs/ANLEITUNG.md](docs/ANLEITUNG.md).
 
-## Stand: Stufe 1 (Grundgerüst)
+## Stand
 
 - Anmeldung per SMS-Code (Supabase Phone Auth, keine Selbstregistrierung)
 - Mitarbeitende, Abteilungen (mehrfach möglich), Rollen (`employee`, `manager`, `owner`), Sperren
 - Import der Mitarbeiterliste aus Connecteam (Vorschau und Übernahme)
 - Web Push mit selbst einstellbaren Ruhezeiten (Zeitzone Europe/Berlin)
 - Oberfläche in Deutsch, Englisch und Arabisch (RTL), Gestaltung nach CI
-- Chat, Aufgaben und Schulungen als Platzhalter für die nächsten Stufen
+- Chat (Abteilungen automatisch, Gruppen, Einzelchats, Ankündigungen, Fotos, Dateien, Sprachnachrichten, Lesebestätigung, Echtzeit)
+- Aufgaben im Stil von Microsoft To Do (Mein Tag, Listen, Schritte, Wiederholung, Zuweisung, Foto-Nachweis)
+- Schulungen (Lektionen mit PDF/Bild/Video, Quiz serverseitig ausgewertet, Zuweisung, Fristen, Fortschritt)
+- Automatische Übersetzung über DeepL (Secret `DEEPL_API_KEY`, Zwischenspeicher in `translation_cache`)
 
 ## Aufbau
 
@@ -25,7 +28,9 @@ supabase/
   functions/
     admin-employees/     Mitarbeitende anlegen, ändern, sperren (Manager/Inhaber)
     import-connecteam/   Import aus Connecteam (Inhaber)
-    send-push/           Push senden, beachtet Ruhezeiten
+    send-push/           Push senden (Test, Ankündigung), beachtet Ruhezeiten
+    notify/              Benachrichtigung zu neuer Nachricht, Aufgabe, Schulung
+    translate/           Übersetzung mit DeepL und Zwischenspeicher
     _shared/             gemeinsamer Code (Telefonnummern, Ruhezeiten) – auch von der App genutzt
 docs/ANLEITUNG.md        Anleitung für die Betreuung
 ```

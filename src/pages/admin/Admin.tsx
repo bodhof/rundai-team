@@ -4,6 +4,9 @@ import { useAuth } from '../../lib/auth';
 import { Employees } from './Employees';
 import { Departments } from './Departments';
 import { Import } from './Import';
+import { ChatGroups } from './ChatGroups';
+import { Courses } from './Courses';
+import { CourseEditor } from './CourseEditor';
 
 export function Admin() {
   const { t } = useTranslation();
@@ -12,24 +15,24 @@ export function Admin() {
 
   const tab = ({ isActive }: { isActive: boolean }) => (isActive ? 'on' : '');
   return (
-    <>
+    <div className="admin">
       <h1>{t('admin.title')}</h1>
-      <nav className="segmented">
-        <NavLink to="mitarbeitende" className={tab} style={segStyle}>{t('admin.employees')}</NavLink>
-        <NavLink to="abteilungen" className={tab} style={segStyle}>{t('admin.departments')}</NavLink>
-        {isOwner && <NavLink to="import" className={tab} style={segStyle}>{t('admin.import')}</NavLink>}
+      <nav className="tabs">
+        <NavLink to="mitarbeitende" className={tab}>{t('admin.employees')}</NavLink>
+        <NavLink to="abteilungen" className={tab}>{t('admin.departments')}</NavLink>
+        <NavLink to="gruppen" className={tab}>{t('admin.groups')}</NavLink>
+        <NavLink to="schulungen" className={tab}>{t('nav.training')}</NavLink>
+        {isOwner && <NavLink to="import" className={tab}>{t('admin.import')}</NavLink>}
       </nav>
       <Routes>
         <Route path="mitarbeitende" element={<Employees />} />
         <Route path="abteilungen" element={<Departments />} />
+        <Route path="gruppen" element={<ChatGroups />} />
+        <Route path="schulungen" element={<Courses />} />
+        <Route path="schulungen/:id" element={<CourseEditor />} />
         <Route path="import" element={<Import />} />
         <Route path="*" element={<Navigate to="mitarbeitende" replace />} />
       </Routes>
-    </>
+    </div>
   );
 }
-
-const segStyle: React.CSSProperties = {
-  flex: 1, minHeight: 44, borderRadius: 9, display: 'grid', placeItems: 'center',
-  textDecoration: 'none', color: 'inherit', fontWeight: 500,
-};

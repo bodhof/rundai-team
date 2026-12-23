@@ -2,17 +2,34 @@
 
 Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten musst und wie du sie im Alltag betreust. Du musst nichts programmieren.
 
-## Was die App in Stufe 1 kann
+## Was die App kann
 
 - **Anmelden per SMS-Code.** Mitarbeitende geben ihre Handynummer ein und bekommen einen 6-stelligen Code. Danach bleiben sie angemeldet. Nur Nummern, die in der Verwaltung eingetragen sind, können sich anmelden.
-- **Einrichtung beim ersten Start.** Die App fragt nach der Sprache (Deutsch, Englisch, Arabisch), erklärt passend zum Handy, wie man sie auf den Home-Bildschirm legt, und fragt nach der Erlaubnis für Benachrichtigungen.
-- **Profil.** Jede Person sieht ihre Daten, wählt die Sprache, schaltet Benachrichtigungen ein oder aus und stellt eigene Ruhezeiten ein (zum Beispiel 21:00 bis 07:00 Uhr). In der Ruhezeit bleibt das Handy still.
-- **Verwaltung** (nur Manager und Inhaber):
-  - Mitarbeitende anlegen, ändern, sperren und wieder entsperren. Gesperrte Personen können sich sofort nicht mehr anmelden, ihre Daten bleiben erhalten.
-  - Abteilungen anlegen, umbenennen, löschen. Eine Person kann mehreren Abteilungen angehören.
-  - Rollen vergeben: Mitarbeiter/in, Manager/in, Inhaber/in. Nur Inhaber/innen können andere zu Inhaber/innen machen.
-  - **Import aus Connecteam** (nur Inhaber/innen): zuerst eine Vorschau, dann ein Knopf zum Übernehmen.
-- **Chat, Aufgaben und Schulungen** sind schon im Menü zu sehen und zeigen „Kommt bald“. Sie folgen in den nächsten Stufen.
+- **Einrichtung beim ersten Start.** Sprache wählen (Deutsch, Englisch, Arabisch), App auf den Home-Bildschirm legen, Benachrichtigungen erlauben.
+- **Chat.**
+  - Jede Abteilung hat automatisch ihren Gruppenchat. Wer einer Abteilung zugeordnet wird, ist sofort drin.
+  - Der Kanal „Ankündigungen“ erreicht alle. Dort schreiben nur Manager.
+  - Einzelchats mit jeder Kollegin und jedem Kollegen („Neuer Chat“).
+  - Fotos, PDF-Dateien und Sprachnachrichten (Mikrofon-Knopf).
+  - Antippen einer eigenen Nachricht zeigt, wer sie gelesen hat. Manager sehen das bei allen Nachrichten.
+  - Jeder Chat lässt sich einzeln stummschalten (Chat-Namen oben antippen).
+- **Aufgaben wie in Microsoft To Do.**
+  - „Mein Tag“, „Wichtig“, „Geplant“ und „Mir zugewiesen“ als feste Ansichten.
+  - Eigene Listen für jede Person, dazu geteilte Listen, die Manager für eine Abteilung oder ausgewählte Personen anlegen.
+  - Jede Aufgabe kann Schritte, eine Fälligkeit, eine Notiz und eine Wiederholung haben (täglich, werktags, wöchentlich, monatlich). Beim Abhaken einer wiederkehrenden Aufgabe entsteht automatisch die nächste.
+  - Manager können Aufgaben zuweisen und ein Foto als Nachweis verlangen. Die Person wird per Benachrichtigung informiert.
+- **Schulungen.**
+  - Manager legen unter Verwaltung → Schulungen Kurse an: Lektionen mit Text und je einer Datei (PDF, Bild oder Video) oder einem Videolink.
+  - Am Ende ein Quiz mit Auswahlfragen. Die richtigen Antworten sieht nur die Verwaltung.
+  - Zuweisung an Abteilungen oder einzelne Personen, auf Wunsch mit Frist. Beim Veröffentlichen werden alle benachrichtigt, später lässt sich eine Erinnerung an alle Offenen schicken.
+  - Unter „Fortschritt“ steht, wer wie weit ist und wer abgeschlossen hat.
+- **Automatische Übersetzung.** Chatnachrichten, Aufgaben und Schulungsinhalte erscheinen in der Sprache der lesenden Person. Ein Tipp auf „Übersetzt · Original“ zeigt den Originaltext. Das funktioniert, sobald der DeepL-Schlüssel hinterlegt ist (siehe unten).
+- **Verwaltung** (Manager und Inhaber), am Computer mit Seitenmenü:
+  - Mitarbeitende anlegen, ändern, sperren und entsperren.
+  - Abteilungen pflegen, Chat-Gruppen und Ankündigungskanäle anlegen.
+  - Schulungen erstellen, zuweisen und auswerten.
+  - Import aus Connecteam (nur Inhaber/innen).
+- **Profil.** Sprache, Benachrichtigungen und eigene Ruhezeiten, in denen das Handy still bleibt.
 
 ## Die Bausteine
 
@@ -43,6 +60,14 @@ Diese Schritte erledigen wir gemeinsam. Du legst die Konten an, Claude übernimm
 5. **Webhosting.** Die App wird als fertige Website auf einen Hoster geladen. Claude schlägt dir dafür einen passenden Anbieter vor.
 6. **Erste Person anlegen.** Claude legt dich als Inhaber/in an. Danach erledigst du alles Weitere in der App unter „Verwaltung“.
 7. **Connecteam-Import.** In Connecteam unter Settings → API Keys einen Schlüssel erstellen und als Geheimnis `CONNECTEAM_API_KEY` in Supabase hinterlegen (Edge Functions → Secrets). Dann in der App unter Verwaltung → Import die Vorschau laden, prüfen und importieren. Nach dem Umstieg den Schlüssel in Connecteam wieder löschen.
+
+## Übersetzung einschalten (DeepL)
+
+1. Auf deepl.com ein Konto für die **DeepL API** anlegen. Die kostenlose Variante „API Free“ reicht für den Anfang (500.000 Zeichen im Monat).
+2. Im DeepL-Konto unter **API-Schlüssel** den Schlüssel kopieren.
+3. In Supabase: **Edge Functions → Secrets → Add new secret**. Name: `DEEPL_API_KEY`, Wert: der kopierte Schlüssel. Speichern.
+
+Ab dann wird automatisch übersetzt. Jede Übersetzung wird gespeichert, deshalb fallen für denselben Text keine weiteren Kosten an.
 
 ## Im Alltag
 

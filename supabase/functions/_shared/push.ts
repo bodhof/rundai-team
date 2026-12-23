@@ -1,0 +1,79 @@
+// Gemeinsamer Push-Versand für alle Server-Funktionen. Beachtet Stummschaltung und Ruhezeiten.
+import webpush from 'npm:web-push@3.6.7';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import { isInQuietHours, minutesNowIn } from './quiet-hours.ts';
+
+let configured = false;
+function configure() {
+  if (configured) return;
+  webpush.setVapidDetails(
+    Deno.env.get('VAPID_SUBJECT') ?? 'mailto:admin@example.com',
+    Deno.env.get('VAPID_PUBLIC_KEY')!,
+    Deno.env.get('VAPID_PRIVATE_KEY')!,
+  );
+  configured = true;
+}
+
+export type PushText = { title: string; body: string };
+export type Lang = 'de' | 'en' | 'ar';
+
+export async function pushToEmployees(
+  admin: SupabaseClient,
+  employeeIds: string[],
+  text: (lang: Lang) => PushText,
+  opts: { url?: string; ignoreQuiet?: boolean; tag?: string } = {},
+): Promise<{ sent: number; skipped: number; removed: number }> {
+  const ids = [...new Set(employeeIds)];
+  if (ids.length === 0 || !Deno.env.get('VAPID_PRIVATE_KEY')) return { sent: 0, skipped: 0, removed: 0 };
+  configure();
+
+  const { data: recipients, error } = await admin
+    .from('employees')
+    .select('id, language, push_enabled, quiet_hours_enabled, quiet_from, quiet_to, push_subscriptions(id, endpoint, p256dh, auth)')
+    .in('id', ids)
+    .eq('is_active', true);
+  if (error) throw error;
+
+  const now = minutesNowIn('Europe/Berlin');
+  let sent = 0;
+  let skipped = 0;
+  const gone: string[] = [];
+
+  await Promise.all(
+    (recipients ?? []).map(async (r) => {
+      const muted = !r.push_enabled || (r.quiet_hours_enabled && isInQuietHours(r.quiet_from, r.quiet_to, now));
+      if (muted && !opts.ignoreQuiet) {
+        skipped++;
+        return;
+      }
+      const payload = JSON.stringify({ ...text(r.language as Lang), url: opts.url ?? '/', tag: opts.tag });
+      for (const s of r.push_subscriptions ?? []) {
+        try {
+          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, {
+            TTL: 60 * 60 * 12,
+            urgency: 'normal',
+          });
+          sent++;
+        } catch (e) {
+          const status = (e as { statusCode?: number }).statusCode;
+          if (status === 404 || status === 410) gone.push(s.id);
+          else console.error('push failed', status, (e as Error).message);
+        }
+      }
+    }),
+  );
+
+  if (gone.length) await admin.from('push_subscriptions').delete().in('id', gone);
+  return { sent, skipped, removed: gone.length };
+}
+
+// Kurze Texte für Benachrichtigungen in drei Sprachen
+export const T = {
+  photo: { de: '📷 Foto', en: '📷 Photo', ar: '📷 صورة' },
+  voice: { de: '🎤 Sprachnachricht', en: '🎤 Voice message', ar: '🎤 رسالة صوتية' },
+  file: { de: '📎 Datei', en: '📎 File', ar: '📎 ملف' },
+  newTask: { de: 'Neue Aufgabe für dich', en: 'New task for you', ar: 'مهمة جديدة لك' },
+  newCourse: { de: 'Neue Schulung für dich', en: 'New training for you', ar: 'تدريب جديد لك' },
+  reminder: { de: 'Erinnerung: Schulung abschließen', en: 'Reminder: complete your training', ar: 'تذكير: أكمل تدريبك' },
+  due: { de: 'Fällig bis', en: 'Due by', ar: 'الموعد النهائي' },
+} as const;
