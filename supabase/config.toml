@@ -6,7 +6,6 @@ project_id = "rundai-team"
 enable_signup = false
 
 [auth.sms]
-enable_signup = false
 enable_confirmations = false
 
 [functions.admin-employees]

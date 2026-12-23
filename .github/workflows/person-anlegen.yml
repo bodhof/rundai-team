@@ -1,0 +1,51 @@
+# Legt eine Person direkt an, z. B. die erste Inhaberin, bevor jemand die App bedienen kann.
+# GitHub → Actions → "Person anlegen" → "Run workflow" → Felder ausfüllen.
+name: Person anlegen
+
+on:
+  workflow_dispatch:
+    inputs:
+      vorname:
+        description: Vorname
+        required: true
+      nachname:
+        description: Nachname
+        required: false
+      handynummer:
+        description: Handynummer, z. B. 0170 1234567
+        required: true
+      rolle:
+        description: Rolle
+        type: choice
+        options: [owner, manager, employee]
+        default: owner
+
+permissions:
+  contents: read
+
+jobs:
+  anlegen:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      VORNAME: ${{ inputs.vorname }}
+      NACHNAME: ${{ inputs.nachname }}
+      HANDY: ${{ inputs.handynummer }}
+      ROLLE: ${{ inputs.rolle }}
+    steps:
+      - name: Person anlegen
+        run: |
+          SERVICE_KEY=$(curl -sf -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            "https://api.supabase.com/v1/projects/$PROJECT_REF/api-keys?reveal=true" \
+            | jq -r '.[] | select(.name == "service_role") | .api_key')
+          if [ -z "$SERVICE_KEY" ]; then echo "::error::Konnte den Server-Schlüssel nicht abrufen."; exit 1; fi
+          echo "::add-mask::$SERVICE_KEY"
+          BODY=$(jq -n --arg f "$VORNAME" --arg l "$NACHNAME" --arg p "$HANDY" --arg r "$ROLLE" \
+            '{action: "create", employee: {first_name: $f, last_name: $l, phone: $p, role: $r}}')
+          RES=$(curl -s -w '\n%{http_code}' "https://$PROJECT_REF.supabase.co/functions/v1/admin-employees" \
+            -H "Authorization: Bearer $SERVICE_KEY" -H "apikey: $SERVICE_KEY" -H 'Content-Type: application/json' -d "$BODY")
+          CODE=$(echo "$RES" | tail -1)
+          echo "$RES" | head -1
+          if [ "$CODE" != "200" ]; then echo "::error::Anlegen fehlgeschlagen (Antwort $CODE): $(echo "$RES" | head -1)"; exit 1; fi
+          echo "### $VORNAME $NACHNAME wurde angelegt ($ROLLE)" >> "$GITHUB_STEP_SUMMARY"
