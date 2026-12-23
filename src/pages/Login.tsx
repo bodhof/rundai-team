@@ -8,6 +8,7 @@ function errorKey(err: { status?: number; message?: string; code?: string }): st
   const msg = (err.message ?? '').toLowerCase();
   if (err.status === 429 || msg.includes('rate') || msg.includes('too many')) return 'login.tooMany';
   if (msg.includes('signup') || msg.includes('not found') || err.code === 'otp_disabled') return 'login.unknownNumber';
+  if (err.code === 'sms_send_failed' || msg.includes('sms') || msg.includes('provider')) return 'login.smsFailed';
   return 'app.error';
 }
 

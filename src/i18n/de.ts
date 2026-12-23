@@ -15,6 +15,7 @@ const de = {
     unknownNumber: 'Diese Nummer ist nicht freigeschaltet. Bitte melde dich bei deiner Führungskraft.',
     codeWrong: 'Der Code stimmt nicht oder ist abgelaufen.',
     tooMany: 'Zu viele Versuche. Bitte warte ein paar Minuten.',
+    smsFailed: 'Die SMS konnte gerade nicht verschickt werden. Bitte versuche es später noch einmal oder melde dich bei deiner Führungskraft.',
   },
   blocked: { title: 'Zugang gesperrt', text: 'Dein Zugang ist derzeit gesperrt. Bitte melde dich bei deiner Führungskraft.', logout: 'Abmelden' },
   setup: {

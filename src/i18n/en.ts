@@ -17,6 +17,7 @@ const en: Messages = {
     unknownNumber: 'This number is not registered. Please contact your manager.',
     codeWrong: 'The code is wrong or has expired.',
     tooMany: 'Too many attempts. Please wait a few minutes.',
+    smsFailed: 'The text message could not be sent right now. Please try again later or contact your manager.',
   },
   blocked: { title: 'Access blocked', text: 'Your access is currently blocked. Please contact your manager.', logout: 'Sign out' },
   setup: {
