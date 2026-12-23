@@ -41,6 +41,26 @@ jobs:
           for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD PROJECT_REF; do
             if [ -z "${!v}" ]; then echo "::error::Geheimnis $v fehlt in GitHub (Settings → Secrets and variables → Actions)."; exit 1; fi
           done
+          # Häufigster Fehler: ganze Adresse oder Leerzeichen statt nur der Kennung eingetragen
+          if ! [[ "$PROJECT_REF" =~ ^[a-z]{20}$ ]]; then
+            echo "::error::SUPABASE_PROJECT_REF muss genau die 20 kleinen Buchstaben aus der Projekt-Adresse sein (ohne https://, ohne Schrägstriche, ohne Leerzeichen). Eingetragen sind ${#PROJECT_REF} Zeichen."
+            exit 1
+          fi
+
+      - name: Zugang zu Supabase prüfen
+        run: |
+          ALL=$(curl -s -o /tmp/projects.json -w '%{http_code}' -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" https://api.supabase.com/v1/projects)
+          if [ "$ALL" != "200" ]; then
+            echo "::error::Supabase lehnt den Schlüssel SUPABASE_ACCESS_TOKEN ab (Antwort $ALL). Bitte in Supabase einen neuen Access Token erzeugen und in GitHub ersetzen."
+            exit 1
+          fi
+          ONE=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" "https://api.supabase.com/v1/projects/$PROJECT_REF")
+          if [ "$ONE" != "200" ]; then
+            COUNT=$(jq length /tmp/projects.json 2>/dev/null || echo 0)
+            echo "::error::Der Schlüssel funktioniert und sieht $COUNT Projekt(e), aber nicht das Projekt aus SUPABASE_PROJECT_REF (Antwort $ONE). Entweder ist die Kennung falsch, oder der Schlüssel hat keine Rechte für dieses Projekt."
+            exit 1
+          fi
+          echo "Zugang in Ordnung."
 
       - name: Mit Supabase-Projekt verbinden
         run: supabase link --project-ref "$PROJECT_REF"
