@@ -27,11 +27,30 @@ export function adminClient(): SupabaseClient {
 
 export type Caller = { userId: string; employeeId: string; role: 'employee' | 'manager' | 'owner' } | { service: true };
 
+// Ist der übergebene Schlüssel ein Server-Schlüssel (service_role oder sb_secret_…)?
+// Statt Formate zu vergleichen, probieren wir eine Aktion, die nur Server-Schlüssel dürfen.
+async function isServiceKey(token: string): Promise<boolean> {
+  if (token === Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')) return true;
+  const looksLikeServiceJwt = (() => {
+    try {
+      return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role === 'service_role';
+    } catch {
+      return false;
+    }
+  })();
+  if (!token.startsWith('sb_secret_') && !looksLikeServiceJwt) return false;
+  const probe = createClient(Deno.env.get('SUPABASE_URL')!, token, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { error } = await probe.auth.admin.listUsers({ page: 1, perPage: 1 });
+  return !error;
+}
+
 // Findet heraus, wer die Funktion aufruft. Gesperrte Personen werden abgewiesen.
 export async function getCaller(req: Request, admin: SupabaseClient): Promise<Caller> {
   const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!token) throw new HttpError(401, 'not_signed_in');
-  if (token === Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')) return { service: true };
+  if (await isServiceKey(token)) return { service: true };
 
   const { data, error } = await admin.auth.getUser(token);
   if (error || !data.user) throw new HttpError(401, 'not_signed_in');

@@ -38,7 +38,7 @@ jobs:
         run: |
           SERVICE_KEY=$(curl -sf -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
             "https://api.supabase.com/v1/projects/$PROJECT_REF/api-keys?reveal=true" \
-            | jq -r '.[] | select(.name == "service_role") | .api_key')
+            | jq -r '[.[] | select(.name == "service_role" or .type == "secret") | .api_key | select(. != null)][0] // empty')
           if [ -z "$SERVICE_KEY" ]; then echo "::error::Konnte den Server-Schlüssel nicht abrufen."; exit 1; fi
           echo "::add-mask::$SERVICE_KEY"
           BODY=$(jq -n --arg f "$VORNAME" --arg l "$NACHNAME" --arg p "$HANDY" --arg r "$ROLLE" \
