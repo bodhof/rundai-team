@@ -58,6 +58,8 @@ jobs:
           if [ "$ONE" != "200" ]; then
             COUNT=$(jq length /tmp/projects.json 2>/dev/null || echo 0)
             echo "::error::Der Schlüssel funktioniert und sieht $COUNT Projekt(e), aber nicht das Projekt aus SUPABASE_PROJECT_REF (Antwort $ONE). Entweder ist die Kennung falsch, oder der Schlüssel hat keine Rechte für dieses Projekt."
+            echo "Projekte, die der Schlüssel sieht (Name → Kennung für SUPABASE_PROJECT_REF):"
+            jq -r '.[] | "  \(.name) → \(.id)"' /tmp/projects.json
             exit 1
           fi
           echo "Zugang in Ordnung."
