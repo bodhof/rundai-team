@@ -80,7 +80,9 @@ export function serve(handler: (req: Request) => Promise<Response>) {
     } catch (e) {
       if (e instanceof HttpError) return json({ error: e.message }, e.status);
       console.error(e);
-      return json({ error: 'server_error' }, 500);
+      // Kurze Fehlerbeschreibung mitgeben, damit sich Probleme ohne Server-Protokoll finden lassen
+      const detail = (e as { message?: string; code?: string })?.message ?? String(e);
+      return json({ error: 'server_error', detail: detail.slice(0, 300) }, 500);
     }
   });
 }
