@@ -31,7 +31,13 @@ Die Konten legst du an, wenn sie gebraucht werden. Claude sagt dir jeweils Besch
 Diese Schritte erledigen wir gemeinsam. Du legst die Konten an, Claude übernimmt die technische Einrichtung.
 
 1. **Supabase-Projekt anlegen.** Auf supabase.com ein Konto erstellen, ein neues Projekt anlegen und als Region **Central EU (Frankfurt)** wählen. Das Datenbank-Passwort sicher aufbewahren (z. B. im Passwort-Manager).
-2. **Zugangsdaten an Claude geben.** Claude braucht einen „Access Token“ (Supabase → Account → Access Tokens), um die Datenbank und die Server-Funktionen einzurichten. Den Token kannst du danach wieder löschen.
+2. **Supabase mit GitHub verbinden.** Passwörter und geheime Schlüssel gehören nie in einen Chat. Du hinterlegst sie stattdessen als „Geheimnisse“ in GitHub. Von dort richtet GitHub die Datenbank und die Server-Funktionen automatisch ein, und auch spätere Änderungen landen so von selbst bei Supabase.
+   - In Supabase oben rechts auf dein Profilbild → **Account preferences** → **Access Tokens** → **Generate new token**. Name: `GitHub rundai-team`. Den Token kopieren (er wird nur einmal angezeigt).
+   - In GitHub das Repository `bodhof/rundai-team` öffnen → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**. Dort drei Geheimnisse anlegen:
+     - `SUPABASE_ACCESS_TOKEN`: der eben kopierte Token
+     - `SUPABASE_DB_PASSWORD`: das Datenbank-Passwort vom Anlegen des Projekts
+     - `SUPABASE_PROJECT_REF`: die Projekt-Kennung, das sind die 20 Buchstaben in der Adresse deines Supabase-Projekts (`supabase.com/dashboard/project/DIESE-BUCHSTABEN`)
+   - Danach in GitHub auf **Actions** → **Supabase aktualisieren** → **Run workflow**. Nach etwa zwei Minuten erscheint ein grüner Haken. Ein rotes Kreuz bedeutet, dass etwas fehlt; dann sag Claude Bescheid.
 3. **SMS-Dienst verbinden.** Supabase unterstützt Twilio, MessageBird, Vonage und Textlocal. Die Zugangsdaten trägst du in Supabase unter Authentication → Sign In / Providers → Phone ein.
 4. **Neue Anmeldungen abschalten.** In Supabase unter Authentication → Sign In / Providers den Schalter „Allow new users to sign up“ ausschalten. So kommen nur Personen herein, die in der Verwaltung angelegt wurden.
 5. **Webhosting.** Die App wird als fertige Website auf einen Hoster geladen. Claude schlägt dir dafür einen passenden Anbieter vor.

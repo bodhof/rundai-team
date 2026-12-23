@@ -42,6 +42,10 @@ npm run build
 
 ## Einrichten auf Supabase
 
+Automatisch über GitHub Actions (`.github/workflows/supabase.yml`): Geheimnisse `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` im Repository anlegen, dann läuft bei jeder Änderung unter `supabase/` die Migration und das Deployment der Funktionen. Beim ersten Lauf werden die Push-Schlüssel (VAPID) erzeugt und als Supabase-Secrets gesetzt; die App holt den öffentlichen Schlüssel über `send-push` (`config: true`).
+
+Von Hand:
+
 ```bash
 npx supabase link --project-ref <ref>
 npx supabase db push

@@ -1,6 +1,7 @@
 // Verschickt Push-Benachrichtigungen an Mitarbeitende und beachtet deren Ruhezeiten.
 //
 // Aufruf durch eine angemeldete Person:
+//   { "config": true }                        → liefert den öffentlichen Push-Schlüssel
 //   { "test": true }                          → Testnachricht an die eigenen Geräte (immer erlaubt)
 //   { "employee_ids": [...], "department_ids": [...], "title": "...", "body": "...", "url": "/..." }
 //                                             → nur Manager und Inhaber
@@ -25,6 +26,8 @@ serve(async (req) => {
   const admin = adminClient();
   const caller = await getCaller(req, admin);
   const body = await req.json();
+  // Öffentlicher Push-Schlüssel für die App (nicht geheim)
+  if (body.config === true) return json({ vapid_public_key: Deno.env.get('VAPID_PUBLIC_KEY') ?? null });
   const test = body.test === true;
 
   let employeeIds: string[] = [];

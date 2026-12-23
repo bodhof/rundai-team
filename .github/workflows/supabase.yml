@@ -1,0 +1,67 @@
+# Richtet Supabase ein bzw. aktualisiert es: Datenbank, Server-Funktionen und Push-Schlüssel.
+# Läuft automatisch, wenn sich etwas im Ordner "supabase" ändert, und lässt sich in GitHub
+# unter "Actions" → "Supabase aktualisieren" → "Run workflow" auch von Hand starten.
+#
+# Benötigte Geheimnisse (GitHub → Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN   Supabase → Account → Access Tokens
+#   SUPABASE_DB_PASSWORD    das Datenbank-Passwort aus dem Anlegen des Projekts
+#   SUPABASE_PROJECT_REF    die Projekt-Kennung (steht in der Adresse: supabase.com/dashboard/project/<KENNUNG>)
+name: Supabase aktualisieren
+
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_YES: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+
+      - name: Geheimnisse vorhanden?
+        run: |
+          for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD PROJECT_REF; do
+            if [ -z "${!v}" ]; then echo "::error::Geheimnis $v fehlt in GitHub (Settings → Secrets and variables → Actions)."; exit 1; fi
+          done
+
+      - name: Mit Supabase-Projekt verbinden
+        run: supabase link --project-ref "$PROJECT_REF"
+
+      - name: Datenbank aktualisieren
+        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Push-Schlüssel anlegen (nur beim ersten Mal)
+        run: |
+          if supabase secrets list | grep -q VAPID_PRIVATE_KEY; then
+            echo "Push-Schlüssel sind schon vorhanden."
+          else
+            KEYS=$(npx --yes web-push@3.6.7 generate-vapid-keys --json)
+            PUB=$(echo "$KEYS" | jq -r .publicKey)
+            PRIV=$(echo "$KEYS" | jq -r .privateKey)
+            echo "::add-mask::$PRIV"
+            supabase secrets set \
+              VAPID_PUBLIC_KEY="$PUB" VAPID_PRIVATE_KEY="$PRIV" VAPID_SUBJECT="mailto:team@bodenmaiser-hof.de"
+            echo "### Öffentlicher Push-Schlüssel (für die App, nicht geheim)" >> "$GITHUB_STEP_SUMMARY"
+            echo '`'"$PUB"'`' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Server-Funktionen veröffentlichen
+        run: supabase functions deploy --use-api
