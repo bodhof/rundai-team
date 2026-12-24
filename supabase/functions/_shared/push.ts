@@ -76,4 +76,12 @@ export const T = {
   newCourse: { de: 'Neue Schulung für dich', en: 'New training for you', ar: 'تدريب جديد لك' },
   reminder: { de: 'Erinnerung: Schulung abschließen', en: 'Reminder: complete your training', ar: 'تذكير: أكمل تدريبك' },
   due: { de: 'Fällig bis', en: 'Due by', ar: 'الموعد النهائي' },
+  overdue: { de: 'Schulung überfällig', en: 'Training overdue', ar: 'التدريب متأخر' },
+  renew: { de: 'Schulung bald auffrischen', en: 'Training renewal due soon', ar: 'يجب تجديد التدريب قريباً' },
+  newPost: { de: 'Neuigkeiten', en: 'News', ar: 'أخبار' },
+  newPoll: { de: 'Neue Umfrage', en: 'New poll', ar: 'استطلاع جديد' },
+  birthday: { de: '🎂 Heute hat Geburtstag:', en: '🎂 Birthday today:', ar: '🎂 عيد ميلاد اليوم:' },
+  birthdayBody: { de: 'Gratuliere im Newsfeed!', en: 'Say congratulations in the news feed!', ar: 'هنّئ في الأخبار!' },
+  managerSummary: { de: 'Schulungen überfällig', en: 'Trainings overdue', ar: 'تدريبات متأخرة' },
+  managerSummaryBody: { de: 'Personen mit überfälligen Schulungen:', en: 'People with overdue trainings:', ar: 'أشخاص لديهم تدريبات متأخرة:' },
 } as const;

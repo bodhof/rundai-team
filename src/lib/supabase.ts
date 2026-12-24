@@ -27,6 +27,11 @@ export type Employee = {
   quiet_from: string;
   quiet_to: string;
   onboarded_at: string | null;
+  birthday: string | null;
+  hire_date: string | null;
+  job_title: string;
+  phone_visible: boolean;
+  birthday_visible: boolean;
 };
 
 export type Department = { id: string; name: string; sort_order: number };

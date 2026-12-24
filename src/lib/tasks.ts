@@ -22,6 +22,7 @@ export type Task = {
   important: boolean;
   assigned_to: string | null;
   recurrence: Recurrence | null;
+  recurrence_interval: number;
   requires_photo: boolean;
   proof_path: string | null;
   created_by: string | null;
@@ -29,6 +30,7 @@ export type Task = {
   completed_at: string | null;
   completed_by: string | null;
   task_steps: Step[];
+  task_attachments?: { count: number }[];
 };
 
 export type TaskData = { lists: TaskList[]; tasks: Task[]; myDay: Set<string> };
@@ -38,7 +40,7 @@ export async function loadTasks(employeeId: string): Promise<TaskData> {
   const since = new Date(Date.now() - 14 * 86400000).toISOString();
   const [lists, tasks, myDay] = await Promise.all([
     supabase.from('task_lists').select('*, task_list_members(employee_id)').order('created_at'),
-    supabase.from('tasks').select('*, task_steps(*)').or(`completed_at.is.null,completed_at.gt.${since}`).order('created_at'),
+    supabase.from('tasks').select('*, task_steps(*), task_attachments(count)').or(`completed_at.is.null,completed_at.gt.${since}`).order('created_at'),
     supabase.from('task_my_day').select('task_id').eq('employee_id', employeeId).eq('day', todayISO()),
   ]);
   if (lists.error || tasks.error) throw lists.error ?? tasks.error;

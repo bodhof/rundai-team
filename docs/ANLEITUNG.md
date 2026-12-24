@@ -6,6 +6,13 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
 
 - **Anmelden per SMS-Code.** Mitarbeitende geben ihre Handynummer ein und bekommen einen 6-stelligen Code. Danach bleiben sie angemeldet. Nur Nummern, die in der Verwaltung eingetragen sind, können sich anmelden.
 - **Einrichtung beim ersten Start.** Sprache wählen (Deutsch, Englisch, Arabisch), App auf den Home-Bildschirm legen, Benachrichtigungen erlauben.
+- **Startseite mit Neuigkeiten.**
+  - Ganz oben der Schalter für Benachrichtigungen: Jede Person sieht sofort, ob sie an oder aus sind, und kann sie mit einem Tipp umschalten.
+  - Geburtstage und Dienstjubiläen der nächsten 7 Tage, mit „Gratulieren“-Knopf. Am Geburtstag bekommen alle morgens einen Hinweis.
+  - Manager veröffentlichen Beiträge mit Text und Foto, für alle oder eine Abteilung, auf Wunsch oben angeheftet.
+  - Umfragen mit mehreren Antworten, auf Wunsch anonym oder mit Enddatum.
+  - Alle können Beiträge mit einem Herz markieren und kommentieren.
+- **Team-Adressbuch.** Alle Kolleginnen und Kollegen mit Funktion und Abteilung, Anruf- und Chat-Knopf. Wer seine Nummer oder seinen Geburtstag nicht zeigen möchte, schaltet das im Profil aus.
 - **Chat.**
   - Jede Abteilung hat automatisch ihren Gruppenchat. Wer einer Abteilung zugeordnet wird, ist sofort drin.
   - Der Kanal „Ankündigungen“ erreicht alle. Dort schreiben nur Manager.
@@ -16,16 +23,18 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
 - **Aufgaben wie in Microsoft To Do.**
   - „Mein Tag“, „Wichtig“, „Geplant“ und „Mir zugewiesen“ als feste Ansichten.
   - Eigene Listen für jede Person, dazu geteilte Listen, die Manager für eine Abteilung oder ausgewählte Personen anlegen.
-  - Jede Aufgabe kann Schritte, eine Fälligkeit, eine Notiz und eine Wiederholung haben (täglich, werktags, wöchentlich, monatlich). Beim Abhaken einer wiederkehrenden Aufgabe entsteht automatisch die nächste.
+  - Jede Aufgabe kann Schritte, eine Fälligkeit, eine Notiz, Bilder und Dateien sowie eine Wiederholung haben (täglich, werktags, alle X Wochen oder alle X Monate). Beim Abhaken einer wiederkehrenden Aufgabe entsteht automatisch die nächste.
   - Manager können Aufgaben zuweisen und ein Foto als Nachweis verlangen. Die Person wird per Benachrichtigung informiert.
 - **Schulungen.**
   - Manager legen unter Verwaltung → Schulungen Kurse an: Lektionen mit Text und je einer Datei (PDF, Bild oder Video) oder einem Videolink.
   - Am Ende ein Quiz mit Auswahlfragen. Die richtigen Antworten sieht nur die Verwaltung.
-  - Zuweisung an Abteilungen oder einzelne Personen, auf Wunsch mit Frist. Beim Veröffentlichen werden alle benachrichtigt, später lässt sich eine Erinnerung an alle Offenen schicken.
-  - Unter „Fortschritt“ steht, wer wie weit ist und wer abgeschlossen hat.
+  - Unter „Zuweisung“ legst du fest, wer die Schulung machen muss (alle, Abteilungen oder einzelne Personen), wie viele Tage Zeit jede Person hat und ob die Schulung regelmäßig wiederholt werden muss, z. B. jährlich.
+  - Neue Mitarbeitende bekommen Pflichtschulungen automatisch, sobald sie in der Abteilung sind.
+  - Die App erinnert selbst: 7 Tage und 1 Tag vor der Frist, am Tag selbst und danach alle 3 Tage. Montags bekommen Manager eine Übersicht, wie viele überfällig sind. Das läuft jeden Morgen gegen 8 Uhr über GitHub (Actions → „Tägliche Erinnerungen“).
+  - Unter „Fortschritt“ steht, wer offen, überfällig oder fertig ist, bis wann die Schulung gültig ist und wann zuletzt erinnert wurde.
 - **Automatische Übersetzung.** Chatnachrichten, Aufgaben und Schulungsinhalte erscheinen in der Sprache der lesenden Person. Ein Tipp auf „Übersetzt · Original“ zeigt den Originaltext. Das funktioniert, sobald der DeepL-Schlüssel hinterlegt ist (siehe unten).
 - **Verwaltung** (Manager und Inhaber), am Computer mit Seitenmenü:
-  - Mitarbeitende anlegen, ändern, sperren und entsperren.
+  - Mitarbeitende anlegen, ändern, sperren und entsperren, mit Funktion, Geburtstag und Eintrittsdatum.
   - Abteilungen pflegen, Chat-Gruppen und Ankündigungskanäle anlegen.
   - Schulungen erstellen, zuweisen und auswerten.
   - Import aus Connecteam (nur Inhaber/innen).

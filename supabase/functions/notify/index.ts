@@ -3,6 +3,9 @@
 //   { "type": "task", "task_id": "..." }                  → an die zugewiesene Person
 //   { "type": "course", "course_id": "...", "remind": false }
 //        → an alle Zugewiesenen, die den Kurs noch nicht abgeschlossen haben (nur Manager)
+//   { "type": "post", "post_id": "..." }                  → an alle, die den Beitrag sehen
+//   { "type": "daily" }  (nur mit Server-Schlüssel, einmal am Morgen per GitHub-Zeitplan)
+//        → Schulungs-Erinnerungen, montags Übersicht für Manager, Geburtstage
 import { adminClient, getCaller, HttpError, isManagerCaller, json, serve } from '../_shared/http.ts';
 import { pushToEmployees, T } from '../_shared/push.ts';
 
@@ -11,8 +14,12 @@ const short = (s: string, n = 140) => (s.length > n ? s.slice(0, n - 1) + '…' 
 serve(async (req) => {
   const admin = adminClient();
   const caller = await getCaller(req, admin);
-  if ('service' in caller) throw new HttpError(400, 'needs_user');
   const body = await req.json();
+  if (body.type === 'daily') {
+    if (!('service' in caller)) throw new HttpError(403, 'not_allowed');
+    return json(await daily(admin));
+  }
+  if ('service' in caller) throw new HttpError(400, 'needs_user');
 
   if (body.type === 'message') {
     const { data: m } = await admin
@@ -58,20 +65,31 @@ serve(async (req) => {
     );
   }
 
+  if (body.type === 'post') {
+    const { data: p } = await admin.from('posts').select('id, author_id, body, department_id, poll_options').eq('id', body.post_id).single();
+    if (!p || p.author_id !== caller.employeeId) throw new HttpError(403, 'not_allowed');
+    let q = admin.from('employees').select('id').eq('is_active', true).neq('id', caller.employeeId);
+    if (p.department_id) {
+      const { data: members } = await admin.from('employee_departments').select('employee_id').eq('department_id', p.department_id);
+      q = q.in('id', (members ?? []).map((m) => m.employee_id));
+    }
+    const { data: people } = await q;
+    const { data: author } = await admin.from('employees').select('first_name').eq('id', caller.employeeId).single();
+    return json(
+      await pushToEmployees(admin, (people ?? []).map((r) => r.id), (l) => ({
+        title: `${p.poll_options ? T.newPoll[l] : T.newPost[l]} · ${author?.first_name ?? ''}`.trim(),
+        body: short(p.body || T.photo[l]),
+      }), { url: `/start?post=${p.id}`, tag: `post-${p.id}` }),
+    );
+  }
+
   if (body.type === 'course') {
     if (!isManagerCaller(caller)) throw new HttpError(403, 'not_allowed');
     const { data: c } = await admin.from('courses').select('id, title, published').eq('id', body.course_id).single();
     if (!c || !c.published) return json({ sent: 0 });
-    const { data: assignments } = await admin.from('course_assignments').select('employee_id, department_id').eq('course_id', c.id);
-    const ids = new Set<string>();
-    const deptIds = (assignments ?? []).filter((a) => a.department_id).map((a) => a.department_id);
-    (assignments ?? []).forEach((a) => a.employee_id && ids.add(a.employee_id));
-    if (deptIds.length) {
-      const { data } = await admin.from('employee_departments').select('employee_id').in('department_id', deptIds);
-      (data ?? []).forEach((r) => ids.add(r.employee_id));
-    }
-    const { data: done } = await admin.from('course_progress').select('employee_id').eq('course_id', c.id).not('completed_at', 'is', null);
-    (done ?? []).forEach((r) => ids.delete(r.employee_id));
+    const { data: status, error } = await admin.rpc('course_status_all', { p_course: c.id });
+    if (error) throw error;
+    const ids = new Set<string>((status ?? []).filter((s: { status: string }) => s.status !== 'done').map((s: { employee_id: string }) => s.employee_id));
     ids.delete(caller.employeeId);
     return json(
       await pushToEmployees(admin, [...ids], (l) => ({
@@ -83,3 +101,64 @@ serve(async (req) => {
 
   throw new HttpError(400, 'unknown_type');
 });
+
+type Admin = ReturnType<typeof adminClient>;
+const fmt = (d: string) => d.split('-').reverse().join('.');
+
+// Tägliche Runde am Morgen
+async function daily(admin: Admin) {
+  const result: Record<string, number> = {};
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
+
+  // 1) Schulungs-Erinnerungen
+  const { data: due, error } = await admin.rpc('course_reminders_due');
+  if (error) throw error;
+  let reminded = 0;
+  for (const r of (due ?? []) as { course_id: string; employee_id: string; title: string; due_date: string; status: string }[]) {
+    const res = await pushToEmployees(admin, [r.employee_id], (l) => ({
+      title: r.status === 'overdue' ? T.overdue[l] : r.status === 'done' ? T.renew[l] : T.reminder[l],
+      body: `${short(r.title)} · ${T.due[l]} ${fmt(r.due_date)}`,
+    }), { url: `/schulungen/${r.course_id}`, tag: `course-${r.course_id}` });
+    await admin.from('course_reminders').insert({ course_id: r.course_id, employee_id: r.employee_id, sent_on: today });
+    reminded += res.sent > 0 ? 1 : 0;
+  }
+  result.course_reminders = (due ?? []).length;
+  result.course_reminders_delivered = reminded;
+
+  // 2) Montags: Übersicht für Manager, wer überfällig ist
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', weekday: 'short' }).format(new Date());
+  if (weekday === 'Mon') {
+    const { data: all } = await admin.rpc('course_status_all');
+    const overduePeople = new Set(((all ?? []) as { status: string; employee_id: string }[])
+      .filter((s) => s.status === 'overdue').map((s) => s.employee_id));
+    if (overduePeople.size) {
+      const { data: managers } = await admin.from('employees').select('id').eq('is_active', true).in('role', ['manager', 'owner']);
+      await pushToEmployees(admin, (managers ?? []).map((m) => m.id), (l) => ({
+        title: T.managerSummary[l],
+        body: `${T.managerSummaryBody[l]} ${overduePeople.size}`,
+      }), { url: '/verwaltung/schulungen', tag: 'course-summary' });
+    }
+    result.overdue_people = overduePeople.size;
+  }
+
+  // 3) Geburtstage von heute an alle
+  const md = today.slice(5);
+  const { data: people } = await admin.from('employees').select('id, first_name, last_name, birthday')
+    .eq('is_active', true).eq('birthday_visible', true).not('birthday', 'is', null);
+  const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const kids = (people ?? []).filter((p) => {
+    const b = (p.birthday as string).slice(5);
+    return b === md || (b === '02-29' && md === '02-28' && !isLeap(Number(today.slice(0, 4))));
+  });
+  if (kids.length) {
+    const { data: everyone } = await admin.from('employees').select('id').eq('is_active', true);
+    const names = kids.map((k) => `${k.first_name} ${k.last_name}`.trim()).join(', ');
+    const kidIds = new Set(kids.map((k) => k.id));
+    await pushToEmployees(admin, (everyone ?? []).map((e) => e.id).filter((id) => !kidIds.has(id)), (l) => ({
+      title: `${T.birthday[l]} ${names}`,
+      body: T.birthdayBody[l],
+    }), { url: '/start', tag: `birthday-${today}` });
+  }
+  result.birthdays = kids.length;
+  return result;
+}

@@ -12,6 +12,7 @@ export function Courses() {
   const nav = useNavigate();
   const { employee } = useAuth();
   const [rows, setRows] = useState<Row[] | null>(null);
+  const [stats, setStats] = useState<Map<string, { assigned: number; done: number; overdue: number }>>(new Map());
 
   useEffect(() => {
     supabase
@@ -19,6 +20,8 @@ export function Courses() {
       .select('*, course_lessons(count), course_assignments(count)')
       .order('created_at', { ascending: false })
       .then(({ data }) => setRows((data ?? []) as Row[]));
+    supabase.rpc('course_overview').then(({ data }) =>
+      setStats(new Map(((data ?? []) as { course_id: string; assigned: number; done: number; overdue: number }[]).map((r) => [r.course_id, r]))));
   }, []);
 
   async function create() {
@@ -42,8 +45,15 @@ export function Courses() {
             <div className="grow">
               <div className="title">{c.title}</div>
               <div className="small muted">
-                {t('courses.lessonCount', { count: c.course_lessons[0]?.count ?? 0 })} · {t('courses.assignmentCount', { count: c.course_assignments[0]?.count ?? 0 })}
+                {t('courses.lessonCount', { count: c.course_lessons[0]?.count ?? 0 })}
+                {c.repeat_months ? ` · 🔁 ${t('courses.everyMonths', { count: c.repeat_months })}` : ''}
               </div>
+              {stats.get(c.id) && (
+                <div className="chips-row" style={{ marginTop: 4 }}>
+                  <span className="chip ok">✓ {stats.get(c.id)!.done}/{stats.get(c.id)!.assigned}</span>
+                  {stats.get(c.id)!.overdue > 0 && <span className="chip danger">{t('courses.overdueCount', { count: stats.get(c.id)!.overdue })}</span>}
+                </div>
+              )}
             </div>
             <span className={`chip ${c.published ? 'ok' : ''}`}>{c.published ? t('courses.published') : t('courses.draft')}</span>
           </Link>

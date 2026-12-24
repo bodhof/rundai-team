@@ -12,6 +12,8 @@ import { CourseView } from './pages/training/CourseView';
 import { UnreadProvider } from './lib/unread';
 import { Profile } from './pages/Profile';
 import { Admin } from './pages/admin/Admin';
+import { Feed } from './pages/feed/Feed';
+import { AddressBook } from './pages/team/AddressBook';
 
 export function App() {
   const { t } = useTranslation();
@@ -39,6 +41,8 @@ export function App() {
     <UnreadProvider>
     <Routes>
       <Route element={<Layout />}>
+        <Route path="/start" element={<Feed />} />
+        <Route path="/team" element={<AddressBook />} />
         <Route path="/chat" element={<ChatList />} />
         <Route path="/chat/:id" element={<ChatRoom />} />
         <Route path="/aufgaben" element={<Tasks />} />
@@ -47,7 +51,7 @@ export function App() {
         <Route path="/schulungen/:id" element={<CourseView />} />
         <Route path="/profil" element={<Profile />} />
         <Route path="/verwaltung/*" element={<Admin />} />
-        <Route path="*" element={<Navigate to="/chat" replace />} />
+        <Route path="*" element={<Navigate to="/start" replace />} />
       </Route>
     </Routes>
     </UnreadProvider>

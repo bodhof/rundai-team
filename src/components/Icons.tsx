@@ -64,3 +64,42 @@ export const CheckCircle = ({ done }: { done: boolean }) => (
     {done && <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />}
   </svg>
 );
+export const HomeIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden><path d="M4 10.5L12 4l8 6.5V20h-5v-5.5H9V20H4z" /></svg>
+);
+export const TeamIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z" /><circle cx="12" cy="10" r="2.6" /><path d="M8.5 16.5c.6-1.8 2-2.7 3.5-2.7s2.9.9 3.5 2.7" /><path d="M5 18a2 2 0 012-2h12" /></svg>
+);
+export const PhoneIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="20" height="20"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 006.2 6.2l1.3-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.5 5.7a2 2 0 012-2.2z" /></svg>
+);
+export const MailIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="20" height="20"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>
+);
+export const HeartIcon = ({ filled = false }: { filled?: boolean }) => (
+  <svg viewBox="0 0 24 24" {...base} fill={filled ? 'currentColor' : 'none'} aria-hidden width="20" height="20"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></svg>
+);
+export const CommentIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="20" height="20"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4A8 8 0 1120 12z" /></svg>
+);
+export const CakeIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden><path d="M4 20h16M5 20v-6a2 2 0 012-2h10a2 2 0 012 2v6" /><path d="M5 16c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0" /><path d="M12 12V9M12 6.5c-.8-.8-.8-1.7 0-2.5.8.8.8 1.7 0 2.5z" /></svg>
+);
+export const StarBadgeIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden><circle cx="12" cy="9" r="6" /><path d="M12 6l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 8.3 11 8z" /><path d="M8.5 14L7 21l5-2.5 5 2.5-1.5-7" /></svg>
+);
+export const PollIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="20" height="20"><path d="M5 20V11M12 20V4M19 20v-6" /></svg>
+);
+export const PinIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="16" height="16"><path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8" /></svg>
+);
+export const ImageIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="20" height="20"><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><circle cx="8.5" cy="9.5" r="1.8" /><path d="M21 16l-5-5-9 8.5" /></svg>
+);
+export const SettingsIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="22" height="22"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" /></svg>
+);
+export const SearchIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="18" height="18"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+);

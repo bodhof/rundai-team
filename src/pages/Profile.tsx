@@ -119,6 +119,19 @@ export function Profile() {
         )}
       </section>
 
+      <section className="card">
+        <h2>{t('profile.privacy')}</h2>
+        <p className="muted">{t('profile.privacyText')}</p>
+        <label className="check">
+          <input type="checkbox" checked={employee.phone_visible} onChange={(e) => save({ phone_visible: e.target.checked })} />
+          <span>{t('profile.phoneVisible')}</span>
+        </label>
+        <label className="check">
+          <input type="checkbox" checked={employee.birthday_visible} onChange={(e) => save({ birthday_visible: e.target.checked })} />
+          <span>{t('profile.birthdayVisible')}</span>
+        </label>
+      </section>
+
       {!isStandalone() && (
         <section className="card">
           <h2>{t('profile.install')}</h2>

@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { useUnread } from '../lib/unread';
-import { AdminIcon, ChatIcon, ProfileIcon, TasksIcon, TrainingIcon } from './Icons';
+import { AdminIcon, ChatIcon, HomeIcon, ProfileIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
+import { initials } from '../lib/format';
 import { Wordmark } from './Wordmark';
 
 export function Layout() {
   const { t } = useTranslation();
-  const { isManager } = useAuth();
+  const { isManager, employee } = useAuth();
   const { unread } = useUnread();
   const { pathname } = useLocation();
   const [online, setOnline] = useState(navigator.onLine);
@@ -24,13 +25,20 @@ export function Layout() {
     };
   }, []);
 
+  // Unten auf dem Handy: fünf Bereiche. Profil und Verwaltung liegen oben rechts
+  // (am Computer stehen alle im Seitenmenü).
   const items = [
+    { to: '/start', label: t('nav.home'), icon: <HomeIcon /> },
     { to: '/chat', label: t('nav.chat'), icon: <ChatIcon />, badge: unread },
     { to: '/aufgaben', label: t('nav.tasks'), icon: <TasksIcon /> },
     { to: '/schulungen', label: t('nav.training'), icon: <TrainingIcon /> },
+    { to: '/team', label: t('nav.team'), icon: <TeamIcon /> },
+  ];
+  const deskOnly = [
     ...(isManager ? [{ to: '/verwaltung', label: t('nav.admin'), icon: <AdminIcon /> }] : []),
     { to: '/profil', label: t('nav.profile'), icon: <ProfileIcon /> },
   ];
+  const wide = ['/verwaltung', '/aufgaben', '/team'].some((p) => pathname.startsWith(p));
   // Im geöffneten Chat braucht das Eingabefeld den Platz der unteren Leiste
   const inRoom = /^\/chat\/.+/.test(pathname);
 
@@ -38,7 +46,14 @@ export function Layout() {
     <div className={`app-shell ${inRoom ? 'in-room' : ''}`}>
       <header className="topbar">
         <Wordmark />
-        <img src="/logo-negativ.png" alt="Bodenmaiser Hof" />
+        <div className="topbar-actions">
+          {isManager && (
+            <Link to="/verwaltung" className="icon-btn" aria-label={t('nav.admin')}><SettingsIcon /></Link>
+          )}
+          <Link to="/profil" className="avatar" aria-label={t('nav.profile')}>
+            {employee ? initials(`${employee.first_name} ${employee.last_name}`) : ''}
+          </Link>
+        </div>
       </header>
       {!online && <div className="offline-bar">{t('app.offline')}</div>}
       <nav className="bottomnav">
@@ -55,8 +70,15 @@ export function Layout() {
             <span>{i.label}</span>
           </NavLink>
         ))}
+        <span className="nav-spacer" />
+        {deskOnly.map((i) => (
+          <NavLink key={i.to} to={i.to} className={({ isActive }) => `desk-only ${isActive ? 'active' : ''}`}>
+            <span className="nav-icon">{i.icon}</span>
+            <span>{i.label}</span>
+          </NavLink>
+        ))}
       </nav>
-      <main className={`screen ${pathname.startsWith('/verwaltung') || pathname.startsWith('/aufgaben') ? 'wide' : ''}`}>
+      <main className={`screen ${wide ? 'wide' : ''}`}>
         <Outlet />
       </main>
     </div>

@@ -5,6 +5,8 @@ export type Course = {
   lang: string;
   pass_percent: number;
   published: boolean;
+  repeat_months: number | null;
+  due_days: number;
   created_by: string | null;
   created_at: string;
   updated_at: string;
@@ -31,5 +33,8 @@ export type MyCourse = {
   has_quiz: boolean;
   quiz_passed: boolean | null;
   completed_at: string | null;
+  status: 'open' | 'overdue' | 'done';
+  valid_until: string | null;
+  repeat_months: number | null;
 };
 export type QuizQuestion = { id: string; pos: number; question: string; options: string[] };

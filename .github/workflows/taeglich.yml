@@ -1,0 +1,34 @@
+# Tägliche Runde jeden Morgen gegen 8 Uhr: Schulungs-Erinnerungen,
+# montags eine Übersicht für Manager, Geburtstags-Benachrichtigung.
+# Kann unter Actions → "Tägliche Erinnerungen" → "Run workflow" auch von Hand gestartet werden.
+name: Tägliche Erinnerungen
+
+on:
+  schedule:
+    - cron: '0 7 * * *'   # 7:00 UTC = 8:00 Uhr Winterzeit, 9:00 Uhr Sommerzeit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  erinnern:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - name: Erinnerungen verschicken
+        run: |
+          SERVICE_KEY=$(curl -sf -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            "https://api.supabase.com/v1/projects/$PROJECT_REF/api-keys?reveal=true" \
+            | jq -r '[.[] | select(.name == "service_role" or .type == "secret") | .api_key | select(. != null)][0] // empty')
+          if [ -z "$SERVICE_KEY" ]; then echo "::error::Konnte den Server-Schlüssel nicht abrufen."; exit 1; fi
+          echo "::add-mask::$SERVICE_KEY"
+          RES=$(curl -s -w '\n%{http_code}' "https://$PROJECT_REF.supabase.co/functions/v1/notify" \
+            -H "Authorization: Bearer $SERVICE_KEY" -H "apikey: $SERVICE_KEY" -H 'Content-Type: application/json' \
+            -d '{"type":"daily"}')
+          CODE=$(echo "$RES" | tail -1)
+          echo "$RES" | head -1
+          if [ "$CODE" != "200" ]; then echo "::error::Fehlgeschlagen (Antwort $CODE): $(echo "$RES" | head -1)"; exit 1; fi
+          echo "### Erledigt: $(echo "$RES" | head -1)" >> "$GITHUB_STEP_SUMMARY"

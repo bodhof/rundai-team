@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-export type Bucket = 'chat' | 'training' | 'tasks';
+export type Bucket = 'chat' | 'training' | 'tasks' | 'feed';
 
 // Fotos vor dem Hochladen verkleinern (spart Datenvolumen im schwachen WLAN)
 export async function compressImage(file: File, maxSize = 1600, quality = 0.82): Promise<Blob> {

@@ -1,6 +1,6 @@
 import i18n from '../i18n';
 
-const locale = () => ({ de: 'de-DE', en: 'en-GB', ar: 'ar' })[i18n.language as 'de'] ?? 'de-DE';
+export const locale = () => ({ de: 'de-DE', en: 'en-GB', ar: 'ar' })[i18n.language as 'de'] ?? 'de-DE';
 
 export const todayISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
 

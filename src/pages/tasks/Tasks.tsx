@@ -308,6 +308,8 @@ function TaskRow({ x, me, names, listName, inMyDay, onToggle, onStar, onOpen }: 
   if (x.requires_photo) meta.push(<span key="p">📷</span>);
   if (x.assigned_to) meta.push(<span key="a">👤 {x.assigned_to === me ? t('tasks.me') : names.get(x.assigned_to) ?? ''}</span>);
   if (x.notes) meta.push(<span key="n">📝</span>);
+  const files = x.task_attachments?.[0]?.count ?? 0;
+  if (files) meta.push(<span key="f">📎 {files}</span>);
   return (
     <div className={`list-item task-row ${x.completed_at ? 'done' : ''}`}>
       <button className="check-btn" onClick={onToggle} aria-label={t('tasks.complete')}><CheckCircle done={!!x.completed_at} /></button>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import type { MyCourse } from '../../lib/training';
-import { formatDay, isOverdue } from '../../lib/format';
+import { formatDay } from '../../lib/format';
 import { Translated } from '../../components/Translated';
 import { TrainingIcon } from '../../components/Icons';
 
@@ -19,8 +19,8 @@ export function TrainingList() {
   if (error) return <div className="notice error">{t('app.error')}</div>;
   if (!rows) return <p className="muted">{t('app.loading')}</p>;
 
-  const open = rows.filter((r) => !r.completed_at);
-  const done = rows.filter((r) => r.completed_at);
+  const open = rows.filter((r) => r.status !== 'done');
+  const done = rows.filter((r) => r.status === 'done');
 
   return (
     <>
@@ -43,15 +43,25 @@ function CourseCard({ c }: { c: MyCourse }) {
   const { t } = useTranslation();
   const steps = Number(c.lessons) + (c.has_quiz ? 1 : 0);
   const doneSteps = c.lessons_done + (c.quiz_passed ? 1 : 0);
-  const pct = c.completed_at ? 100 : steps ? Math.round((doneSteps / steps) * 100) : 0;
+  const finished = c.status === 'done';
+  const pct = finished ? 100 : steps ? Math.round((doneSteps / steps) * 100) : 0;
   return (
     <Link to={`/schulungen/${c.id}`} className="card course-card">
       <div className="row-between">
         <Translated text={c.title} lang={c.lang} className="title" />
-        {c.completed_at ? <span className="chip ok">✓ {t('training.completed')}</span> : c.due_date && (
-          <span className={`chip ${isOverdue(c.due_date) ? 'orange' : ''}`}>{t('training.dueBy', { date: formatDay(c.due_date) })}</span>
+        {finished ? <span className="chip ok">✓ {t('training.completed')}</span> : c.status === 'overdue' ? (
+          <span className="chip danger">{t('training.overdue')}</span>
+        ) : c.due_date && (
+          <span className="chip">{t('training.dueBy', { date: formatDay(c.due_date) })}</span>
         )}
       </div>
+      {c.repeat_months && (
+        <div className="small muted">
+          🔁 {t('courses.everyMonths', { count: c.repeat_months })}
+          {finished && c.valid_until && ` · ${t('courses.validUntil', { date: formatDay(c.valid_until) })}`}
+          {c.status === 'overdue' && c.due_date && ` · ${t('training.dueBy', { date: formatDay(c.due_date) })}`}
+        </div>
+      )}
       {c.description && <Translated text={c.description} lang={c.lang} as="p" className="small muted clamp" />}
       <div className="progress"><div style={{ width: `${pct}%` }} /></div>
       <div className="small muted">{t('training.progress', { done: doneSteps, total: steps })}</div>

@@ -11,6 +11,16 @@ type EmployeeInput = {
   role?: 'employee' | 'manager' | 'owner';
   language?: 'de' | 'en' | 'ar';
   department_ids?: string[];
+  job_title?: string;
+  birthday?: string | null;
+  hire_date?: string | null;
+};
+
+const isoDate = (v: string | null | undefined, field: string) => {
+  const d = (v ?? '').trim();
+  if (!d) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) throw new HttpError(400, `${field}_invalid`);
+  return d;
 };
 
 function clean(input: EmployeeInput) {
@@ -23,7 +33,12 @@ function clean(input: EmployeeInput) {
   if (!['employee', 'manager', 'owner'].includes(role)) throw new HttpError(400, 'role_invalid');
   const language = input.language ?? 'de';
   if (!['de', 'en', 'ar'].includes(language)) throw new HttpError(400, 'language_invalid');
-  return { first_name, last_name: (input.last_name ?? '').trim(), phone, email, role, language };
+  return {
+    first_name, last_name: (input.last_name ?? '').trim(), phone, email, role, language,
+    job_title: (input.job_title ?? '').trim(),
+    birthday: isoDate(input.birthday, 'birthday'),
+    hire_date: isoDate(input.hire_date, 'hire_date'),
+  };
 }
 
 serve(async (req) => {

@@ -23,6 +23,9 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
     role: (employee?.role ?? 'employee') as Role,
     language: (employee?.language ?? 'de') as Language,
     department_ids: employee?.department_ids ?? [],
+    job_title: employee?.job_title ?? '',
+    birthday: employee?.birthday ?? '',
+    hire_date: employee?.hire_date ?? '',
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -95,6 +98,20 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
           <span>{t('admin.email')}</span>
           <input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
         </label>
+        <label className="field">
+          <span>{t('admin.jobTitle')}</span>
+          <input type="text" value={form.job_title} placeholder={t('admin.jobTitleHint')} onChange={(e) => set('job_title', e.target.value)} />
+        </label>
+        <div className="row">
+          <label className="field">
+            <span>{t('admin.birthday')}</span>
+            <input type="date" value={form.birthday} max={new Date().toISOString().slice(0, 10)} onChange={(e) => set('birthday', e.target.value)} />
+          </label>
+          <label className="field">
+            <span>{t('admin.hireDate')}</span>
+            <input type="date" value={form.hire_date} onChange={(e) => set('hire_date', e.target.value)} />
+          </label>
+        </div>
         <div className="row">
           <label className="field">
             <span>{t('admin.role')}</span>

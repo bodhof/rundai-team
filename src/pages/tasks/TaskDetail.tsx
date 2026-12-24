@@ -4,9 +4,9 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { notifyTask, type Recurrence, type Task, type TaskList } from '../../lib/tasks';
 import { todayISO } from '../../lib/format';
-import { compressImage, uploadFile } from '../../lib/storage';
+import { compressImage, signedUrl, uploadFile } from '../../lib/storage';
 import { useSignedUrl } from '../../lib/useSignedUrl';
-import { CheckCircle, StarIcon } from '../../components/Icons';
+import { CheckCircle, ImageIcon, StarIcon } from '../../components/Icons';
 import { Translated } from '../../components/Translated';
 import { useAutoTranslate } from '../../lib/translate';
 
@@ -30,6 +30,8 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
   const canDelete = task.created_by === me || isManager;
   const titleTr = useAutoTranslate(task.title, task.lang);
   const notesTr = useAutoTranslate(task.notes, task.lang);
+  const [interval, setInterval_] = useState(String(task.recurrence_interval ?? 1));
+  useEffect(() => setInterval_(String(task.recurrence_interval ?? 1)), [task.id, task.recurrence_interval]);
 
   useEffect(() => {
     setTitle(task.title);
@@ -140,6 +142,23 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
             {RECURRENCES.map((r) => <option key={r} value={r}>{t(`tasks.rec.${r}`)}</option>)}
           </select>
         </label>
+        {task.recurrence && task.recurrence !== 'weekdays' && (
+          <label className="field inline">
+            <span>{t('tasks.every')}</span>
+            <span className="row-start interval">
+              <input
+                type="number" min={1} max={99} inputMode="numeric" value={interval}
+                onChange={(e) => setInterval_(e.target.value)}
+                onBlur={() => {
+                  const n = Math.min(99, Math.max(1, parseInt(interval) || 1));
+                  setInterval_(String(n));
+                  if (n !== task.recurrence_interval) update({ recurrence_interval: n });
+                }}
+              />
+              <span>{t(`tasks.unit.${task.recurrence}`, { count: Number(interval) || 1 })}</span>
+            </span>
+          </label>
+        )}
         <label className="field inline">
           <span>📋 {t('tasks.list')}</span>
           <select value={task.list_id} onChange={(e) => update({ list_id: e.target.value })}>
@@ -183,6 +202,8 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
         </div>
       )}
 
+      <Attachments taskId={task.id} me={me} isManager={isManager} />
+
       <label className="field">
         <span>{t('tasks.notes')}</span>
         <textarea rows={3} dir="auto" value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== task.notes && update({ notes })} />
@@ -197,6 +218,75 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
         {canDelete && <button className="btn danger" onClick={remove}>{t('admin.delete')}</button>}
         <button className="btn secondary" onClick={onClose}>{t('app.close')}</button>
       </div>
+    </div>
+  );
+}
+
+type Attachment = { id: string; path: string; name: string; type: 'image' | 'file'; created_by: string | null };
+
+// Bilder und Dateien an einer Aufgabe
+function Attachments({ taskId, me, isManager }: { taskId: string; me: string; isManager: boolean }) {
+  const { t } = useTranslation();
+  const [items, setItems] = useState<(Attachment & { url: string | null })[]>([]);
+  const [busy, setBusy] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+
+  const load = async () => {
+    const { data } = await supabase.from('task_attachments').select('id, path, name, type, created_by').eq('task_id', taskId).order('created_at');
+    const rows = (data ?? []) as Attachment[];
+    setItems(await Promise.all(rows.map(async (r) => ({ ...r, url: await signedUrl('tasks', r.path) }))));
+  };
+  useEffect(() => {
+    load();
+  }, [taskId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function add(files: FileList | null) {
+    if (!files?.length) return;
+    setBusy(true);
+    try {
+      for (const f of Array.from(files)) {
+        const isImage = f.type.startsWith('image/');
+        const path = await uploadFile('tasks', taskId, isImage ? await compressImage(f) : f, f.name);
+        await supabase.from('task_attachments').insert({ task_id: taskId, path, name: f.name, type: isImage ? 'image' : 'file', created_by: me });
+      }
+      await load();
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = '';
+    }
+  }
+
+  async function remove(id: string) {
+    if (!confirm(t('tasks.removeAttachment'))) return;
+    await supabase.from('task_attachments').delete().eq('id', id);
+    setItems((l) => l.filter((x) => x.id !== id));
+  }
+
+  return (
+    <div className="card tight">
+      <div className="row-between">
+        <h3 style={{ margin: '8px 0' }}>{t('tasks.attachments')}</h3>
+        <button className="btn ghost small" disabled={busy} onClick={() => input.current?.click()}>
+          <ImageIcon /> {busy ? t('app.loading') : t('tasks.addAttachment')}
+        </button>
+      </div>
+      <input ref={input} type="file" accept="image/*,application/pdf" multiple hidden onChange={(e) => add(e.target.files)} />
+      {items.length > 0 && (
+        <div className="attach-grid">
+          {items.map((a) => (
+            <div key={a.id} className="attach">
+              {a.type === 'image' ? (
+                <a href={a.url ?? '#'} target="_blank" rel="noreferrer"><img src={a.url ?? ''} alt={a.name} /></a>
+              ) : (
+                <a href={a.url ?? '#'} target="_blank" rel="noreferrer" className="attach-file">📄 <span className="ellipsis">{a.name}</span></a>
+              )}
+              {(a.created_by === me || isManager) && (
+                <button className="attach-del" aria-label={t('chat.delete')} onClick={() => remove(a.id)}>✕</button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

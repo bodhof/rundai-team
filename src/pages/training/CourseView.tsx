@@ -24,6 +24,8 @@ export function CourseView() {
 
   const load = useCallback(async () => {
     if (!id || !employee) return;
+    // Ist eine wiederkehrende Schulung abgelaufen, beginnt ein neuer Durchgang
+    await supabase.rpc('start_course', { p_course: id });
     const [c, l, q, p] = await Promise.all([
       supabase.from('courses').select('*').eq('id', id).single(),
       supabase.from('course_lessons').select('*').eq('course_id', id).order('position'),
