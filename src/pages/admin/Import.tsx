@@ -12,9 +12,17 @@ type PreviewUser = {
   email: string | null;
   role: 'employee' | 'manager' | 'owner';
   departments: string[];
+  birthday: string | null;
+  hire_date: string | null;
+  job_title: string;
+  language: 'de' | 'en' | 'ar';
   problem: string | null;
 };
-type Preview = { users: PreviewUser[]; new_departments: string[] };
+type Preview = {
+  users: PreviewUser[]; new_departments: string[];
+  fields_used?: { birthday: string[]; hire_date: string[]; job_title: string[] }; all_fields?: string[];
+};
+const dmy = (d: string) => d.split('-').reverse().join('.');
 type Result = { created: number; updated: number; failed: { name: string; reason: string }[]; new_departments: string[] };
 
 export function Import() {
@@ -78,6 +86,17 @@ export function Import() {
 
       {preview && (
         <>
+          {preview.fields_used && (
+            <div className="notice info small">
+              <div>{t('admin.importFields')}</div>
+              <div>🎂 {t('admin.birthday')}: <b>{preview.fields_used.birthday.join(', ') || t('admin.importFieldNone')}</b></div>
+              <div>📅 {t('admin.hireDate')}: <b>{preview.fields_used.hire_date.join(', ') || t('admin.importFieldNone')}</b></div>
+              <div>💼 {t('admin.jobTitle')}: <b>{preview.fields_used.job_title.join(', ') || t('admin.importFieldNone')}</b></div>
+              {preview.all_fields && preview.all_fields.length > 0 && (
+                <div className="muted" style={{ marginTop: 6 }}>{t('admin.importAllFields', { names: preview.all_fields.join(', ') })}</div>
+              )}
+            </div>
+          )}
           {preview.new_departments.length > 0 && (
             <div className="notice info">{t('admin.importNewDepartments', { names: preview.new_departments.join(', ') })}</div>
           )}
@@ -90,6 +109,11 @@ export function Import() {
                     {u.first_name} {u.last_name}
                   </div>
                   <div className="small muted" dir="ltr" style={{ textAlign: 'start' }}>{u.phone && formatPhone(u.phone)}</div>
+                  {(u.job_title || u.birthday || u.hire_date) && (
+                    <div className="small muted">
+                      {[u.job_title, u.birthday && `🎂 ${dmy(u.birthday)}`, u.hire_date && `${t('admin.hireDate')} ${dmy(u.hire_date)}`].filter(Boolean).join(' · ')}
+                    </div>
+                  )}
                   <div>
                     {u.role !== 'employee' && <span className="chip ink">{t(`role.${u.role}`)}</span>}
                     {u.departments.map((d) => (

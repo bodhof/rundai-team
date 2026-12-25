@@ -4,6 +4,7 @@ const ar: Messages = {
   app: { name: 'Rundai.Team', close: 'إغلاق', loading: 'جارٍ التحميل …', save: 'حفظ', saved: 'تم الحفظ', cancel: 'إلغاء', back: 'رجوع', error: 'لم ينجح ذلك. يرجى المحاولة مرة أخرى.', offline: 'لا يوجد اتصال بالإنترنت. سيتم تحميل التحديثات عند عودة الاتصال.', notConfigured: 'التطبيق غير متصل بالخادم بعد. راجع الدليل، الخطوة 2.' },
   lang: { de: 'Deutsch', en: 'English', ar: 'العربية', choose: 'اللغة' },
   login: {
+    notReleased: 'لم يتم تفعيل وصولك بعد. يرجى التواصل مع مديرك.',
     welcome: 'أهلاً بك في الفريق',
     phoneLabel: 'رقم هاتفك المحمول',
     phoneHint: 'سنرسل لك رمزاً عبر رسالة نصية.',
@@ -169,6 +170,13 @@ const ar: Messages = {
   },
   role: { employee: 'موظف/ة', manager: 'مدير/ة', owner: 'المالك/ة' },
   admin: {
+    grantNow: 'منح الوصول فوراً (وإلا لاحقاً)', notReleased: 'لم يُفعَّل بعد',
+    notReleasedText: 'لا يمكن لهذا الشخص تسجيل الدخول بعد. لم تُرسل أي رسالة.', grantAccess: 'منح الوصول الآن',
+    waitingRelease: '{{count}} أشخاص لا يمكنهم تسجيل الدخول حتى تمنحهم الوصول. لم يتم إشعار أحد.',
+    waitingRelease_one: 'شخص واحد لا يمكنه تسجيل الدخول حتى تمنحه الوصول.',
+    releaseAll: 'منح الوصول للجميع ({{count}})', releaseAllConfirm: 'منح الوصول لـ {{count}} أشخاص؟ بعدها يمكنهم تسجيل الدخول برقم هاتفهم.',
+    importFields: 'سيتم استيراد هذه الحقول من Connecteam:', importFieldNone: 'غير موجود',
+    importAllFields: 'جميع الحقول الإضافية في Connecteam: {{names}}. إذا كان هناك شيء ناقص، أخبرنا.',
     jobTitle: 'الوظيفة', jobTitleHint: 'مثلاً: رئيس الاستقبال', birthday: 'تاريخ الميلاد', hireDate: 'تاريخ بدء العمل',
     title: 'الإدارة',
     groups: 'مجموعات المحادثة',

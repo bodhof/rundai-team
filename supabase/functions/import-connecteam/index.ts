@@ -1,18 +1,21 @@
 // Einmaliger Import der Mitarbeiterliste aus Connecteam.
 //   { "mode": "preview" }  → zeigt, was importiert würde, ändert nichts
 //   { "mode": "apply" }    → legt Abteilungen und Mitarbeitende an bzw. aktualisiert sie
+// Übernommen werden: Name, Handynummer, E-Mail, Rolle, Abteilungen, Geburtstag, Eintrittsdatum,
+// Funktion und (nur bei neuen Personen) die Sprache des Handys.
+// Es wird niemand benachrichtigt. Neue Personen können sich erst nach der Freigabe anmelden.
 // Nur für Inhaber. Benötigt das Secret CONNECTEAM_API_KEY.
 //
 // Abteilungen kommen aus einem Auswahlfeld in Connecteam, dessen Name "Abteilung" oder
 // "Department" enthält (anderer Name über das Secret CONNECTEAM_DEPARTMENT_FIELD).
 // Gibt es so ein Feld nicht, werden die Smart Groups genutzt, deren Name einer Abteilung entspricht.
 import { adminClient, getCaller, HttpError, isOwnerCaller, json, serve } from '../_shared/http.ts';
-import { ensureAuthUser, setDepartments } from '../_shared/employees.ts';
+import { ensureAuthUser, lockLogin, setDepartments } from '../_shared/employees.ts';
 import { normalizePhone } from '../_shared/phone.ts';
+import { extractProfile, mapLanguage, type CtCustomField } from '../_shared/ctfields.ts';
 
 const API = 'https://api.connecteam.com';
 
-type CtCustomField = { name: string; type: string; value: unknown };
 type CtUser = {
   userId: number;
   firstName?: string;
@@ -23,6 +26,7 @@ type CtUser = {
   isArchived?: boolean;
   customFields?: CtCustomField[];
   smartGroupsIds?: number[];
+  deviceLocale?: string | null;
 };
 
 async function ct<T>(path: string): Promise<T> {
@@ -94,6 +98,7 @@ serve(async (req) => {
 
   const rows = users.map((u) => {
     const phone = normalizePhone(u.phoneNumber ?? '');
+    const profile = extractProfile(u.customFields ?? []);
     return {
       connecteam_id: u.userId,
       first_name: (u.firstName ?? '').trim(),
@@ -102,6 +107,11 @@ serve(async (req) => {
       email: (u.email ?? '').trim() || null,
       role: mapRole(u.userType),
       departments: departmentsOf(u, fieldName, groups, known),
+      birthday: profile.birthday,
+      hire_date: profile.hire_date,
+      job_title: profile.job_title,
+      language: mapLanguage(u.deviceLocale),
+      used: profile.used,
       problem: !phone ? 'phone_invalid' : !(u.firstName ?? '').trim() ? 'name_missing' : null,
     };
   });
@@ -111,7 +121,14 @@ serve(async (req) => {
   ];
 
   if (mode !== 'apply') {
-    return json({ users: rows, new_departments: newDepartments });
+    // Welche Connecteam-Felder wofür genutzt werden (zur Kontrolle in der Vorschau)
+    const fieldsUsed = {
+      birthday: [...new Set(rows.map((r) => r.used.birthday).filter(Boolean))],
+      hire_date: [...new Set(rows.map((r) => r.used.hire_date).filter(Boolean))],
+      job_title: [...new Set(rows.map((r) => r.used.job_title).filter(Boolean))],
+    };
+    const allFields = [...new Set(users.flatMap((u) => (u.customFields ?? []).map((f) => f.name)))];
+    return json({ users: rows.map(({ used: _u, ...r }) => r), new_departments: newDepartments, fields_used: fieldsUsed, all_fields: allFields });
   }
 
   for (const name of newDepartments) {
@@ -147,6 +164,10 @@ serve(async (req) => {
         email: r.email,
         role: r.role,
         user_id,
+        // Leere Werte aus Connecteam überschreiben nichts, was schon in Rundai.Team eingetragen ist
+        ...(r.birthday ? { birthday: r.birthday } : {}),
+        ...(r.hire_date ? { hire_date: r.hire_date } : {}),
+        ...(r.job_title ? { job_title: r.job_title } : {}),
       };
       let id: string;
       if (existing) {
@@ -155,7 +176,9 @@ serve(async (req) => {
         id = existing.id;
         updated++;
       } else {
-        const { data, error } = await admin.from('employees').insert(record).select('id').single();
+        // Neue Personen können sich erst anmelden, wenn der Zugang freigegeben wird. Es geht keine Nachricht hinaus.
+        await lockLogin(admin, user_id);
+        const { data, error } = await admin.from('employees').insert({ ...record, language: r.language, access_enabled: false }).select('id').single();
         if (error) throw error;
         id = data.id;
         created++;

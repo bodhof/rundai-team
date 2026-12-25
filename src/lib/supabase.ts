@@ -32,6 +32,7 @@ export type Employee = {
   job_title: string;
   phone_visible: boolean;
   birthday_visible: boolean;
+  access_enabled: boolean;
 };
 
 export type Department = { id: string; name: string; sort_order: number };

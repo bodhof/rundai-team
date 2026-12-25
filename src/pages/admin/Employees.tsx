@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supabase, type Department, type Employee } from '../../lib/supabase';
+import { callFunction, supabase, type Department, type Employee } from '../../lib/supabase';
+import { useAuth } from '../../lib/auth';
 import { Sheet } from '../../components/Sheet';
 import { EmployeeForm } from './EmployeeForm';
 
@@ -66,6 +67,7 @@ export function Employees() {
         <button className="btn" onClick={() => setEditing('new')}>+ {t('admin.add')}</button>
       </div>
 
+      <ReleaseBanner rows={rows} onDone={load} />
       <p className="small muted">{t('admin.count', { count: filtered.length })}</p>
       <div className="list">
         {filtered.map((r) => (
@@ -79,6 +81,7 @@ export function Employees() {
               </div>
               <div>
                 {!r.is_active && <span className="chip orange">{t('admin.blocked')}</span>}
+                {r.is_active && !r.access_enabled && <span className="chip">🔒 {t('admin.notReleased')}</span>}
                 {r.role !== 'employee' && <span className="chip ink">{t(`role.${r.role}`)}</span>}
                 {r.department_ids.map((id) => (
                   <span key={id} className="chip">{deptName.get(id)}</span>
@@ -103,5 +106,30 @@ export function Employees() {
         )}
       </Sheet>
     </>
+  );
+}
+
+// Hinweis und Knopf: Zugang für alle noch nicht freigegebenen Personen auf einmal freischalten
+function ReleaseBanner({ rows, onDone }: { rows: EmployeeRow[]; onDone: () => void }) {
+  const { t } = useTranslation();
+  const { isOwner } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const waiting = rows.filter((r) => r.is_active && !r.access_enabled).length;
+  if (!waiting) return null;
+  async function releaseAll() {
+    if (!window.confirm(t('admin.releaseAllConfirm', { count: waiting }))) return;
+    setBusy(true);
+    try {
+      await callFunction('admin-employees', { action: 'enable_access', all: true });
+      onDone();
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="notice info">
+      <div>🔒 {t('admin.waitingRelease', { count: waiting })}</div>
+      {isOwner && <button className="btn small" style={{ marginTop: 8 }} disabled={busy} onClick={releaseAll}>{t('admin.releaseAll', { count: waiting })}</button>}
+    </div>
   );
 }

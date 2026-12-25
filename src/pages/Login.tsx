@@ -6,6 +6,7 @@ import { LanguagePicker } from '../components/LanguagePicker';
 
 function errorKey(err: { status?: number; message?: string; code?: string }): string {
   const msg = (err.message ?? '').toLowerCase();
+  if (err.code === 'user_banned' || msg.includes('banned')) return 'login.notReleased';
   if (err.status === 429 || msg.includes('rate') || msg.includes('too many')) return 'login.tooMany';
   if (msg.includes('signup') || msg.includes('not found') || err.code === 'otp_disabled') return 'login.unknownNumber';
   if (err.code === 'sms_send_failed' || msg.includes('sms') || msg.includes('provider')) return 'login.smsFailed';
@@ -39,7 +40,10 @@ export function Login() {
     setBusy(true);
     const { error } = await supabase.auth.verifyOtp({ phone, token: code.trim(), type: 'sms' });
     setBusy(false);
-    if (error) setError(error.status === 429 ? 'login.tooMany' : 'login.codeWrong');
+    if (error) {
+      const banned = error.code === 'user_banned' || /banned/i.test(error.message ?? '');
+      setError(banned ? 'login.notReleased' : error.status === 429 ? 'login.tooMany' : 'login.codeWrong');
+    }
   }
 
   return (

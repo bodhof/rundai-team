@@ -1,6 +1,6 @@
 // Mitarbeitende anlegen, ändern, sperren und entsperren. Nur für Manager und Inhaber.
 import { adminClient, getCaller, HttpError, isManagerCaller, isOwnerCaller, json, serve } from '../_shared/http.ts';
-import { ensureAuthUser, setActive, setDepartments } from '../_shared/employees.ts';
+import { enableAccess, ensureAuthUser, lockLogin, setActive, setDepartments } from '../_shared/employees.ts';
 import { normalizePhone } from '../_shared/phone.ts';
 
 type EmployeeInput = {
@@ -57,9 +57,12 @@ serve(async (req) => {
     if (existing) throw new HttpError(409, 'phone_exists');
 
     const user_id = await ensureAuthUser(admin, data.phone);
+    // Zugang sofort nur, wenn ausdrücklich gewünscht (oder beim Anlegen der ersten Person über GitHub)
+    const access_enabled = 'service' in caller || body.access_enabled === true;
+    if (!access_enabled) await lockLogin(admin, user_id);
     const { data: emp, error } = await admin
       .from('employees')
-      .insert({ ...data, user_id })
+      .insert({ ...data, user_id, access_enabled })
       .select('id')
       .single();
     if (error) throw error;
@@ -96,6 +99,17 @@ serve(async (req) => {
     if (error) throw error;
     await setDepartments(admin, id, body.employee.department_ids ?? []);
     return json({ id });
+  }
+
+  // Zugang freigeben: einzelne Personen ({ ids: [...] }) oder alle noch nicht freigegebenen ({ all: true })
+  if (action === 'enable_access') {
+    if (!isOwnerCaller(caller)) throw new HttpError(403, 'owner_only');
+    let ids: string[] = Array.isArray(body.ids) ? body.ids : [];
+    if (body.all === true) {
+      const { data } = await admin.from('employees').select('id').eq('access_enabled', false).eq('is_active', true);
+      ids = (data ?? []).map((r) => r.id);
+    }
+    return json({ enabled: ids.length ? await enableAccess(admin, ids) : 0 });
   }
 
   if (action === 'set_active') {

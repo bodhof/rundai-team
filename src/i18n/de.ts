@@ -2,6 +2,7 @@ const de = {
   app: { name: 'Rundai.Team', close: 'Schließen', loading: 'Lädt …', save: 'Speichern', saved: 'Gespeichert', cancel: 'Abbrechen', back: 'Zurück', error: 'Das hat nicht geklappt. Bitte versuche es noch einmal.', offline: 'Kein Internet. Änderungen werden geladen, sobald wieder Netz da ist.', notConfigured: 'Die App ist noch nicht mit dem Server verbunden. Siehe Anleitung, Schritt 2.' },
   lang: { de: 'Deutsch', en: 'English', ar: 'العربية', choose: 'Sprache' },
   login: {
+    notReleased: 'Dein Zugang ist noch nicht freigeschaltet. Bitte melde dich bei deiner Führungskraft.',
     welcome: 'Willkommen im Team',
     phoneLabel: 'Deine Handynummer',
     phoneHint: 'Wir schicken dir einen Code per SMS.',
@@ -167,6 +168,13 @@ const de = {
   },
   role: { employee: 'Mitarbeiter/in', manager: 'Manager/in', owner: 'Inhaber/in' },
   admin: {
+    grantNow: 'Zugang sofort freischalten (sonst später)', notReleased: 'noch nicht freigeschaltet',
+    notReleasedText: 'Diese Person kann sich noch nicht anmelden. Es wurde keine Nachricht verschickt.', grantAccess: 'Zugang jetzt freischalten',
+    waitingRelease: '{{count}} Personen können sich noch nicht anmelden, bis du den Zugang freischaltest. Es wurde niemand benachrichtigt.',
+    waitingRelease_one: '1 Person kann sich noch nicht anmelden, bis du den Zugang freischaltest.',
+    releaseAll: 'Alle {{count}} freischalten', releaseAllConfirm: 'Zugang für {{count}} Personen freischalten? Danach können sie sich mit ihrer Handynummer anmelden.',
+    importFields: 'Diese Felder aus Connecteam werden übernommen:', importFieldNone: 'nicht gefunden',
+    importAllFields: 'Alle Zusatzfelder in Connecteam: {{names}}. Fehlt etwas, sag Bescheid.',
     jobTitle: 'Funktion', jobTitleHint: 'z. B. Rezeptionsleitung', birthday: 'Geburtstag', hireDate: 'Eintrittsdatum',
     title: 'Verwaltung',
     groups: 'Chat-Gruppen',

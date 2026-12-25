@@ -27,6 +27,7 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
     birthday: employee?.birthday ?? '',
     hire_date: employee?.hire_date ?? '',
   });
+  const [grantNow, setGrantNow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,7 +51,21 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
     setError(null);
     try {
       if (employee) await callFunction('admin-employees', { action: 'update', id: employee.id, employee: form });
-      else await callFunction('admin-employees', { action: 'create', employee: form });
+      else await callFunction('admin-employees', { action: 'create', employee: form, access_enabled: grantNow });
+      onDone();
+    } catch (err) {
+      showError(err);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function grantAccess() {
+    if (!employee) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await callFunction('admin-employees', { action: 'enable_access', ids: [employee.id] });
       onDone();
     } catch (err) {
       showError(err);
@@ -141,6 +156,18 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
             ))}
           </div>
         </div>
+        {!employee && (
+          <label className="check">
+            <input type="checkbox" checked={grantNow} onChange={(e) => setGrantNow(e.target.checked)} />
+            <span>{t('admin.grantNow')}</span>
+          </label>
+        )}
+        {employee && !employee.access_enabled && (
+          <div className="notice info">
+            {t('admin.notReleasedText')}
+            {isOwner && <button type="button" className="btn small" style={{ marginTop: 8 }} disabled={busy} onClick={grantAccess}>{t('admin.grantAccess')}</button>}
+          </div>
+        )}
         <div className="stack">
           <button className="btn">{busy ? t('app.loading') : t('app.save')}</button>
           {employee && !isSelf && (

@@ -4,6 +4,7 @@ const en: Messages = {
   app: { name: 'Rundai.Team', close: 'Close', loading: 'Loading …', save: 'Save', saved: 'Saved', cancel: 'Cancel', back: 'Back', error: 'That didn’t work. Please try again.', offline: 'No internet. Updates will load as soon as you are back online.', notConfigured: 'The app is not connected to the server yet. See the guide, step 2.' },
   lang: { de: 'Deutsch', en: 'English', ar: 'العربية', choose: 'Language' },
   login: {
+    notReleased: 'Your access has not been released yet. Please contact your manager.',
     welcome: 'Welcome to the team',
     phoneLabel: 'Your mobile number',
     phoneHint: 'We will send you a code by text message.',
@@ -169,6 +170,13 @@ const en: Messages = {
   },
   role: { employee: 'Employee', manager: 'Manager', owner: 'Owner' },
   admin: {
+    grantNow: 'Give access right away (otherwise later)', notReleased: 'not released yet',
+    notReleasedText: 'This person cannot sign in yet. No message was sent.', grantAccess: 'Give access now',
+    waitingRelease: '{{count}} people cannot sign in until you give them access. Nobody was notified.',
+    waitingRelease_one: '1 person cannot sign in until you give them access.',
+    releaseAll: 'Give access to all {{count}}', releaseAllConfirm: 'Give access to {{count}} people? They can then sign in with their mobile number.',
+    importFields: 'These Connecteam fields will be imported:', importFieldNone: 'not found',
+    importAllFields: 'All custom fields in Connecteam: {{names}}. If something is missing, let us know.',
     jobTitle: 'Job title', jobTitleHint: 'e.g. Head of reception', birthday: 'Birthday', hireDate: 'Start date',
     title: 'Admin',
     groups: 'Chat groups',
