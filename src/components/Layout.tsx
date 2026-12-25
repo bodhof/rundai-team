@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { useUnread } from '../lib/unread';
-import { AdminIcon, ChatIcon, HomeIcon, ProfileIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
+import { AdminIcon, BookIcon, ChatIcon, HomeIcon, ProfileIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
 import { Wordmark } from './Wordmark';
 import { Avatar } from './Avatar';
 
@@ -25,20 +25,21 @@ export function Layout() {
     };
   }, []);
 
-  // Unten auf dem Handy: fünf Bereiche. Profil und Verwaltung liegen oben rechts
+  // Unten auf dem Handy: fünf Bereiche. Team, Profil und Verwaltung liegen oben rechts
   // (am Computer stehen alle im Seitenmenü).
   const items = [
     { to: '/start', label: t('nav.home'), icon: <HomeIcon /> },
     { to: '/chat', label: t('nav.chat'), icon: <ChatIcon />, badge: unread },
     { to: '/aufgaben', label: t('nav.tasks'), icon: <TasksIcon /> },
     { to: '/schulungen', label: t('nav.training'), icon: <TrainingIcon /> },
-    { to: '/team', label: t('nav.team'), icon: <TeamIcon /> },
+    { to: '/wissen', label: t('nav.knowledge'), icon: <BookIcon /> },
   ];
   const deskOnly = [
+    { to: '/team', label: t('nav.team'), icon: <TeamIcon /> },
     ...(isManager ? [{ to: '/verwaltung', label: t('nav.admin'), icon: <AdminIcon /> }] : []),
     { to: '/profil', label: t('nav.profile'), icon: <ProfileIcon /> },
   ];
-  const wide = ['/verwaltung', '/aufgaben', '/team'].some((p) => pathname.startsWith(p));
+  const wide = ['/verwaltung', '/aufgaben', '/team', '/wissen'].some((p) => pathname.startsWith(p));
   // Im geöffneten Chat braucht das Eingabefeld den Platz der unteren Leiste
   const inRoom = /^\/chat\/.+/.test(pathname);
 
@@ -47,6 +48,7 @@ export function Layout() {
       <header className="topbar">
         <Wordmark />
         <div className="topbar-actions">
+          <Link to="/team" className="icon-btn" aria-label={t('nav.team')}><TeamIcon /></Link>
           {isManager && (
             <Link to="/verwaltung" className="icon-btn" aria-label={t('nav.admin')}><SettingsIcon /></Link>
           )}

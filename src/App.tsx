@@ -13,6 +13,8 @@ import { UnreadProvider } from './lib/unread';
 import { Profile } from './pages/Profile';
 import { Admin } from './pages/admin/Admin';
 import { Feed } from './pages/feed/Feed';
+import { Knowledge } from './pages/knowledge/Knowledge';
+import { DocumentView } from './pages/knowledge/DocumentView';
 import { AddressBook } from './pages/team/AddressBook';
 
 export function App() {
@@ -49,6 +51,9 @@ export function App() {
         <Route path="/aufgaben/:key" element={<Tasks />} />
         <Route path="/schulungen" element={<TrainingList />} />
         <Route path="/schulungen/:id" element={<CourseView />} />
+        <Route path="/wissen" element={<Knowledge />} />
+        <Route path="/wissen/ordner/:folderId" element={<Knowledge />} />
+        <Route path="/wissen/:id" element={<DocumentView />} />
         <Route path="/profil" element={<Profile />} />
         <Route path="/verwaltung/*" element={<Admin />} />
         <Route path="*" element={<Navigate to="/start" replace />} />

@@ -6,6 +6,7 @@ import { Departments } from './Departments';
 import { Import } from './Import';
 import { ChatGroups } from './ChatGroups';
 import { Courses } from './Courses';
+import { KnowledgeAdmin } from './KnowledgeAdmin';
 import { CourseEditor } from './CourseEditor';
 
 export function Admin() {
@@ -22,6 +23,7 @@ export function Admin() {
         <NavLink to="abteilungen" className={tab}>{t('admin.departments')}</NavLink>
         <NavLink to="gruppen" className={tab}>{t('admin.groups')}</NavLink>
         <NavLink to="schulungen" className={tab}>{t('nav.training')}</NavLink>
+        <NavLink to="wissen" className={tab}>{t('nav.knowledge')}</NavLink>
         {isOwner && <NavLink to="import" className={tab}>{t('admin.import')}</NavLink>}
       </nav>
       <Routes>
@@ -30,6 +32,7 @@ export function Admin() {
         <Route path="gruppen" element={<ChatGroups />} />
         <Route path="schulungen" element={<Courses />} />
         <Route path="schulungen/:id" element={<CourseEditor />} />
+        <Route path="wissen" element={<KnowledgeAdmin />} />
         <Route path="import" element={<Import />} />
         <Route path="*" element={<Navigate to="mitarbeitende" replace />} />
       </Routes>
