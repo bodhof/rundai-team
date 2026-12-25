@@ -128,6 +128,7 @@ const en: Messages = {
     onQuiet: 'Quiet hours from {{from}} to {{to}}.', blocked: 'Blocked on this phone. Please allow them in your phone settings.',
     unsupported: 'This device does not support notifications.', needsInstall: 'Add the app to your home screen first.',
   },
+  photo: { add: 'Add photo', change: 'Change photo', remove: 'Remove photo' },
   feed: {
     morning: 'Good morning', day: 'Hello', evening: 'Good evening',
     birthday: 'Birthday', anniversary: '{{count}} years on the team', anniversary_one: '1 year on the team', congratulate: 'Congratulate',
@@ -170,6 +171,8 @@ const en: Messages = {
   },
   role: { employee: 'Employee', manager: 'Manager', owner: 'Owner' },
   admin: {
+    importPhotosDone: '{{count}} profile photos imported.',
+    importPhotos: '{{count}} profile photos will be imported',
     grantNow: 'Give access right away (otherwise later)', notReleased: 'not released yet',
     notReleasedText: 'This person cannot sign in yet. No message was sent.', grantAccess: 'Give access now',
     waitingRelease: '{{count}} people cannot sign in until you give them access. Nobody was notified.',

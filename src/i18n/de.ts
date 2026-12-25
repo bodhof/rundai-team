@@ -126,6 +126,7 @@ const de = {
     onQuiet: 'Ruhezeit von {{from}} bis {{to}} Uhr.', blocked: 'Im Handy blockiert. Bitte in den Handy-Einstellungen erlauben.',
     unsupported: 'Dieses Gerät unterstützt keine Benachrichtigungen.', needsInstall: 'Lege die App zuerst auf den Home-Bildschirm.',
   },
+  photo: { add: 'Foto hinzufügen', change: 'Foto ändern', remove: 'Foto entfernen' },
   feed: {
     morning: 'Guten Morgen', day: 'Hallo', evening: 'Guten Abend',
     birthday: 'Geburtstag', anniversary: '{{count}} Jahre im Team', anniversary_one: '1 Jahr im Team', congratulate: 'Gratulieren',
@@ -168,6 +169,8 @@ const de = {
   },
   role: { employee: 'Mitarbeiter/in', manager: 'Manager/in', owner: 'Inhaber/in' },
   admin: {
+    importPhotosDone: '{{count}} Profilfotos übernommen.',
+    importPhotos: '{{count}} Profilfotos werden übernommen',
     grantNow: 'Zugang sofort freischalten (sonst später)', notReleased: 'noch nicht freigeschaltet',
     notReleasedText: 'Diese Person kann sich noch nicht anmelden. Es wurde keine Nachricht verschickt.', grantAccess: 'Zugang jetzt freischalten',
     waitingRelease: '{{count}} Personen können sich noch nicht anmelden, bis du den Zugang freischaltest. Es wurde niemand benachrichtigt.',

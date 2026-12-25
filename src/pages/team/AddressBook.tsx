@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase, type Department } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
-import { initials } from '../../lib/format';
 import { ChatIcon, MailIcon, PhoneIcon, SearchIcon } from '../../components/Icons';
+import { Avatar } from '../../components/Avatar';
 
 type Person = {
   id: string; first_name: string; last_name: string; job_title: string; role: string;
@@ -72,7 +72,7 @@ export function AddressBook() {
           const sub = [p.job_title, ...p.department_ids.map((d) => deptName.get(d)).filter(Boolean)].filter(Boolean).join(' · ');
           return (
             <div key={p.id} className="person">
-              <div className="avatar">{initials(name)}</div>
+              <Avatar id={p.id} name={name} />
               <div className="grow">
                 <div className="title ellipsis">{name}{p.id === employee?.id && <span className="muted small"> · {t('tasks.me')}</span>}</div>
                 {sub && <div className="small muted ellipsis">{sub}</div>}

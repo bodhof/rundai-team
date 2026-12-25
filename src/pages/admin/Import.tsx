@@ -16,14 +16,15 @@ type PreviewUser = {
   hire_date: string | null;
   job_title: string;
   language: 'de' | 'en' | 'ar';
+  has_photo?: boolean;
   problem: string | null;
 };
 type Preview = {
   users: PreviewUser[]; new_departments: string[];
-  fields_used?: { birthday: string[]; hire_date: string[]; job_title: string[] }; all_fields?: string[];
+  fields_used?: { birthday: string[]; hire_date: string[]; job_title: string[] }; all_fields?: string[]; photos?: number;
 };
 const dmy = (d: string) => d.split('-').reverse().join('.');
-type Result = { created: number; updated: number; failed: { name: string; reason: string }[]; new_departments: string[] };
+type Result = { created: number; updated: number; photos?: number; failed: { name: string; reason: string }[]; new_departments: string[] };
 
 export function Import() {
   const { t } = useTranslation();
@@ -71,7 +72,7 @@ export function Import() {
 
       {result && (
         <div className="notice ok">
-          {t('admin.importResult', { created: result.created, updated: result.updated })}
+          {t('admin.importResult', { created: result.created, updated: result.updated })}{result.photos ? ` ${t('admin.importPhotosDone', { count: result.photos })}` : ''}
           {result.failed.length > 0 && (
             <ul>
               {result.failed.map((f, i) => (
@@ -92,6 +93,7 @@ export function Import() {
               <div>🎂 {t('admin.birthday')}: <b>{preview.fields_used.birthday.join(', ') || t('admin.importFieldNone')}</b></div>
               <div>📅 {t('admin.hireDate')}: <b>{preview.fields_used.hire_date.join(', ') || t('admin.importFieldNone')}</b></div>
               <div>💼 {t('admin.jobTitle')}: <b>{preview.fields_used.job_title.join(', ') || t('admin.importFieldNone')}</b></div>
+              <div>📷 {t('admin.importPhotos', { count: preview.photos ?? 0 })}</div>
               {preview.all_fields && preview.all_fields.length > 0 && (
                 <div className="muted" style={{ marginTop: 6 }}>{t('admin.importAllFields', { names: preview.all_fields.join(', ') })}</div>
               )}

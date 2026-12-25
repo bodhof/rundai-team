@@ -3,11 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { cachedChannels, loadChannels, type ChannelRow } from '../../lib/chat';
-import { formatListTime, initials } from '../../lib/format';
+import { formatListTime } from '../../lib/format';
 import { Sheet } from '../../components/Sheet';
 import { ColleaguePicker } from '../../components/ColleaguePicker';
 import { useAuth } from '../../lib/auth';
 import { MegaphoneIcon, PeopleIcon } from '../../components/Icons';
+import { Avatar } from '../../components/Avatar';
 
 export function channelTitle(c: Pick<ChannelRow, 'name' | 'kind'>, t: (k: string) => string) {
   return c.name || (c.kind === 'direct' ? t('chat.formerColleague') : t('nav.chat'));
@@ -61,9 +62,11 @@ export function ChatList() {
         <div className="list">
           {rows.map((c) => (
             <Link key={c.id} to={`/chat/${c.id}`} className="list-item">
-              <div className={`avatar ${c.kind === 'announcement' ? 'orange' : c.kind === 'direct' ? '' : 'ink'}`}>
-                {c.kind === 'announcement' ? <MegaphoneIcon /> : c.kind === 'direct' ? initials(c.name ?? '?') : <PeopleIcon />}
-              </div>
+              {c.kind === 'direct' ? <Avatar id={c.other_employee_id} name={c.name ?? '?'} /> : (
+                <div className={`avatar ${c.kind === 'announcement' ? 'orange' : 'ink'}`}>
+                  {c.kind === 'announcement' ? <MegaphoneIcon /> : <PeopleIcon />}
+                </div>
+              )}
               <div className="grow">
                 <div className="row-between">
                   <span className="title ellipsis">{channelTitle(c, t)}</span>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
-import { initials } from '../lib/format';
+import { Avatar } from './Avatar';
 
 export type Colleague = { id: string; first_name: string; last_name: string; role: string; department_ids: string[] };
 
@@ -30,7 +30,7 @@ export function ColleaguePicker({ excludeId, onPick }: { excludeId?: string; onP
       <div className="list" style={{ maxHeight: '55vh', overflowY: 'auto' }}>
         {list.map((c) => (
           <button key={c.id} className="list-item" onClick={() => onPick(c)}>
-            <div className="avatar">{initials(fullName(c))}</div>
+            <Avatar id={c.id} name={fullName(c)} />
             <div className="grow title">{fullName(c)}</div>
           </button>
         ))}

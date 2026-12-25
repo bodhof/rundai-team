@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { useUnread } from '../lib/unread';
 import { AdminIcon, ChatIcon, HomeIcon, ProfileIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
-import { initials } from '../lib/format';
 import { Wordmark } from './Wordmark';
+import { Avatar } from './Avatar';
 
 export function Layout() {
   const { t } = useTranslation();
@@ -50,8 +50,8 @@ export function Layout() {
           {isManager && (
             <Link to="/verwaltung" className="icon-btn" aria-label={t('nav.admin')}><SettingsIcon /></Link>
           )}
-          <Link to="/profil" className="avatar" aria-label={t('nav.profile')}>
-            {employee ? initials(`${employee.first_name} ${employee.last_name}`) : ''}
+          <Link to="/profil" aria-label={t('nav.profile')} className="avatar-link">
+            <Avatar id={employee?.id} name={employee ? `${employee.first_name} ${employee.last_name}` : ''} />
           </Link>
         </div>
       </header>

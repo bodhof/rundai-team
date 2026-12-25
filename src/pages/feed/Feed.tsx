@@ -4,11 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { cachedFeed, loadCelebrations, loadFeed, loadPinned, type Celebration, type Post } from '../../lib/feed';
-import { formatDay, initials, locale, todayISO } from '../../lib/format';
+import { formatDay, locale, todayISO } from '../../lib/format';
 import { CakeIcon, ImageIcon, PollIcon, StarBadgeIcon } from '../../components/Icons';
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
 import { NotifySwitch } from '../../components/NotifySwitch';
+import { Avatar } from '../../components/Avatar';
 
 function greeting(t: (k: string) => string) {
   const h = Number(new Date().toLocaleTimeString('de-DE', { hour: '2-digit', hour12: false, timeZone: 'Europe/Berlin' }).slice(0, 2));
@@ -78,7 +79,7 @@ export function Feed() {
         <div className="celebrations">
           {party.map((c) => (
             <div key={c.employee_id + c.kind} className={`celebration ${c.day === today ? 'today' : ''}`}>
-              <div className="avatar">{initials(c.name)}</div>
+              <Avatar id={c.employee_id} name={c.name} />
               <div className="grow">
                 <div className="title ellipsis">{c.name}</div>
                 <div className="small muted row-start">
@@ -98,7 +99,7 @@ export function Feed() {
       {isManager && (
         <div className="card composer-card">
           <button className="composer-open" onClick={() => setComposer('post')}>
-            <span className="avatar">{employee ? initials(`${employee.first_name} ${employee.last_name}`) : ''}</span>
+            <Avatar id={employee?.id} name={employee ? `${employee.first_name} ${employee.last_name}` : ''} />
             <span className="muted grow">{t('feed.whatsNew')}</span>
           </button>
           <div className="composer-actions">

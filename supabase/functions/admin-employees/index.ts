@@ -112,6 +112,16 @@ serve(async (req) => {
     return json({ enabled: ids.length ? await enableAccess(admin, ids) : 0 });
   }
 
+  // Profilfoto einer Person setzen oder entfernen (Datei wurde vorher in "avatars/<id>/" hochgeladen)
+  if (action === 'set_avatar') {
+    const id: string = body.id;
+    const path: string | null = body.path ?? null;
+    if (path && !path.startsWith(`${id}/`)) throw new HttpError(400, 'path_invalid');
+    const { error } = await admin.from('employees').update({ avatar_path: path }).eq('id', id);
+    if (error) throw error;
+    return json({ id });
+  }
+
   if (action === 'set_active') {
     const id: string = body.id;
     const active = Boolean(body.active);

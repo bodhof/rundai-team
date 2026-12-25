@@ -4,6 +4,7 @@ import { callFunction, type Department, type Role } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { LANGUAGES, type Language } from '../../i18n';
 import type { EmployeeRow } from './Employees';
+import { PhotoEdit } from '../../components/PhotoEdit';
 
 type Props = {
   employee: EmployeeRow | null;
@@ -93,6 +94,7 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
   return (
     <form onSubmit={submit}>
       <h2>{employee ? `${employee.first_name} ${employee.last_name}` : t('admin.add')}</h2>
+      {employee && <PhotoEdit employeeId={employee.id} name={`${employee.first_name} ${employee.last_name}`} />}
       {error && <div className="notice error">{error}</div>}
       <fieldset disabled={!canEdit || busy} style={{ border: 0, padding: 0, margin: 0 }}>
         <div className="row">

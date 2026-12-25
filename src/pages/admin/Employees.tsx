@@ -4,6 +4,7 @@ import { callFunction, supabase, type Department, type Employee } from '../../li
 import { useAuth } from '../../lib/auth';
 import { Sheet } from '../../components/Sheet';
 import { EmployeeForm } from './EmployeeForm';
+import { Avatar } from '../../components/Avatar';
 
 export type EmployeeRow = Employee & { department_ids: string[] };
 
@@ -72,9 +73,7 @@ export function Employees() {
       <div className="list">
         {filtered.map((r) => (
           <button key={r.id} className="list-item" onClick={() => setEditing(r)}>
-            <div className="avatar" style={r.is_active ? undefined : { background: 'var(--ink-soft)' }}>
-              {(r.first_name[0] ?? '') + (r.last_name[0] ?? '')}
-            </div>
+            <Avatar id={r.id} name={`${r.first_name} ${r.last_name}`} className={r.is_active ? '' : 'inactive'} />
             <div className="grow">
               <div className="title">
                 {r.first_name} {r.last_name}

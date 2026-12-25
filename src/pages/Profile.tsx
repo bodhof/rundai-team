@@ -8,6 +8,7 @@ import { PushToggle } from '../components/PushToggle';
 import { InstallHelp } from '../components/InstallHelp';
 import { isStandalone } from '../lib/platform';
 import type { PushState } from '../lib/push';
+import { PhotoEdit } from '../components/PhotoEdit';
 
 const hhmm = (t: string) => t.slice(0, 5);
 
@@ -37,7 +38,6 @@ export function Profile() {
     }
   }
 
-  const initials = (employee.first_name[0] ?? '') + (employee.last_name[0] ?? '');
 
   return (
     <>
@@ -45,15 +45,11 @@ export function Profile() {
       {notice && <div className={`notice ${notice.kind}`}>{notice.text}</div>}
 
       <section className="card">
-        <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 12 }}>
-          <div className="avatar" style={{ width: 54, height: 54, fontSize: '1.2rem' }}>{initials}</div>
-          <div>
-            <div style={{ fontWeight: 600, fontSize: '1.1rem' }}>
-              {employee.first_name} {employee.last_name}
-            </div>
-            <div className="muted">{t(`role.${employee.role}`)}</div>
-          </div>
+        <div style={{ marginBottom: 12 }}>
+          <div style={{ fontWeight: 600, fontSize: '1.1rem' }}>{employee.first_name} {employee.last_name}</div>
+          <div className="muted">{t(`role.${employee.role}`)}</div>
         </div>
+        <PhotoEdit employeeId={employee.id} name={`${employee.first_name} ${employee.last_name}`} self />
         <p className="small muted" style={{ marginBottom: 4 }}>{t('profile.phone')}</p>
         <p dir="ltr" style={{ textAlign: 'start' }}>{formatPhone(employee.phone)}</p>
         {departments.length > 0 && (

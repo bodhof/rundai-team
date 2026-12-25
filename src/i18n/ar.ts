@@ -128,6 +128,7 @@ const ar: Messages = {
     onQuiet: 'وقت الهدوء من {{from}} إلى {{to}}.', blocked: 'محظورة على هذا الهاتف. يرجى السماح بها في إعدادات الهاتف.',
     unsupported: 'هذا الجهاز لا يدعم الإشعارات.', needsInstall: 'أضف التطبيق إلى الشاشة الرئيسية أولاً.',
   },
+  photo: { add: 'إضافة صورة', change: 'تغيير الصورة', remove: 'إزالة الصورة' },
   feed: {
     morning: 'صباح الخير', day: 'مرحباً', evening: 'مساء الخير',
     birthday: 'عيد ميلاد', anniversary: '{{count}} سنوات في الفريق', anniversary_one: 'سنة واحدة في الفريق', congratulate: 'هنّئ',
@@ -170,6 +171,8 @@ const ar: Messages = {
   },
   role: { employee: 'موظف/ة', manager: 'مدير/ة', owner: 'المالك/ة' },
   admin: {
+    importPhotosDone: 'تم استيراد {{count}} صورة شخصية.',
+    importPhotos: 'سيتم استيراد {{count}} صورة شخصية',
     grantNow: 'منح الوصول فوراً (وإلا لاحقاً)', notReleased: 'لم يُفعَّل بعد',
     notReleasedText: 'لا يمكن لهذا الشخص تسجيل الدخول بعد. لم تُرسل أي رسالة.', grantAccess: 'منح الوصول الآن',
     waitingRelease: '{{count}} أشخاص لا يمكنهم تسجيل الدخول حتى تمنحهم الوصول. لم يتم إشعار أحد.',

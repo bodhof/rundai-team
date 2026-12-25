@@ -4,11 +4,12 @@ import i18n from '../../i18n';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import type { Comment, Post } from '../../lib/feed';
-import { formatListTime, initials } from '../../lib/format';
+import { formatListTime } from '../../lib/format';
 import { useSignedUrl } from '../../lib/useSignedUrl';
 import { Translated } from '../../components/Translated';
 import { Sheet } from '../../components/Sheet';
 import { CommentIcon, HeartIcon, PinIcon, SendIcon } from '../../components/Icons';
+import { Avatar } from '../../components/Avatar';
 
 export function PostCard({ post, onChange }: { post: Post; onChange: (p: Post | null) => void }) {
   const { t } = useTranslation();
@@ -69,7 +70,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange: (p: Post | 
   return (
     <article className={`card post ${post.pinned ? 'pinned' : ''}`}>
       <header className="post-head">
-        <div className="avatar">{initials(post.author_name ?? '?')}</div>
+        <Avatar id={post.author_id} name={post.author_name ?? '?'} />
         <div className="grow">
           <div className="title">{post.author_name ?? t('chat.formerColleague')}</div>
           <div className="small muted">
@@ -104,7 +105,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange: (p: Post | 
         <div className="comments">
           {comments.map((c) => (
             <div key={c.id} className="comment">
-              <div className="avatar small">{initials(c.author_name ?? '?')}</div>
+              <Avatar id={c.author_id} name={c.author_name ?? '?'} className="small" />
               <div className="comment-bubble">
                 <div className="row-between">
                   <span className="small"><b>{c.author_name ?? t('chat.formerColleague')}</b> <span className="muted">{formatListTime(c.created_at)}</span></span>

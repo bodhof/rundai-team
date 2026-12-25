@@ -3,7 +3,7 @@
 //   { "mode": "apply" }    → legt Abteilungen und Mitarbeitende an bzw. aktualisiert sie
 // Übernommen werden: Name, Handynummer, E-Mail, Rolle, Abteilungen, Geburtstag, Eintrittsdatum,
 // Funktion und (nur bei neuen Personen) die Sprache des Handys.
-// Es wird niemand benachrichtigt. Neue Personen können sich erst nach der Freigabe anmelden.
+// Profilfotos werden mitkopiert. Es wird niemand benachrichtigt. Neue Personen können sich erst nach der Freigabe anmelden.
 // Nur für Inhaber. Benötigt das Secret CONNECTEAM_API_KEY.
 //
 // Abteilungen kommen aus einem Auswahlfeld in Connecteam, dessen Name "Abteilung" oder
@@ -27,7 +27,26 @@ type CtUser = {
   customFields?: CtCustomField[];
   smartGroupsIds?: number[];
   deviceLocale?: string | null;
+  profilePictureUrl?: string | null;
 };
+
+// Profilfoto aus Connecteam herunterladen und in Rundai.Team ablegen. Fehler werden ignoriert,
+// damit ein fehlendes Foto den Import nicht aufhält.
+async function copyPhoto(admin: ReturnType<typeof adminClient>, employeeId: string, url: string): Promise<string | null> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const type = (res.headers.get('content-type') ?? 'image/jpeg').split(';')[0];
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(type)) return null;
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    if (bytes.length > 5 * 1024 * 1024) return null;
+    const path = `${employeeId}/connecteam-${Date.now()}.${type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg'}`;
+    const { error } = await admin.storage.from('avatars').upload(path, bytes, { contentType: type, upsert: true });
+    return error ? null : path;
+  } catch {
+    return null;
+  }
+}
 
 async function ct<T>(path: string): Promise<T> {
   const key = Deno.env.get('CONNECTEAM_API_KEY');
@@ -111,6 +130,7 @@ serve(async (req) => {
       hire_date: profile.hire_date,
       job_title: profile.job_title,
       language: mapLanguage(u.deviceLocale),
+      photo_url: u.profilePictureUrl || null,
       used: profile.used,
       problem: !phone ? 'phone_invalid' : !(u.firstName ?? '').trim() ? 'name_missing' : null,
     };
@@ -128,7 +148,11 @@ serve(async (req) => {
       job_title: [...new Set(rows.map((r) => r.used.job_title).filter(Boolean))],
     };
     const allFields = [...new Set(users.flatMap((u) => (u.customFields ?? []).map((f) => f.name)))];
-    return json({ users: rows.map(({ used: _u, ...r }) => r), new_departments: newDepartments, fields_used: fieldsUsed, all_fields: allFields });
+    return json({
+      users: rows.map(({ used: _u, photo_url, ...r }) => ({ ...r, has_photo: !!photo_url })),
+      new_departments: newDepartments, fields_used: fieldsUsed, all_fields: allFields,
+      photos: rows.filter((r) => r.photo_url).length,
+    });
   }
 
   for (const name of newDepartments) {
@@ -139,6 +163,7 @@ serve(async (req) => {
 
   let created = 0;
   let updated = 0;
+  let photos = 0;
   const failed: { name: string; reason: string }[] = [];
 
   for (const r of rows) {
@@ -183,6 +208,17 @@ serve(async (req) => {
         id = data.id;
         created++;
       }
+      if (r.photo_url) {
+        // Eigenes, in Rundai.Team hochgeladenes Foto wird nicht überschrieben
+        const { data: cur } = await admin.from('employees').select('avatar_path').eq('id', id).single();
+        if (!cur?.avatar_path || cur.avatar_path.includes('/connecteam-')) {
+          const path = await copyPhoto(admin, id, r.photo_url);
+          if (path) {
+            await admin.from('employees').update({ avatar_path: path }).eq('id', id);
+            photos++;
+          }
+        }
+      }
       const deptIds = r.departments.map((d) => deptByName.get(d.toLowerCase())).filter((x): x is string => !!x);
       await setDepartments(admin, id, deptIds);
     } catch (e) {
@@ -190,5 +226,5 @@ serve(async (req) => {
     }
   }
 
-  return json({ created, updated, failed, new_departments: newDepartments });
+  return json({ created, updated, photos, failed, new_departments: newDepartments });
 });
