@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 import { supabase } from './supabase';
 
 export type Post = {
@@ -24,7 +25,7 @@ export type Post = {
   voters: number | null;
 };
 
-export type Celebration = { employee_id: string; name: string; kind: 'birthday' | 'anniversary'; day: string; years: number | null };
+export type Celebration = { employee_id: string; name: string; kind: 'birthday' | 'anniversary'; day: string; years: number | null; wishes: number };
 export type Comment = { id: string; author_id: string | null; author_name: string | null; body: string; lang: string; created_at: string };
 
 const CACHE = 'rundai.feed';
@@ -53,8 +54,32 @@ export async function loadPinned(): Promise<Post[]> {
 }
 
 export async function loadCelebrations(): Promise<Celebration[]> {
-  const { data } = await supabase.rpc('upcoming_celebrations', { p_days: 7 });
+  const { data } = await supabase.rpc('upcoming_celebrations', { p_days: 3 });
   return (data ?? []) as Celebration[];
+}
+
+// Längster erlaubter Glückwunsch, wie in der Datenbank
+export const WISH_MAX = 500;
+
+export async function loadWishes(c: Celebration): Promise<Comment[] | null> {
+  const { data, error } = await supabase.rpc('celebration_wish_list', { p_employee: c.employee_id, p_kind: c.kind, p_day: c.day });
+  return error ? null : (data as Comment[]);
+}
+
+export async function sendWish(c: Celebration, authorId: string, body: string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from('celebration_wishes')
+    .insert({ employee_id: c.employee_id, kind: c.kind, day: c.day, author_id: authorId, body, lang: i18n.language })
+    .select('id')
+    .single();
+  if (error) return false;
+  supabase.functions.invoke('notify', { body: { type: 'wish', wish_id: data.id } }).catch(() => undefined);
+  return true;
+}
+
+export async function deleteWish(id: string): Promise<boolean> {
+  const { error } = await supabase.from('celebration_wishes').delete().eq('id', id);
+  return !error;
 }
 
 export function notifyPost(postId: string) {

@@ -9,15 +9,15 @@ import { useContentTranslation } from '../../lib/translate';
 import { useSignedUrl } from '../../lib/useSignedUrl';
 import { Translated, TranslateToggle } from '../../components/Translated';
 import { Sheet } from '../../components/Sheet';
-import { CommentIcon, HeartIcon, PinIcon, SendIcon } from '../../components/Icons';
+import { CommentIcon, HeartIcon, PinIcon } from '../../components/Icons';
 import { Avatar } from '../../components/Avatar';
+import { CommentThread } from '../../components/CommentThread';
 
 export function PostCard({ post, onChange }: { post: Post; onChange: (p: Post | null) => void }) {
   const { t } = useTranslation();
   const { employee, isManager } = useAuth();
   const image = useSignedUrl('feed', post.image_path);
   const [comments, setComments] = useState<Comment[] | null>(null);
-  const [draft, setDraft] = useState('');
   const [menu, setMenu] = useState(false);
   const [zoom, setZoom] = useState(false);
 
@@ -37,15 +37,13 @@ export function PostCard({ post, onChange }: { post: Post; onChange: (p: Post | 
     setComments((data ?? []) as Comment[]);
   }
 
-  async function sendComment() {
-    const body = draft.trim();
-    if (!body) return;
-    setDraft('');
+  async function sendComment(body: string) {
     const { error } = await supabase.from('post_comments').insert({ post_id: post.id, author_id: employee!.id, body, lang: i18n.language });
-    if (error) return setDraft(body);
+    if (error) return false;
     const { data } = await supabase.rpc('post_comment_list', { p_post: post.id });
     setComments((data ?? []) as Comment[]);
     onChange({ ...post, comments: post.comments + 1 });
+    return true;
   }
 
   async function deleteComment(id: string) {
@@ -103,30 +101,7 @@ export function PostCard({ post, onChange }: { post: Post; onChange: (p: Post | 
       </footer>
 
       {comments && (
-        <div className="comments">
-          {comments.map((c) => (
-            <div key={c.id} className="comment">
-              <Avatar id={c.author_id} name={c.author_name ?? '?'} className="small" />
-              <div className="comment-bubble">
-                <div className="row-between">
-                  <span className="small"><b>{c.author_name ?? t('chat.formerColleague')}</b> <span className="muted">{formatListTime(c.created_at)}</span></span>
-                  {(c.author_id === employee?.id || isManager) && (
-                    <button className="tr-toggle danger-text" onClick={() => deleteComment(c.id)}>{t('chat.delete')}</button>
-                  )}
-                </div>
-                <Translated as="div" text={c.body} lang={c.lang} />
-              </div>
-            </div>
-          ))}
-          <div className="comment-input">
-            <input
-              type="text" value={draft} placeholder={t('feed.writeComment')}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && sendComment()}
-            />
-            <button className="icon-btn send" disabled={!draft.trim()} onClick={sendComment} aria-label={t('chat.send')}><SendIcon /></button>
-          </div>
-        </div>
+        <CommentThread items={comments} placeholder={t('feed.writeComment')} onSend={sendComment} onDelete={deleteComment} />
       )}
 
       <Sheet open={menu} onClose={() => setMenu(false)}>

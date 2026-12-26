@@ -182,6 +182,7 @@ const en: Messages = {
   feed: {
     morning: 'Good morning', day: 'Hello', evening: 'Good evening',
     birthday: 'Birthday', anniversary: '{{count}} years on the team', anniversary_one: '1 year on the team', congratulate: 'Congratulate',
+    writeWish: 'Write your congratulations …', wishes: '{{count}} messages', wishes_one: '1 message', deleteWishConfirm: 'Delete this message?',
     whatsNew: 'What’s new?', photo: 'Photo', poll: 'Poll', empty: 'No posts yet.', older: 'Load older posts',
     everyone: 'Everyone', pinned: 'Pinned', more: 'More', comment: 'Comment', writeComment: 'Write a comment …',
     deleteCommentConfirm: 'Delete this comment?', deleteConfirm: 'Delete this post?', pin: 'Pin to top', unpin: 'Unpin',

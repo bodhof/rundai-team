@@ -181,6 +181,7 @@ const cs: Pack = {
   feed: {
     morning: 'Dobré ráno', day: 'Ahoj', evening: 'Dobrý večer',
     birthday: 'Narozeniny', anniversary: '{{count}} let v týmu', anniversary_one: '1 rok v týmu', anniversary_few: '{{count}} roky v týmu', congratulate: 'Popřát',
+    writeWish: 'Napsat přání …', wishes: '{{count}} přání', wishes_one: '1 přání', wishes_few: '{{count}} přání', deleteWishConfirm: 'Smazat toto přání?',
     whatsNew: 'Co je nového?', photo: 'Fotka', poll: 'Anketa', empty: 'Zatím žádné příspěvky.', older: 'Načíst starší příspěvky',
     everyone: 'Všichni', pinned: 'Připnuto', more: 'Více', comment: 'Komentovat', writeComment: 'Napsat komentář …',
     deleteCommentConfirm: 'Smazat tento komentář?', deleteConfirm: 'Smazat tento příspěvek?', pin: 'Připnout nahoru', unpin: 'Odepnout',
