@@ -85,6 +85,7 @@ export const T = {
   newPoll: { de: 'Neue Umfrage', en: 'New poll', cs: 'Nová anketa', hu: 'Új szavazás', sq: 'Sondazh i ri', ar: 'استطلاع جديد' },
   birthday: { de: '🎂 Heute hat Geburtstag:', en: '🎂 Birthday today:', cs: '🎂 Dnes má narozeniny:', hu: '🎂 Ma van a születésnapja:', sq: '🎂 Sot ka ditëlindjen:', ar: '🎂 عيد ميلاد اليوم:' },
   birthdayBody: { de: 'Gratuliere im Newsfeed!', en: 'Say congratulations in the news feed!', cs: 'Popřej v novinkách!', hu: 'Gratulálj a hírfolyamban!', sq: 'Uroje te lajmet!', ar: 'هنّئ في الأخبار!' },
+  newWish: { de: '🎉 Glückwunsch von', en: '🎉 Congratulations from', cs: '🎉 Přání od:', hu: '🎉 Jókívánság tőle:', sq: '🎉 Urim nga', ar: '🎉 تهنئة من' },
   managerSummary: { de: 'Schulungen überfällig', en: 'Trainings overdue', cs: 'Školení po termínu', hu: 'Lejárt határidejű képzések', sq: 'Trajnime me vonesë', ar: 'تدريبات متأخرة' },
   managerSummaryBody: { de: 'Personen mit überfälligen Schulungen:', en: 'People with overdue trainings:', cs: 'Osoby se školením po termínu:', hu: 'Lejárt képzéssel rendelkező személyek:', sq: 'Persona me trajnime me vonesë:', ar: 'أشخاص لديهم تدريبات متأخرة:' },
 } satisfies Record<string, Record<Lang, string>>;

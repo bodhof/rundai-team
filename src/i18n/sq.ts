@@ -182,6 +182,7 @@ const sq: Pack = {
   feed: {
     morning: 'Mirëmëngjes', day: 'Përshëndetje', evening: 'Mirëmbrëma',
     birthday: 'Ditëlindja', anniversary: '{{count}} vjet në ekip', anniversary_one: '1 vit në ekip', congratulate: 'Uro',
+    writeWish: 'Shkruaj një urim …', wishes: '{{count}} urime', wishes_one: '1 urim', deleteWishConfirm: 'Ta fshij këtë urim?',
     whatsNew: 'Çfarë ka të re?', photo: 'Foto', poll: 'Sondazh', empty: 'Ende nuk ka postime.', older: 'Ngarko postime më të vjetra',
     everyone: 'Të gjithë', pinned: 'Fiksuar', more: 'Më shumë', comment: 'Komento', writeComment: 'Shkruaj një koment …',
     deleteCommentConfirm: 'Ta fshij këtë koment?', deleteConfirm: 'Ta fshij këtë postim?', pin: 'Fikso lart', unpin: 'Hiq fiksimin',

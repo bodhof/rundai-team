@@ -4,6 +4,7 @@
 //   { "type": "course", "course_id": "...", "remind": false }
 //        → an alle Zugewiesenen, die den Kurs noch nicht abgeschlossen haben (nur Manager)
 //   { "type": "post", "post_id": "..." }                  → an alle, die den Beitrag sehen
+//   { "type": "wish", "wish_id": "..." }                  → an die Person, der gratuliert wurde
 //   { "type": "daily" }  (nur mit Server-Schlüssel, einmal am Morgen per GitHub-Zeitplan)
 //        → Schulungs-Erinnerungen, montags Übersicht für Manager, Geburtstage
 import { adminClient, getCaller, HttpError, isManagerCaller, json, serve } from '../_shared/http.ts';
@@ -80,6 +81,22 @@ serve(async (req) => {
         title: `${p.poll_options ? T.newPoll[l] : T.newPost[l]} · ${author?.first_name ?? ''}`.trim(),
         body: short(p.body || T.photo[l]),
       }), { url: `/start?post=${p.id}`, tag: `post-${p.id}` }),
+    );
+  }
+
+  if (body.type === 'wish') {
+    const { data: w } = await admin
+      .from('celebration_wishes')
+      .select('employee_id, author_id, kind, day, body, employees:author_id(first_name, last_name)')
+      .eq('id', body.wish_id)
+      .single();
+    if (!w || w.author_id !== caller.employeeId) throw new HttpError(403, 'not_allowed');
+    const author = w.employees as unknown as { first_name: string; last_name: string };
+    return json(
+      await pushToEmployees(admin, [w.employee_id], (l) => ({
+        title: `${T.newWish[l]} ${`${author.first_name} ${author.last_name}`.trim()}`,
+        body: short(w.body),
+      }), { url: '/start', tag: `wish-${w.kind}-${w.day}` }),
     );
   }
 

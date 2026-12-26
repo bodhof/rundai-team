@@ -181,6 +181,7 @@ const hu: Pack = {
   feed: {
     morning: 'Jó reggelt', day: 'Szia', evening: 'Jó estét',
     birthday: 'Születésnap', anniversary: '{{count}} éve a csapatban', anniversary_one: '1 éve a csapatban', congratulate: 'Gratulálok',
+    writeWish: 'Írj jókívánságot …', wishes: '{{count}} jókívánság', wishes_one: '1 jókívánság', deleteWishConfirm: 'Törlöd ezt a jókívánságot?',
     whatsNew: 'Mi újság?', photo: 'Fotó', poll: 'Szavazás', empty: 'Még nincsenek bejegyzések.', older: 'Régebbi bejegyzések betöltése',
     everyone: 'Mindenki', pinned: 'Kitűzve', more: 'Több', comment: 'Hozzászólás', writeComment: 'Írj hozzászólást …',
     deleteCommentConfirm: 'Törlöd ezt a hozzászólást?', deleteConfirm: 'Törlöd ezt a bejegyzést?', pin: 'Kitűzés felülre', unpin: 'Kitűzés megszüntetése',

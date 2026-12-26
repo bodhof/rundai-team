@@ -182,6 +182,7 @@ const ar: Messages = {
   feed: {
     morning: 'صباح الخير', day: 'مرحباً', evening: 'مساء الخير',
     birthday: 'عيد ميلاد', anniversary: '{{count}} سنوات في الفريق', anniversary_one: 'سنة واحدة في الفريق', congratulate: 'هنّئ',
+    writeWish: 'اكتب تهنئة …', wishes: 'التهاني: {{count}}', wishes_one: 'تهنئة واحدة', deleteWishConfirm: 'حذف هذه التهنئة؟',
     whatsNew: 'ما الجديد؟', photo: 'صورة', poll: 'استطلاع', empty: 'لا توجد منشورات بعد.', older: 'تحميل منشورات أقدم',
     everyone: 'الجميع', pinned: 'مثبّت', more: 'المزيد', comment: 'تعليق', writeComment: 'اكتب تعليقاً …',
     deleteCommentConfirm: 'حذف هذا التعليق؟', deleteConfirm: 'حذف هذا المنشور؟', pin: 'تثبيت في الأعلى', unpin: 'إلغاء التثبيت',

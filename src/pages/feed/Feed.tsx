@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { cachedFeed, loadCelebrations, loadFeed, loadPinned, type Celebration, type Post } from '../../lib/feed';
-import { formatDay, formatLongDate, todayISO } from '../../lib/format';
-import { CakeIcon, ImageIcon, PollIcon, StarBadgeIcon } from '../../components/Icons';
+import { formatLongDate, todayISO } from '../../lib/format';
+import { ImageIcon, PollIcon } from '../../components/Icons';
+import { CelebrationCard } from './CelebrationCard';
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
 import { DutySwitch } from '../../components/DutySwitch';
@@ -20,7 +20,6 @@ function greeting(t: (k: string) => string) {
 
 export function Feed() {
   const { t } = useTranslation();
-  const nav = useNavigate();
   const { employee, isManager } = useAuth();
   const [posts, setPosts] = useState<Post[] | null>(cachedFeed());
   const [pinned, setPinned] = useState<Post[]>([]);
@@ -53,11 +52,6 @@ export function Feed() {
     setMore(p.length === 20);
   }
 
-  async function congratulate(id: string) {
-    const { data } = await supabase.rpc('open_direct_chat', { p_other: id });
-    if (data) nav(`/chat/${data}`);
-  }
-
   const update = (p: Post | null, id: string) => {
     const apply = (list: Post[]) => (p ? list.map((x) => (x.id === id ? p : x)) : list.filter((x) => x.id !== id));
     setPosts((l) => (l ? apply(l) : l));
@@ -65,7 +59,6 @@ export function Feed() {
     if (p && p.pinned !== pinned.some((x) => x.id === id)) load();
   };
 
-  const today = todayISO();
   const pinnedIds = new Set(pinned.map((p) => p.id));
 
   return (
@@ -82,20 +75,10 @@ export function Feed() {
       {party.length > 0 && (
         <div className="celebrations">
           {party.map((c) => (
-            <div key={c.employee_id + c.kind} className={`celebration ${c.day === today ? 'today' : ''}`}>
-              <Avatar id={c.employee_id} name={c.name} />
-              <div className="grow">
-                <div className="title ellipsis">{c.name}</div>
-                <div className="small muted row-start">
-                  <span className="inline-icon">{c.kind === 'birthday' ? <CakeIcon /> : <StarBadgeIcon />}</span>
-                  {c.kind === 'birthday' ? t('feed.birthday') : t('feed.anniversary', { count: c.years ?? 0 })}
-                  {' · '}{formatDay(c.day)}
-                </div>
-              </div>
-              {c.day === today && c.employee_id !== employee?.id && (
-                <button className="btn small" onClick={() => congratulate(c.employee_id)}>{t('feed.congratulate')}</button>
-              )}
-            </div>
+            <CelebrationCard
+              key={c.employee_id + c.kind} celebration={c}
+              onChange={(n) => setParty((l) => l.map((x) => (x.employee_id === n.employee_id && x.kind === n.kind ? n : x)))}
+            />
           ))}
         </div>
       )}

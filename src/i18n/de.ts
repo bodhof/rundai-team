@@ -180,6 +180,7 @@ const de = {
   feed: {
     morning: 'Guten Morgen', day: 'Hallo', evening: 'Guten Abend',
     birthday: 'Geburtstag', anniversary: '{{count}} Jahre im Team', anniversary_one: '1 Jahr im Team', congratulate: 'Gratulieren',
+    writeWish: 'Glückwunsch schreiben …', wishes: '{{count}} Glückwünsche', wishes_one: '1 Glückwunsch', deleteWishConfirm: 'Diesen Glückwunsch löschen?',
     whatsNew: 'Was gibt es Neues?', photo: 'Foto', poll: 'Umfrage', empty: 'Noch keine Beiträge.', older: 'Ältere Beiträge laden',
     everyone: 'Alle', pinned: 'Angeheftet', more: 'Mehr', comment: 'Kommentieren', writeComment: 'Kommentar schreiben …',
     deleteCommentConfirm: 'Diesen Kommentar löschen?', deleteConfirm: 'Diesen Beitrag löschen?', pin: 'Oben anheften', unpin: 'Nicht mehr anheften',

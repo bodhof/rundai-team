@@ -8,7 +8,7 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
 - **Einrichtung beim ersten Start.** Sprache wählen (Deutsch, Englisch, Tschechisch, Ungarisch, Albanisch, Arabisch), App auf den Home-Bildschirm legen, Benachrichtigungen erlauben.
 - **Startseite mit Neuigkeiten.**
   - Ganz oben der Schalter für Benachrichtigungen: Jede Person sieht sofort, ob sie an oder aus sind, und kann sie mit einem Tipp umschalten.
-  - Geburtstage und Dienstjubiläen der nächsten 7 Tage, mit „Gratulieren“-Knopf. Am Geburtstag bekommen alle morgens einen Hinweis.
+  - Geburtstage und Dienstjubiläen, ab drei Tage vorher bis zum Tag selbst. Über „Gratulieren“ hinterlassen alle einen Glückwunsch, den das ganze Team lesen kann. Die gefeierte Person bekommt dazu eine Benachrichtigung. Löschen können ihn die Person, die ihn geschrieben hat, und Manager. Nach dem Tag verschwindet der Eintrag. Am Geburtstag bekommen alle morgens einen Hinweis.
   - Manager veröffentlichen Beiträge mit Text und Foto, für alle oder eine Abteilung, auf Wunsch oben angeheftet.
   - Umfragen mit mehreren Antworten, auf Wunsch anonym oder mit Enddatum.
   - Alle können Beiträge mit einem Herz markieren und kommentieren.
