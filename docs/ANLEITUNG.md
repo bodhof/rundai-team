@@ -5,6 +5,7 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
 ## Was die App kann
 
 - **Anmelden per SMS-Code.** Mitarbeitende geben ihre Handynummer ein und bekommen einen 6-stelligen Code. Danach bleiben sie angemeldet. Nur Nummern, die in der Verwaltung eingetragen sind, können sich anmelden.
+- **Anmelden mit festem Code, wenn keine SMS kommt.** Jede Person kann zusätzlich einen festen Code mit 8 Ziffern bekommen. Auf der Anmeldeseite „Keine SMS? Mit festem Code anmelden“ antippen, Handynummer und Code eingeben, fertig.
 - **Einrichtung beim ersten Start.** Sprache wählen (Deutsch, Englisch, Tschechisch, Ungarisch, Albanisch, Arabisch), App auf den Home-Bildschirm legen, Benachrichtigungen erlauben.
 - **Wischen auf dem Handy.** Seitlich wischen wechselt zwischen den Bereichen der unteren Leiste (Start, Chat, Aufgaben, Schulungen, Wissen). In einem geöffneten Chat, Kurs oder Dokument und während man einen Text schreibt, ist das Wischen aus, damit nichts versehentlich verloren geht.
 - **Startseite mit Neuigkeiten.**
@@ -102,6 +103,12 @@ Ab dann wird automatisch übersetzt. Jede Übersetzung wird gespeichert, deshalb
 ## Im Alltag
 
 - **Neue Person:** Verwaltung → Mitarbeitende → „Person hinzufügen“. Vorname und Handynummer reichen. Die Person öffnet dann den Link zur App und meldet sich mit ihrer Nummer an.
+- **Feste Codes vergeben:** Verwaltung → Mitarbeitende. „Codes vergeben“ erzeugt Codes für alle, die noch keinen haben (nur Inhaber/innen). Einzelne Codes vergibst du bei der Person selbst.
+  - Die App denkt sich die Codes aus und zeigt sie nur ein einziges Mal. Gespeichert wird nur eine verschlüsselte Prüfsumme, nachschauen kann sie danach niemand. Also gleich notieren oder als Datei speichern und jeder Person nur ihren eigenen Code geben.
+  - Es wird niemand benachrichtigt. Wessen Zugang noch nicht freigeschaltet oder gesperrt ist, kommt auch mit Code nicht hinein.
+  - Code vergessen oder in falschen Händen: „Neuen Code vergeben“. Der alte gilt sofort nicht mehr. Geräte, die schon angemeldet sind, bleiben angemeldet; wenn das nicht sein soll, den Zugang sperren.
+  - Nach 5 falschen Eingaben ist die Anmeldung mit Code für diese Nummer 15 Minuten gesperrt, bei weiteren Fehlern immer länger, bis zu 24 Stunden. Ein neuer Code hebt die Sperre auf. Die Anmeldung per SMS geht weiterhin.
+  - Wer einen Code kennt, kann sich als diese Person anmelden. Manager vergeben deshalb nur Codes für Mitarbeitende und für sich selbst, Codes für Manager und Inhaber vergibt nur der Inhaber.
 - **Person verlässt das Haus oder verliert das Handy:** Person antippen → „Zugang sperren“. Das wirkt sofort.
 - **Neue Nummer:** Person antippen, Nummer ändern, speichern. Die Anmeldung läuft dann über die neue Nummer.
 - **Benachrichtigungen nur im Dienst:** Im Profil „Nur wenn ich im Dienst bin“ wählen und bei Arbeitsbeginn auf der Startseite „Im Dienst“ einschalten. Wer das Einschalten vergisst, bekommt nichts aufs Handy. Mit „Testnachricht senden“ im Profil lässt sich die Einstellung prüfen.

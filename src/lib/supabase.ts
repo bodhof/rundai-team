@@ -36,6 +36,7 @@ export type Employee = {
   birthday_visible: boolean;
   last_seen_visible: boolean;
   access_enabled: boolean;
+  login_code_set_at: string | null;
 };
 
 export type Department = { id: string; name: string; sort_order: number };

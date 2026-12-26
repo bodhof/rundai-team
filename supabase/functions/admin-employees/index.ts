@@ -2,6 +2,7 @@
 import { adminClient, getCaller, HttpError, isManagerCaller, isOwnerCaller, json, serve } from '../_shared/http.ts';
 import { enableAccess, ensureAuthUser, lockLogin, setActive, setDepartments } from '../_shared/employees.ts';
 import { isLang, type Lang } from '../_shared/languages.ts';
+import { generateLoginCode } from '../_shared/login-code.ts';
 import { normalizePhone } from '../_shared/phone.ts';
 
 type EmployeeInput = {
@@ -132,6 +133,41 @@ serve(async (req) => {
     if (!('service' in caller) && caller.employeeId === id) throw new HttpError(400, 'cannot_block_self');
     await setActive(admin, id, active);
     return json({ id, active });
+  }
+
+  // Festen Anmeldecode vergeben, erneuern oder löschen. Der Code steht nur in dieser einen Antwort.
+  // Wer einen Code kennt, kann sich damit als diese Person anmelden. Codes von Managern und Inhabern
+  // vergibt deshalb nur der Inhaber.
+  if (action === 'set_login_code' || action === 'remove_login_code') {
+    const id: string = body.id;
+    const { data: target } = await admin.from('employees').select('role').eq('id', id).single();
+    if (!target) throw new HttpError(404, 'not_found');
+    const isSelf = !('service' in caller) && caller.employeeId === id;
+    if (target.role !== 'employee' && !isSelf && !isOwnerCaller(caller)) throw new HttpError(403, 'owner_only');
+    const code = action === 'set_login_code' ? generateLoginCode() : null;
+    const { error } = await admin.rpc('set_login_code', { p_employee_id: id, p_code: code });
+    if (error) throw error;
+    return json({ id, code });
+  }
+
+  // Codes für alle aktiven Personen, die noch keinen haben. Vorhandene Codes bleiben gültig.
+  if (action === 'create_login_codes') {
+    if (!isOwnerCaller(caller)) throw new HttpError(403, 'owner_only');
+    const { data, error } = await admin.from('employees').select('id').eq('is_active', true).is('login_code_set_at', null);
+    if (error) throw error;
+    const codes = data.map((r) => ({ id: r.id as string, code: generateLoginCode() }));
+    // In kleinen Gruppen: Das Verschlüsseln braucht in der Datenbank etwas Rechenzeit
+    const saved: typeof codes = [];
+    let failed: unknown = null;
+    for (let i = 0; i < codes.length && !failed; i += 8) {
+      const group = codes.slice(i, i + 8);
+      const results = await Promise.all(group.map((c) => admin.rpc('set_login_code', { p_employee_id: c.id, p_code: c.code })));
+      saved.push(...group.filter((_, n) => !results[n].error));
+      failed = results.find((r) => r.error)?.error;
+    }
+    // Schon gespeicherte Codes immer ausgeben, sie lassen sich später nicht mehr anzeigen
+    if (failed && !saved.length) throw failed;
+    return json({ codes: saved });
   }
 
   throw new HttpError(400, 'unknown_action');

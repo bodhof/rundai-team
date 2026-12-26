@@ -5,6 +5,7 @@ import { useAuth } from '../../lib/auth';
 import { Sheet } from '../../components/Sheet';
 import { EmployeeForm } from './EmployeeForm';
 import { Avatar } from '../../components/Avatar';
+import { LoginCodesBanner } from './LoginCodes';
 
 export type EmployeeRow = Employee & { department_ids: string[] };
 
@@ -69,6 +70,7 @@ export function Employees() {
       </div>
 
       <ReleaseBanner rows={rows} onDone={load} />
+      <LoginCodesBanner rows={rows} onDone={load} />
       <p className="small muted">{t('admin.count', { count: filtered.length })}</p>
       <div className="list">
         {filtered.map((r) => (
@@ -100,6 +102,7 @@ export function Employees() {
               setEditing(null);
               load();
             }}
+            onChanged={load}
             onCancel={() => setEditing(null)}
           />
         )}
