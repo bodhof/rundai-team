@@ -77,31 +77,29 @@ export function CelebrationCard({ celebration: c, onChange }: { celebration: Cel
               {' · '}{formatDay(c.day)}
             </span>
           </div>
-        </div>
-      </div>
-      {emojis.length > 0 && (
-        <div className="reactions">
-          {emojis.map((r) => (
-            <button key={r.emoji} className={`reaction ${r.mine ? 'on' : ''}`} aria-pressed={r.mine} disabled={mine} onClick={() => react(r.emoji)}>
-              <span className="emoji">{r.emoji}</span>{r.names.length > 0 && <span>{r.names.length}</span>}
-            </button>
-          ))}
-        </div>
-      )}
-      {(mine || wishes) && given.length > 0 && (
-        <div className="reaction-names small muted">
-          {given.map((r) => <div key={r.emoji}>{r.emoji} <span dir="auto">{r.names.join(', ')}</span></div>)}
-        </div>
-      )}
-      {(!mine || c.wishes > 0) && (
-        <div className="celebration-actions">
           {c.wishes > 0 && (
             <button className="wish-count" onClick={toggle} aria-expanded={!!wishes}>
               <CommentIcon /> {t('feed.wishes', { count: c.wishes })}
             </button>
           )}
+        </div>
+      </div>
+      {(emojis.length > 0 || wishes) && (
+        <div className="celebration-actions">
+          <div className="reactions">
+            {emojis.map((r) => (
+              <button key={r.emoji} className={`reaction ${r.mine ? 'on' : ''}`} aria-pressed={r.mine} disabled={mine} onClick={() => react(r.emoji)}>
+                <span className="emoji">{r.emoji}</span>{r.names.length > 0 && <span>{r.names.length}</span>}
+              </button>
+            ))}
+          </div>
           {!mine && !wishes && <button className="btn small" onClick={toggle}>{t('feed.congratulate')}</button>}
           {wishes && <button className="btn ghost small" onClick={toggle}>{t('app.close')}</button>}
+        </div>
+      )}
+      {(mine || wishes) && given.length > 0 && (
+        <div className="reaction-names small muted">
+          {given.map((r) => <div key={r.emoji}>{r.emoji} <span dir="auto">{r.names.join(', ')}</span></div>)}
         </div>
       )}
       {wishes && (
