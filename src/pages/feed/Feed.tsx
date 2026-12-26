@@ -77,7 +77,7 @@ export function Feed() {
           {party.map((c) => (
             <CelebrationCard
               key={c.employee_id + c.kind} celebration={c}
-              onChange={(n) => setParty((l) => l.map((x) => (x.employee_id === n.employee_id && x.kind === n.kind ? n : x)))}
+              onChange={(patch) => setParty((l) => l.map((x) => (x.employee_id === c.employee_id && x.kind === c.kind ? { ...x, ...patch } : x)))}
             />
           ))}
         </div>

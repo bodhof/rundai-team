@@ -25,7 +25,8 @@ export type Post = {
   voters: number | null;
 };
 
-export type Celebration = { employee_id: string; name: string; kind: 'birthday' | 'anniversary'; day: string; years: number | null; wishes: number };
+export type Reaction = { emoji: string; names: string[]; mine: boolean };
+export type Celebration = { employee_id: string; name: string; kind: 'birthday' | 'anniversary'; day: string; years: number | null; wishes: number; reactions: Reaction[] };
 export type Comment = { id: string; author_id: string | null; author_name: string | null; body: string; lang: string; created_at: string };
 
 const CACHE = 'rundai.feed';
@@ -55,7 +56,27 @@ export async function loadPinned(): Promise<Post[]> {
 
 export async function loadCelebrations(): Promise<Celebration[]> {
   const { data } = await supabase.rpc('upcoming_celebrations', { p_days: 3 });
-  return (data ?? []) as Celebration[];
+  // Die App kann beim Aktualisieren kurz neuer sein als die Datenbank, dann fehlen die Emojis noch
+  return ((data ?? []) as Celebration[]).map((c) => ({ ...c, reactions: c.reactions ?? [] }));
+}
+
+// Emojis zum Gratulieren mit einem Tipp. Die Datenbank erlaubt nur diese (celebration_reactions).
+export const CELEBRATION_EMOJIS: Record<Celebration['kind'], string[]> = {
+  birthday: ['🎉', '🎂', '💐', '👏', '❤️'],
+  anniversary: ['🎉', '⭐', '💐', '👏', '❤️'],
+};
+
+export async function setReaction(c: Celebration, authorId: string, emoji: string, on: boolean): Promise<boolean> {
+  const row = { employee_id: c.employee_id, kind: c.kind, day: c.day, author_id: authorId, emoji };
+  const { error } = on
+    ? await supabase.from('celebration_reactions').insert(row)
+    : await supabase.from('celebration_reactions').delete().match(row);
+  if (error) return false;
+  // Nur beim ersten Emoji melden, nicht bei jedem weiteren
+  if (on && !c.reactions.some((r) => r.mine)) {
+    supabase.functions.invoke('notify', { body: { type: 'reaction', employee_id: c.employee_id, kind: c.kind, day: c.day } }).catch(() => undefined);
+  }
+  return true;
 }
 
 // Längster erlaubter Glückwunsch, wie in der Datenbank
