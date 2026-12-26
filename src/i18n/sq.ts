@@ -165,10 +165,9 @@ const sq: Pack = {
     noDevice: 'Nuk u arrit asnjë pajisje. Te profili, çaktivizo njoftimet në këtë pajisje dhe aktivizoji përsëri.',
   },
   notify: {
-    onDutyOnly: 'Vetëm kur je në shërbim.',
-    title: 'Njoftimet', on: 'aktive', off: 'joaktive', settings: 'Cilësimet',
-    onText: 'I merr në celular mesazhet, detyrat dhe trajnimet e reja.', offText: 'Aktualisht nuk merr asnjë njoftim.',
-    onQuiet: 'Orët e qetësisë nga {{from}} deri në {{to}}.', blocked: 'Të bllokuara në celular. Të lutem lejoji te cilësimet e celularit.',
+    title: 'Njoftimet', off: 'joaktive', settings: 'Cilësimet',
+    offText: 'Aktualisht nuk merr asnjë njoftim.',
+    blocked: 'Të bllokuara në celular. Të lutem lejoji te cilësimet e celularit.',
     unsupported: 'Kjo pajisje nuk i mbështet njoftimet.', needsInstall: 'Shtoje më parë aplikacionin në ekranin bazë.',
   },
   photo: { add: 'Shto foto', change: 'Ndrysho foton', remove: 'Hiq foton' },

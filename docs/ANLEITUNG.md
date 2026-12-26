@@ -96,7 +96,7 @@ Ab dann wird automatisch übersetzt. Jede Übersetzung wird gespeichert, deshalb
 - **Neue Person:** Verwaltung → Mitarbeitende → „Person hinzufügen“. Vorname und Handynummer reichen. Die Person öffnet dann den Link zur App und meldet sich mit ihrer Nummer an.
 - **Person verlässt das Haus oder verliert das Handy:** Person antippen → „Zugang sperren“. Das wirkt sofort.
 - **Neue Nummer:** Person antippen, Nummer ändern, speichern. Die Anmeldung läuft dann über die neue Nummer.
-- **Benachrichtigungen nur im Dienst:** Im Profil „Nur wenn ich im Dienst bin“ wählen und bei Arbeitsbeginn auf der Startseite „Im Dienst“ einschalten. Wer das Einschalten vergisst, bekommt nichts aufs Handy. Mit „Testnachricht senden“ auf der Startseite lässt sich die Einstellung prüfen.
+- **Benachrichtigungen nur im Dienst:** Im Profil „Nur wenn ich im Dienst bin“ wählen und bei Arbeitsbeginn auf der Startseite „Im Dienst“ einschalten. Wer das Einschalten vergisst, bekommt nichts aufs Handy. Mit „Testnachricht senden“ im Profil lässt sich die Einstellung prüfen.
 - **Abteilungen ändern:** Verwaltung → Abteilungen.
 - **Jemand bekommt keine Benachrichtigungen:** Im Profil der Person prüfen lassen, ob „Benachrichtigungen erhalten“ an ist, ob „Nur wenn ich im Dienst bin“ gewählt ist, ob gerade Ruhezeit ist und ob die Testnachricht ankommt. Auf dem iPhone funktionieren Benachrichtigungen nur, wenn die App auf dem Home-Bildschirm liegt (ab iOS 16.4).
 
