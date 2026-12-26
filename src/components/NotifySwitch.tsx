@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { enablePush, getPushState, type PushState } from '../lib/push';
+import { TestPush } from './TestPush';
 import { isIOS, isStandalone } from '../lib/platform';
 
 const BellIcon = ({ off }: { off: boolean }) => (
@@ -58,6 +59,7 @@ export function NotifySwitch() {
       <div className="grow">
         <div className="title">{t('notify.title')}: {on ? t('notify.on') : t('notify.off')}</div>
         <div className="small muted">{hint} <Link to="/profil">{t('notify.settings')}</Link></div>
+        {on && <TestPush className="link-btn" />}
       </div>
       <button
         type="button" role="switch" aria-checked={on} aria-label={t('notify.title')}

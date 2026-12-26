@@ -149,6 +149,13 @@ const de = {
     onText: 'Dein Team sieht das. Endet um {{time}} Uhr von selbst.',
     offText: 'Schalte ein, wenn du zur Arbeit kommst.',
   },
+  testPush: {
+    button: 'Testnachricht senden', sent: 'Testnachricht ist unterwegs.',
+    offDuty: 'Nichts gesendet: Du bist gerade nicht im Dienst. Deine Einstellung wirkt also.',
+    quiet: 'Nichts gesendet: Du hast gerade Ruhezeit.',
+    off: 'Nichts gesendet: Deine Benachrichtigungen sind ausgeschaltet.',
+    noDevice: 'Kein Gerät erreicht. Schalte die Benachrichtigungen im Profil auf diesem Gerät aus und wieder ein.',
+  },
   notify: {
     onDutyOnly: 'Nur wenn du im Dienst bist.',
     title: 'Benachrichtigungen', on: 'an', off: 'aus', settings: 'Einstellungen',
@@ -205,8 +212,6 @@ const de = {
     quietOn: 'Ruhezeiten aktiv',
     from: 'Von',
     to: 'Bis',
-    test: 'Testnachricht senden',
-    testSent: 'Testnachricht ist unterwegs.',
     logout: 'Abmelden',
     install: 'App installieren',
   },

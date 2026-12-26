@@ -151,6 +151,13 @@ const en: Messages = {
     onText: 'Your team can see this. Ends by itself at {{time}}.',
     offText: 'Switch on when you start work.',
   },
+  testPush: {
+    button: 'Send test notification', sent: 'Test notification is on its way.',
+    offDuty: 'Nothing sent: you are off duty right now. So your setting works.',
+    quiet: 'Nothing sent: you are in your quiet hours.',
+    off: 'Nothing sent: your notifications are switched off.',
+    noDevice: 'No device reached. In your profile, turn notifications on this device off and on again.',
+  },
   notify: {
     onDutyOnly: 'Only while you are on duty.',
     title: 'Notifications', on: 'on', off: 'off', settings: 'Settings',
@@ -207,8 +214,6 @@ const en: Messages = {
     quietOn: 'Quiet hours on',
     from: 'From',
     to: 'To',
-    test: 'Send test notification',
-    testSent: 'Test notification is on its way.',
     logout: 'Sign out',
     install: 'Install app',
   },
