@@ -1,8 +1,9 @@
+import { LANG_NAMES } from './pack';
 import type { Messages } from './de';
 
 const en: Messages = {
   app: { name: 'Rundai.Team', close: 'Close', loading: 'Loading …', save: 'Save', saved: 'Saved', cancel: 'Cancel', back: 'Back', error: 'That didn’t work. Please try again.', offline: 'No internet. Updates will load as soon as you are back online.', notConfigured: 'The app is not connected to the server yet. See the guide, step 2.' },
-  lang: { de: 'Deutsch', en: 'English', ar: 'العربية', choose: 'Language' },
+  lang: { ...LANG_NAMES, choose: 'Language' },
   login: {
     notReleased: 'Your access has not been released yet. Please contact your manager.',
     welcome: 'Welcome to the team',
@@ -44,7 +45,12 @@ const en: Messages = {
   },
   nav: { home: 'Home', team: 'Team', chat: 'Chat', tasks: 'Tasks', training: 'Training', knowledge: 'Knowledge', profile: 'Profile', admin: 'Admin' },
   time: { today: 'Today', tomorrow: 'Tomorrow', yesterday: 'Yesterday' },
-  content: { translated: 'Translated · Original', showTranslation: 'Show translation' },
+  content: {
+    translated: 'Translated · Original', showTranslation: 'Show translation',
+    translate: 'Translate', translating: 'Translating …', failed: 'Translation is not available right now.', same: 'This is already in your language.',
+    doc: 'Translate document', docMore: 'Translate more', docOriginal: 'Show original',
+    docHint: 'Automatically translated text, without images and layout. The original applies.', docNoText: 'This document contains no readable text.',
+  },
   chat: {
     newDirect: 'New chat', empty: 'No chats yet.', noMessages: 'No messages yet', formerColleague: 'Former colleague',
     photo: '📷 Photo', voice: '🎤 Voice message', file: '📎 File', direct: 'Direct chat', members: '{{count}} members', members_one: '1 member',

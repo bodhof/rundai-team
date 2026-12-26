@@ -7,13 +7,14 @@ import { DOC_FIELDS, type KbDocument } from '../../lib/knowledge';
 import { formatDay } from '../../lib/format';
 import { Translated } from '../../components/Translated';
 import { DocReader } from '../../components/docs/DocReader';
+import { DocTranslation } from '../../components/docs/DocTranslation';
 import { BackIcon } from '../../components/Icons';
 
 type Doc = KbDocument & { kb_folders: { name: string } | null };
 
 export function DocumentView() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [doc, setDoc] = useState<Doc | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<'kb.notFound' | 'app.error' | null>(null);
@@ -51,7 +52,11 @@ export function DocumentView() {
         <>
           {doc.description && <Translated text={doc.description} lang={doc.lang} as="p" />}
           <p className="small muted">{[doc.kb_folders?.name, t('kb.updated', { date: formatDay(doc.updated_at) })].filter(Boolean).join(' · ')}</p>
-          {url && <DocReader kind={doc.kind} url={url} fileName={doc.file_name} />}
+          {url && (
+            <DocTranslation key={doc.id + i18n.language} documentId={doc.id} kind={doc.kind}>
+              <DocReader kind={doc.kind} url={url} fileName={doc.file_name} />
+            </DocTranslation>
+          )}
           {url && (
             <p className="center"><a className="file-link small" href={`${url}&download=${encodeURIComponent(doc.file_name)}`}>{t('kb.download')}</a></p>
           )}

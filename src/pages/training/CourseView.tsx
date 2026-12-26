@@ -5,9 +5,9 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import type { Course, Lesson, QuizQuestion } from '../../lib/training';
 import { useSignedUrl } from '../../lib/useSignedUrl';
-import { Translated } from '../../components/Translated';
+import { Translated, TranslateToggle } from '../../components/Translated';
 import { BackIcon, CheckCircle } from '../../components/Icons';
-import { useAutoTranslate } from '../../lib/translate';
+import { useContentTranslation } from '../../lib/translate';
 
 type Progress = { lessons_done: string[]; quiz_score: number | null; quiz_passed: boolean | null; completed_at: string | null };
 
@@ -70,7 +70,7 @@ export function CourseView() {
           <div key={l.id} className={`lesson ${openLesson === l.id ? 'open' : ''}`}>
             <button className="list-item" onClick={() => setOpenLesson(openLesson === l.id ? null : l.id)}>
               <CheckCircle done={done.has(l.id)} />
-              <span className="grow title">{i + 1}. <Translated text={l.title || t('training.lesson')} lang={course.lang} /></span>
+              <span className="grow title">{i + 1}. <Translated text={l.title || t('training.lesson')} lang={course.lang} inList /></span>
               <span className="muted">{openLesson === l.id ? '▾' : '▸'}</span>
             </button>
             {openLesson === l.id && <LessonBody l={l} lang={course.lang} done={done.has(l.id)} onDone={() => markDone(l.id)} />}
@@ -120,6 +120,8 @@ function Quiz({ courseId, questions, lang, locked, passed, lastScore, passPercen
   const [answers, setAnswers] = useState<(number | undefined)[]>([]);
   const [result, setResult] = useState<{ score: number; passed: boolean; correct: number[] | null } | null>(null);
   const [busy, setBusy] = useState(false);
+  // Das ganze Quiz wird auf einmal übersetzt, sonst stünde an jeder Antwort ein eigener Knopf
+  const tr = useContentTranslation(questions.flatMap((q) => [q.question, ...q.options]), lang);
 
   async function submit() {
     setBusy(true);
@@ -143,13 +145,14 @@ function Quiz({ courseId, questions, lang, locked, passed, lastScore, passPercen
       )}
       {!locked && !passed && (
         <>
+          <p><TranslateToggle tr={tr} /></p>
           {questions.map((q, i) => (
             <fieldset key={q.id} className="quiz-q">
-              <legend>{i + 1}. <QText text={q.question} lang={lang} /></legend>
+              <legend>{i + 1}. <span dir="auto">{tr.show(q.question)}</span></legend>
               {q.options.map((o, j) => (
                 <label key={j} className="check">
                   <input type="radio" name={q.id} checked={answers[i] === j} onChange={() => { const a = [...answers]; a[i] = j; setAnswers(a); setResult(null); }} />
-                  <span><QText text={o} lang={lang} /></span>
+                  <span dir="auto">{tr.show(o)}</span>
                 </label>
               ))}
             </fieldset>
@@ -161,9 +164,4 @@ function Quiz({ courseId, questions, lang, locked, passed, lastScore, passPercen
       )}
     </section>
   );
-}
-
-function QText({ text, lang }: { text: string; lang: string }) {
-  const tr = useAutoTranslate(text, lang);
-  return <span dir="auto">{tr ?? text}</span>;
 }

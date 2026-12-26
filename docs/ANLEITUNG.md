@@ -5,7 +5,7 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
 ## Was die App kann
 
 - **Anmelden per SMS-Code.** Mitarbeitende geben ihre Handynummer ein und bekommen einen 6-stelligen Code. Danach bleiben sie angemeldet. Nur Nummern, die in der Verwaltung eingetragen sind, können sich anmelden.
-- **Einrichtung beim ersten Start.** Sprache wählen (Deutsch, Englisch, Arabisch), App auf den Home-Bildschirm legen, Benachrichtigungen erlauben.
+- **Einrichtung beim ersten Start.** Sprache wählen (Deutsch, Englisch, Tschechisch, Ungarisch, Albanisch, Arabisch), App auf den Home-Bildschirm legen, Benachrichtigungen erlauben.
 - **Startseite mit Neuigkeiten.**
   - Ganz oben der Schalter für Benachrichtigungen: Jede Person sieht sofort, ob sie an oder aus sind, und kann sie mit einem Tipp umschalten.
   - Geburtstage und Dienstjubiläen der nächsten 7 Tage, mit „Gratulieren“-Knopf. Am Geburtstag bekommen alle morgens einen Hinweis.
@@ -39,7 +39,13 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
   - Beim Import kannst du viele Dateien auf einmal auswählen. Sie sind sofort sichtbar, es wird niemand benachrichtigt.
   - „Neue Version hochladen“ ersetzt die Datei, der Platz in der App bleibt gleich.
   - Alte Formate (.doc, .xls, .ppt) bitte vorher in Office als .docx, .xlsx, .pptx oder PDF speichern. Word-Dokumente erscheinen als gut lesbarer Fließtext. Soll das Layout genau erhalten bleiben, importiere ein PDF.
-- **Automatische Übersetzung.** Chatnachrichten, Aufgaben und Schulungsinhalte erscheinen in der Sprache der lesenden Person. Ein Tipp auf „Übersetzt · Original“ zeigt den Originaltext. Das funktioniert, sobald der DeepL-Schlüssel hinterlegt ist (siehe unten).
+- **Übersetzung.** Chatnachrichten, Beiträge, Kommentare, Umfragen, Aufgaben und Schulungen aus einer anderen Sprache erscheinen in der Sprache, die die lesende Person eingestellt hat.
+  - Ein Tipp auf „Übersetzt · Original“ zeigt den Originaltext.
+  - Wurde ein Text nicht von selbst übersetzt, steht daneben der Knopf „Übersetzen“. Schreibt jemand im Chat in einer anderen Sprache als der, die er in der App eingestellt hat, tippe die Nachricht an, dann erscheint der Knopf ebenfalls.
+  - Dokumente unter „Wissen“ haben den Knopf „Dokument übersetzen“. Er zeigt den Text in der eigenen Sprache, ohne Bilder und Layout. Lange Dokumente werden stückweise übersetzt. Eingescannte Seiten, Bilder und Videos lassen sich nicht übersetzen, ebenso wenig PDF-Dateien in Schulungen.
+  - Benachrichtigungen auf dem Handy zeigen den Originaltext.
+  - Albanisch gibt es bei DeepL nur als Beta-Version, die Qualität kann schwanken.
+  - Das funktioniert, sobald der DeepL-Schlüssel hinterlegt ist (siehe unten).
 - **Verwaltung** (Manager und Inhaber), am Computer mit Seitenmenü:
   - Mitarbeitende anlegen, ändern, sperren und entsperren, mit Funktion, Geburtstag und Eintrittsdatum.
   - Abteilungen pflegen, Chat-Gruppen und Ankündigungskanäle anlegen.

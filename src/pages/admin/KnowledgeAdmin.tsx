@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase, type Department } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
+import { LANGUAGES } from '../../i18n';
 import { deleteDocument, importDocument, loadKnowledge, replaceFile, type Folder, type KbDocument } from '../../lib/knowledge';
 import { ACCEPT, ImportError, type ImportErrorCode } from '../../lib/docs/formats';
 import { formatDay } from '../../lib/format';
@@ -276,7 +277,7 @@ function DocumentForm({ doc, folders, onCancel, onDone }: { doc: KbDocument; fol
           <label className="field">
             <span>{t('kb.language')}</span>
             <select value={form.lang} onChange={(e) => setForm({ ...form, lang: e.target.value })}>
-              {(['de', 'en', 'ar'] as const).map((l) => <option key={l} value={l}>{t(`lang.${l}`)}</option>)}
+              {LANGUAGES.map((l) => <option key={l} value={l}>{t(`lang.${l}`)}</option>)}
             </select>
           </label>
         </div>

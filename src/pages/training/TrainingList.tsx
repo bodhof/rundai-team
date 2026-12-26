@@ -48,7 +48,7 @@ function CourseCard({ c }: { c: MyCourse }) {
   return (
     <Link to={`/schulungen/${c.id}`} className="card course-card">
       <div className="row-between">
-        <Translated text={c.title} lang={c.lang} className="title" />
+        <Translated text={c.title} lang={c.lang} className="title" inList />
         {finished ? <span className="chip ok">✓ {t('training.completed')}</span> : c.status === 'overdue' ? (
           <span className="chip danger">{t('training.overdue')}</span>
         ) : c.due_date && (
@@ -62,7 +62,7 @@ function CourseCard({ c }: { c: MyCourse }) {
           {c.status === 'overdue' && c.due_date && ` · ${t('training.dueBy', { date: formatDay(c.due_date) })}`}
         </div>
       )}
-      {c.description && <Translated text={c.description} lang={c.lang} as="p" className="small muted clamp" />}
+      {c.description && <Translated text={c.description} lang={c.lang} as="p" className="small muted clamp" inList />}
       <div className="progress"><div style={{ width: `${pct}%` }} /></div>
       <div className="small muted">{t('training.progress', { done: doneSteps, total: steps })}</div>
     </Link>

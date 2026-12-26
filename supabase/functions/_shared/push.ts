@@ -1,6 +1,7 @@
 // Gemeinsamer Push-Versand für alle Server-Funktionen. Beachtet Stummschaltung, "nur im Dienst" und Ruhezeiten.
 import webpush from 'npm:web-push@3.6.7';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import type { Lang } from './languages.ts';
 import { isOnDuty, muteReason, type MuteReason } from './mute.ts';
 import { minutesNowIn } from './quiet-hours.ts';
 
@@ -16,7 +17,6 @@ function configure() {
 }
 
 export type PushText = { title: string; body: string };
-export type Lang = 'de' | 'en' | 'ar';
 
 export async function pushToEmployees(
   admin: SupabaseClient,
@@ -70,21 +70,21 @@ export async function pushToEmployees(
   return { sent, skipped: reasons.length, removed: gone.length, reasons };
 }
 
-// Kurze Texte für Benachrichtigungen in drei Sprachen
+// Kurze Texte für Benachrichtigungen in allen Sprachen der App
 export const T = {
-  photo: { de: '📷 Foto', en: '📷 Photo', ar: '📷 صورة' },
-  voice: { de: '🎤 Sprachnachricht', en: '🎤 Voice message', ar: '🎤 رسالة صوتية' },
-  file: { de: '📎 Datei', en: '📎 File', ar: '📎 ملف' },
-  newTask: { de: 'Neue Aufgabe für dich', en: 'New task for you', ar: 'مهمة جديدة لك' },
-  newCourse: { de: 'Neue Schulung für dich', en: 'New training for you', ar: 'تدريب جديد لك' },
-  reminder: { de: 'Erinnerung: Schulung abschließen', en: 'Reminder: complete your training', ar: 'تذكير: أكمل تدريبك' },
-  due: { de: 'Fällig bis', en: 'Due by', ar: 'الموعد النهائي' },
-  overdue: { de: 'Schulung überfällig', en: 'Training overdue', ar: 'التدريب متأخر' },
-  renew: { de: 'Schulung bald auffrischen', en: 'Training renewal due soon', ar: 'يجب تجديد التدريب قريباً' },
-  newPost: { de: 'Neuigkeiten', en: 'News', ar: 'أخبار' },
-  newPoll: { de: 'Neue Umfrage', en: 'New poll', ar: 'استطلاع جديد' },
-  birthday: { de: '🎂 Heute hat Geburtstag:', en: '🎂 Birthday today:', ar: '🎂 عيد ميلاد اليوم:' },
-  birthdayBody: { de: 'Gratuliere im Newsfeed!', en: 'Say congratulations in the news feed!', ar: 'هنّئ في الأخبار!' },
-  managerSummary: { de: 'Schulungen überfällig', en: 'Trainings overdue', ar: 'تدريبات متأخرة' },
-  managerSummaryBody: { de: 'Personen mit überfälligen Schulungen:', en: 'People with overdue trainings:', ar: 'أشخاص لديهم تدريبات متأخرة:' },
-} as const;
+  photo: { de: '📷 Foto', en: '📷 Photo', cs: '📷 Fotka', hu: '📷 Fotó', sq: '📷 Foto', ar: '📷 صورة' },
+  voice: { de: '🎤 Sprachnachricht', en: '🎤 Voice message', cs: '🎤 Hlasová zpráva', hu: '🎤 Hangüzenet', sq: '🎤 Mesazh zanor', ar: '🎤 رسالة صوتية' },
+  file: { de: '📎 Datei', en: '📎 File', cs: '📎 Soubor', hu: '📎 Fájl', sq: '📎 Skedar', ar: '📎 ملف' },
+  newTask: { de: 'Neue Aufgabe für dich', en: 'New task for you', cs: 'Nový úkol pro tebe', hu: 'Új feladatod van', sq: 'Detyrë e re për ty', ar: 'مهمة جديدة لك' },
+  newCourse: { de: 'Neue Schulung für dich', en: 'New training for you', cs: 'Nové školení pro tebe', hu: 'Új képzésed van', sq: 'Trajnim i ri për ty', ar: 'تدريب جديد لك' },
+  reminder: { de: 'Erinnerung: Schulung abschließen', en: 'Reminder: complete your training', cs: 'Připomínka: dokonči školení', hu: 'Emlékeztető: fejezd be a képzést', sq: 'Kujtesë: përfundo trajnimin', ar: 'تذكير: أكمل تدريبك' },
+  due: { de: 'Fällig bis', en: 'Due by', cs: 'Termín:', hu: 'Határidő:', sq: 'Afati:', ar: 'الموعد النهائي' },
+  overdue: { de: 'Schulung überfällig', en: 'Training overdue', cs: 'Školení po termínu', hu: 'Lejárt határidejű képzés', sq: 'Trajnim me vonesë', ar: 'التدريب متأخر' },
+  renew: { de: 'Schulung bald auffrischen', en: 'Training renewal due soon', cs: 'Školení bude brzy potřeba obnovit', hu: 'A képzést hamarosan meg kell újítani', sq: 'Trajnimi duhet rinovuar së shpejti', ar: 'يجب تجديد التدريب قريباً' },
+  newPost: { de: 'Neuigkeiten', en: 'News', cs: 'Novinky', hu: 'Hírek', sq: 'Lajme', ar: 'أخبار' },
+  newPoll: { de: 'Neue Umfrage', en: 'New poll', cs: 'Nová anketa', hu: 'Új szavazás', sq: 'Sondazh i ri', ar: 'استطلاع جديد' },
+  birthday: { de: '🎂 Heute hat Geburtstag:', en: '🎂 Birthday today:', cs: '🎂 Dnes má narozeniny:', hu: '🎂 Ma van a születésnapja:', sq: '🎂 Sot ka ditëlindjen:', ar: '🎂 عيد ميلاد اليوم:' },
+  birthdayBody: { de: 'Gratuliere im Newsfeed!', en: 'Say congratulations in the news feed!', cs: 'Popřej v novinkách!', hu: 'Gratulálj a hírfolyamban!', sq: 'Uroje te lajmet!', ar: 'هنّئ في الأخبار!' },
+  managerSummary: { de: 'Schulungen überfällig', en: 'Trainings overdue', cs: 'Školení po termínu', hu: 'Lejárt határidejű képzések', sq: 'Trajnime me vonesë', ar: 'تدريبات متأخرة' },
+  managerSummaryBody: { de: 'Personen mit überfälligen Schulungen:', en: 'People with overdue trainings:', cs: 'Osoby se školením po termínu:', hu: 'Lejárt képzéssel rendelkező személyek:', sq: 'Persona me trajnime me vonesë:', ar: 'أشخاص لديهم تدريبات متأخرة:' },
+} satisfies Record<string, Record<Lang, string>>;

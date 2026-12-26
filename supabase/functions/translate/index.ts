@@ -1,10 +1,13 @@
 // Übersetzt Texte mit DeepL und merkt sich jede Übersetzung.
-//   { "texts": ["..."], "target": "de" | "en" | "ar" }
+//   { "texts": ["..."], "target": eine der Sprachen aus _shared/languages.ts }
 //   → { "enabled": true|false, "translations": ["..." | null] }
 // Ohne Secret DEEPL_API_KEY ist die Übersetzung aus (enabled: false), die App zeigt dann das Original.
+import { isLang, type Lang } from '../_shared/languages.ts';
 import { adminClient, getCaller, HttpError, json, serve } from '../_shared/http.ts';
 
-const TARGET: Record<string, string> = { de: 'DE', en: 'EN-GB', ar: 'AR' };
+const TARGET: Record<Lang, string> = { de: 'DE', en: 'EN-GB', cs: 'CS', hu: 'HU', sq: 'SQ', ar: 'AR' };
+// Diese Sprachen gibt DeepL nur als Beta heraus, sie müssen in der Anfrage ausdrücklich erlaubt werden
+const BETA: Lang[] = ['sq'];
 const MAX_TEXTS = 50;
 const MAX_CHARS = 20000;
 
@@ -17,7 +20,7 @@ serve(async (req) => {
   const admin = adminClient();
   await getCaller(req, admin);
   const { texts, target } = await req.json();
-  if (!Array.isArray(texts) || !TARGET[target]) throw new HttpError(400, 'bad_request');
+  if (!Array.isArray(texts) || !isLang(target)) throw new HttpError(400, 'bad_request');
   if (texts.length > MAX_TEXTS || texts.reduce((n: number, t: string) => n + String(t).length, 0) > MAX_CHARS) {
     throw new HttpError(413, 'too_much_text');
   }
@@ -35,7 +38,10 @@ serve(async (req) => {
     const res = await fetch(`${host}/v2/translate`, {
       method: 'POST',
       headers: { Authorization: `DeepL-Auth-Key ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: source, target_lang: TARGET[target], preserve_formatting: true }),
+      body: JSON.stringify({
+        text: source, target_lang: TARGET[target], preserve_formatting: true,
+        ...(BETA.includes(target) ? { enable_beta_languages: true } : {}),
+      }),
     });
     if (!res.ok) {
       console.error('deepl', res.status, await res.text());

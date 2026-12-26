@@ -1,8 +1,9 @@
+import { LANG_NAMES } from './pack';
 import type { Messages } from './de';
 
 const ar: Messages = {
   app: { name: 'Rundai.Team', close: 'إغلاق', loading: 'جارٍ التحميل …', save: 'حفظ', saved: 'تم الحفظ', cancel: 'إلغاء', back: 'رجوع', error: 'لم ينجح ذلك. يرجى المحاولة مرة أخرى.', offline: 'لا يوجد اتصال بالإنترنت. سيتم تحميل التحديثات عند عودة الاتصال.', notConfigured: 'التطبيق غير متصل بالخادم بعد. راجع الدليل، الخطوة 2.' },
-  lang: { de: 'Deutsch', en: 'English', ar: 'العربية', choose: 'اللغة' },
+  lang: { ...LANG_NAMES, choose: 'اللغة' },
   login: {
     notReleased: 'لم يتم تفعيل وصولك بعد. يرجى التواصل مع مديرك.',
     welcome: 'أهلاً بك في الفريق',
@@ -44,7 +45,12 @@ const ar: Messages = {
   },
   nav: { home: 'الرئيسية', team: 'الفريق', chat: 'المحادثة', tasks: 'المهام', training: 'التدريب', knowledge: 'المعرفة', profile: 'الملف الشخصي', admin: 'الإدارة' },
   time: { today: 'اليوم', tomorrow: 'غداً', yesterday: 'أمس' },
-  content: { translated: 'مترجم · الأصل', showTranslation: 'عرض الترجمة' },
+  content: {
+    translated: 'مترجم · الأصل', showTranslation: 'عرض الترجمة',
+    translate: 'ترجمة', translating: 'جارٍ الترجمة …', failed: 'الترجمة غير متاحة حالياً.', same: 'هذا النص بلغتك بالفعل.',
+    doc: 'ترجمة المستند', docMore: 'ترجمة المزيد', docOriginal: 'عرض الأصل',
+    docHint: 'نص مترجم آلياً، بدون صور أو تنسيق. النص الأصلي هو المعتمد.', docNoText: 'لا يحتوي هذا المستند على نص مقروء.',
+  },
   chat: {
     newDirect: 'محادثة جديدة', empty: 'لا توجد محادثات بعد.', noMessages: 'لا توجد رسائل بعد', formerColleague: 'زميل سابق',
     photo: '📷 صورة', voice: '🎤 رسالة صوتية', file: '📎 ملف', direct: 'محادثة فردية', members: '{{count}} أعضاء', members_one: 'عضو واحد',

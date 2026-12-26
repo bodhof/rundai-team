@@ -5,8 +5,9 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import type { Comment, Post } from '../../lib/feed';
 import { formatListTime } from '../../lib/format';
+import { useContentTranslation } from '../../lib/translate';
 import { useSignedUrl } from '../../lib/useSignedUrl';
-import { Translated } from '../../components/Translated';
+import { Translated, TranslateToggle } from '../../components/Translated';
 import { Sheet } from '../../components/Sheet';
 import { CommentIcon, HeartIcon, PinIcon, SendIcon } from '../../components/Icons';
 import { Avatar } from '../../components/Avatar';
@@ -146,6 +147,7 @@ function Poll({ post, onChange }: { post: Post; onChange: (p: Post) => void }) {
   const { t } = useTranslation();
   const { isManager } = useAuth();
   const options = post.poll_options ?? [];
+  const tr = useContentTranslation(options, post.lang);
   const counts = post.poll_counts ?? options.map(() => 0);
   const mine = post.my_votes ?? [];
   const closed = !!post.poll_closes_at && new Date(post.poll_closes_at) < new Date();
@@ -180,16 +182,17 @@ function Poll({ post, onChange }: { post: Post; onChange: (p: Post) => void }) {
         showResults ? (
           <div key={i} className={`poll-result ${mine.includes(i) ? 'mine' : ''}`}>
             <div className="poll-bar" style={{ width: `${total ? Math.round((counts[i] / total) * 100) : 0}%` }} />
-            <span className="grow" dir="auto">{o}</span>
+            <span className="grow" dir="auto">{tr.show(o)}</span>
             <span className="poll-pct">{total ? Math.round((counts[i] / total) * 100) : 0}%</span>
           </div>
         ) : (
           <label key={i} className={`poll-option ${pick.includes(i) ? 'on' : ''}`}>
             <input type={post.poll_multi ? 'checkbox' : 'radio'} name={`poll-${post.id}`} checked={pick.includes(i)} onChange={() => toggle(i)} />
-            <span dir="auto">{o}</span>
+            <span dir="auto">{tr.show(o)}</span>
           </label>
         ),
       )}
+      <TranslateToggle tr={tr} />
       <div className="poll-foot small muted">
         <span>{t('feed.votes', { count: total })}</span>
         {post.poll_multi && <span> · {t('feed.multi')}</span>}
@@ -207,7 +210,7 @@ function Poll({ post, onChange }: { post: Post; onChange: (p: Post) => void }) {
         <h2>{t('feed.whoVoted')}</h2>
         {options.map((o, i) => (
           <div key={i}>
-            <div className="section-label">{o} · {counts[i]}</div>
+            <div className="section-label">{tr.show(o)} · {counts[i]}</div>
             <div className="chips-row">
               {voters?.filter((v) => v.option_index === i).map((v) => <span key={v.name} className="chip">{v.name}</span>)}
             </div>
