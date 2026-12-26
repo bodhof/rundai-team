@@ -5,6 +5,7 @@
 //        → an alle Zugewiesenen, die den Kurs noch nicht abgeschlossen haben (nur Manager)
 //   { "type": "post", "post_id": "..." }                  → an alle, die den Beitrag sehen
 //   { "type": "wish", "wish_id": "..." }                  → an die Person, der gratuliert wurde
+//   { "type": "reaction", "employee_id", "kind", "day" } → ebenso, wenn mit einem Emoji gratuliert wurde
 //   { "type": "daily" }  (nur mit Server-Schlüssel, einmal am Morgen per GitHub-Zeitplan)
 //        → Schulungs-Erinnerungen, montags Übersicht für Manager, Geburtstage
 import { adminClient, getCaller, HttpError, isManagerCaller, json, serve } from '../_shared/http.ts';
@@ -91,13 +92,17 @@ serve(async (req) => {
       .eq('id', body.wish_id)
       .single();
     if (!w || w.author_id !== caller.employeeId) throw new HttpError(403, 'not_allowed');
-    const author = w.employees as unknown as { first_name: string; last_name: string };
-    return json(
-      await pushToEmployees(admin, [w.employee_id], (l) => ({
-        title: `${T.newWish[l]} ${`${author.first_name} ${author.last_name}`.trim()}`,
-        body: short(w.body),
-      }), { url: '/start', tag: `wish-${w.kind}-${w.day}` }),
-    );
+    return json(await pushWish(admin, w, w.employees as unknown as PersonName, short(w.body)));
+  }
+
+  if (body.type === 'reaction') {
+    const { data: r } = await admin
+      .from('celebration_reactions')
+      .select('employee_id, kind, day, emoji, employees:author_id(first_name, last_name)')
+      .eq('author_id', caller.employeeId).eq('employee_id', body.employee_id).eq('kind', body.kind).eq('day', body.day)
+      .order('created_at', { ascending: false }).limit(1).maybeSingle();
+    if (!r) throw new HttpError(403, 'not_allowed');
+    return json(await pushWish(admin, r, r.employees as unknown as PersonName, r.emoji));
   }
 
   if (body.type === 'course') {
@@ -120,6 +125,15 @@ serve(async (req) => {
 });
 
 type Admin = ReturnType<typeof adminClient>;
+type PersonName = { first_name: string; last_name: string };
+
+// Glückwunsch an die gefeierte Person melden
+const pushWish = (admin: Admin, c: { employee_id: string; kind: string; day: string }, author: PersonName, text: string) =>
+  pushToEmployees(admin, [c.employee_id], (l) => ({
+    title: `${T.newWish[l]} ${`${author.first_name} ${author.last_name}`.trim()}`,
+    body: text,
+  }), { url: '/start', tag: `wish-${c.kind}-${c.day}` });
+
 const fmt = (d: string) => d.split('-').reverse().join('.');
 
 // Tägliche Runde am Morgen

@@ -396,6 +396,12 @@ input.bare:focus { outline: none; }
 .celebration .title { font-weight: 600; }
 .celebration .comments { margin: 0; padding: 10px 12px; border-radius: 0 0 16px 16px; }
 .wish-count { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 6px 0 2px; font: inherit; font-size: .875rem; color: var(--terracotta-dark); cursor: pointer; }
+.reactions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 12px; }
+.reaction { display: inline-flex; align-items: center; gap: 5px; min-width: 44px; min-height: 40px; justify-content: center; border: 1px solid transparent; border-radius: 999px; padding: 4px 10px; background: rgba(120, 90, 60, .08); color: var(--ink); font: inherit; font-size: .875rem; cursor: pointer; }
+.reaction .emoji { font-size: 1.15rem; line-height: 1; }
+.reaction.on { background: var(--paper); border-color: var(--terracotta); font-weight: 600; }
+.reaction:disabled { cursor: default; }
+.reaction-names { padding: 0 14px 12px; }
 .wish-count svg { width: 16px; height: 16px; }
 .celebration .inline-icon svg { width: 16px; height: 16px; margin-inline-end: 4px; }
 .composer-card { padding: 12px 14px; }
