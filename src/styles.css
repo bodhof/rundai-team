@@ -71,6 +71,8 @@ p { margin: 0 0 1em; }
 .small { font-size: 0.85rem; }
 
 /* Aufbau */
+/* Beim Wischen zwischen den Bereichen ragt der Inhalt kurz über den Rand */
+.app-shell { overflow-x: clip; }
 .screen { max-width: 640px; margin: 0 auto; padding: 20px 18px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom)); }
 .topbar {
   background: rgba(242, 237, 227, 0.86);

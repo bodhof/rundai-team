@@ -6,6 +6,7 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
 
 - **Anmelden per SMS-Code.** Mitarbeitende geben ihre Handynummer ein und bekommen einen 6-stelligen Code. Danach bleiben sie angemeldet. Nur Nummern, die in der Verwaltung eingetragen sind, können sich anmelden.
 - **Einrichtung beim ersten Start.** Sprache wählen (Deutsch, Englisch, Tschechisch, Ungarisch, Albanisch, Arabisch), App auf den Home-Bildschirm legen, Benachrichtigungen erlauben.
+- **Wischen auf dem Handy.** Seitlich wischen wechselt zwischen den Bereichen der unteren Leiste (Start, Chat, Aufgaben, Schulungen, Wissen). In einem geöffneten Chat, Kurs oder Dokument und während man einen Text schreibt, ist das Wischen aus, damit nichts versehentlich verloren geht.
 - **Startseite mit Neuigkeiten.**
   - Ganz oben der Schalter für Benachrichtigungen: Jede Person sieht sofort, ob sie an oder aus sind, und kann sie mit einem Tipp umschalten.
   - Geburtstage und Dienstjubiläen, ab drei Tage vorher bis zum Tag selbst. Über „Gratulieren“ hinterlassen alle einen Glückwunsch, den das ganze Team lesen kann, oder sie tippen einfach auf ein Emoji. Die gefeierte Person bekommt dazu eine Benachrichtigung. Geschriebene Glückwünsche löschen können Manager und wer sie geschrieben hat, ein Emoji nimmt man durch nochmaliges Antippen zurück. Nach dem Tag verschwindet der Eintrag, nur die gefeierte Person sieht ihre Glückwünsche noch eine Woche lang. Am Geburtstag bekommen alle morgens einen Hinweis.

@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { useUnread } from '../lib/unread';
+import { useSwipe } from '../lib/swipe';
+import { useWide } from '../lib/useWide';
 import { reportOnline, useWhileVisible } from '../lib/presence';
 import { AdminIcon, BookIcon, ChatIcon, HomeIcon, ProfileIcon, SearchIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
 import { Wordmark } from './Wordmark';
@@ -36,6 +38,7 @@ export function Layout() {
     { to: '/schulungen', label: t('nav.training'), icon: <TrainingIcon /> },
     { to: '/wissen', label: t('nav.knowledge'), icon: <BookIcon /> },
   ];
+  const main = useSwipe(items.map((i) => i.to), !useWide());
   const deskOnly = [
     { to: '/suche', label: t('search.title'), icon: <SearchIcon /> },
     { to: '/team', label: t('nav.team'), icon: <TeamIcon /> },
@@ -84,7 +87,7 @@ export function Layout() {
           </NavLink>
         ))}
       </nav>
-      <main className={`screen ${wide ? 'wide' : ''}`}>
+      <main ref={main} className={`screen ${wide ? 'wide' : ''}`}>
         <Outlet />
       </main>
     </div>
