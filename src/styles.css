@@ -459,9 +459,6 @@ html[dir='rtl'] .phone-number { text-align: right; }
 .notify-switch { display: flex; align-items: center; gap: 12px; background: var(--paper); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
 .notify-switch .title { font-weight: 600; }
 .notify-switch .small a { color: var(--terracotta-dark); white-space: nowrap; }
-.link-btn { display: block; border: 0; background: none; padding: 8px 0 2px; font: inherit; font-size: .875rem; color: var(--terracotta-dark); text-decoration: underline; cursor: pointer; text-align: start; }
-.link-btn:disabled { opacity: .5; cursor: default; }
-.notify-switch .notice { margin: 8px 0 0; }
 .notify-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
 .notify-switch.on .notify-icon { background: #e3efdf; color: var(--ok); }
 .notify-switch.duty.off .notify-icon { background: var(--cream-dark); color: var(--ink-soft); }

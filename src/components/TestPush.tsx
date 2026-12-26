@@ -17,7 +17,7 @@ const TEXT = {
 
 // Schickt eine Testnachricht nach denselben Regeln wie echte Nachrichten
 // und erklärt, warum gegebenenfalls nichts ankommt.
-export function TestPush({ className }: { className: string }) {
+export function TestPush() {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -37,7 +37,7 @@ export function TestPush({ className }: { className: string }) {
 
   return (
     <>
-      <button type="button" className={className} disabled={busy} onClick={send}>{t('testPush.button')}</button>
+      <button type="button" className="btn secondary" disabled={busy} onClick={send}>{t('testPush.button')}</button>
       {outcome && (
         <p role="status" className={`notice small ${outcome === 'sent' ? 'ok' : outcome === 'failed' ? 'error' : 'info'}`}>{t(TEXT[outcome])}</p>
       )}

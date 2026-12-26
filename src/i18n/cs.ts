@@ -164,10 +164,9 @@ const cs: Pack = {
     noDevice: 'Žádné zařízení nebylo dosaženo. V profilu vypni oznámení na tomto zařízení a znovu je zapni.',
   },
   notify: {
-    onDutyOnly: 'Jen když jsi ve službě.',
-    title: 'Oznámení', on: 'zapnuto', off: 'vypnuto', settings: 'Nastavení',
-    onText: 'Nové zprávy, úkoly a školení ti chodí na mobil.', offText: 'Momentálně ti nechodí žádná oznámení.',
-    onQuiet: 'Doba klidu od {{from}} do {{to}}.', blocked: 'V mobilu zablokováno. Povol je prosím v nastavení mobilu.',
+    title: 'Oznámení', off: 'vypnuto', settings: 'Nastavení',
+    offText: 'Momentálně ti nechodí žádná oznámení.',
+    blocked: 'V mobilu zablokováno. Povol je prosím v nastavení mobilu.',
     unsupported: 'Toto zařízení oznámení nepodporuje.', needsInstall: 'Nejdřív přidej aplikaci na plochu.',
   },
   photo: { add: 'Přidat fotku', change: 'Změnit fotku', remove: 'Odebrat fotku' },

@@ -87,7 +87,7 @@ export function Profile() {
         <p className="small muted" style={{ marginTop: 8 }}>{t('profile.pushOnThisDevice')}</p>
         <div className="stack">
           <PushToggle onChange={setPush} allowDisable />
-          {push === 'on' && <TestPush className="btn secondary" />}
+          {push === 'on' && <TestPush />}
         </div>
       </section>
 

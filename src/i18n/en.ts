@@ -165,10 +165,9 @@ const en: Messages = {
     noDevice: 'No device reached. In your profile, turn notifications on this device off and on again.',
   },
   notify: {
-    onDutyOnly: 'Only while you are on duty.',
-    title: 'Notifications', on: 'on', off: 'off', settings: 'Settings',
-    onText: 'You get new messages, tasks and trainings on your phone.', offText: 'You are not getting any notifications right now.',
-    onQuiet: 'Quiet hours from {{from}} to {{to}}.', blocked: 'Blocked on this phone. Please allow them in your phone settings.',
+    title: 'Notifications', off: 'off', settings: 'Settings',
+    offText: 'You are not getting any notifications right now.',
+    blocked: 'Blocked on this phone. Please allow them in your phone settings.',
     unsupported: 'This device does not support notifications.', needsInstall: 'Add the app to your home screen first.',
   },
   photo: { add: 'Add photo', change: 'Change photo', remove: 'Remove photo' },

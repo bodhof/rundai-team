@@ -164,10 +164,9 @@ const hu: Pack = {
     noDevice: 'Egy eszközt sem értünk el. A profilodban kapcsold ki, majd újra be az értesítéseket ezen az eszközön.',
   },
   notify: {
-    onDutyOnly: 'Csak amikor szolgálatban vagy.',
-    title: 'Értesítések', on: 'be', off: 'ki', settings: 'Beállítások',
-    onText: 'Az új üzenetekről, feladatokról és képzésekről értesítést kapsz a telefonodra.', offText: 'Jelenleg nem kapsz értesítéseket.',
-    onQuiet: 'Csendes időszak: {{from}}–{{to}}.', blocked: 'Le van tiltva a telefonodon. Kérjük, engedélyezd a telefon beállításaiban.',
+    title: 'Értesítések', off: 'ki', settings: 'Beállítások',
+    offText: 'Jelenleg nem kapsz értesítéseket.',
+    blocked: 'Le van tiltva a telefonodon. Kérjük, engedélyezd a telefon beállításaiban.',
     unsupported: 'Ez az eszköz nem támogatja az értesítéseket.', needsInstall: 'Előbb add hozzá az alkalmazást a kezdőképernyőhöz.',
   },
   photo: { add: 'Fotó hozzáadása', change: 'Fotó módosítása', remove: 'Fotó eltávolítása' },

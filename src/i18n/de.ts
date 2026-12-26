@@ -163,10 +163,9 @@ const de = {
     noDevice: 'Kein Gerät erreicht. Schalte die Benachrichtigungen im Profil auf diesem Gerät aus und wieder ein.',
   },
   notify: {
-    onDutyOnly: 'Nur wenn du im Dienst bist.',
-    title: 'Benachrichtigungen', on: 'an', off: 'aus', settings: 'Einstellungen',
-    onText: 'Du bekommst neue Nachrichten, Aufgaben und Schulungen aufs Handy.', offText: 'Du bekommst gerade keine Benachrichtigungen.',
-    onQuiet: 'Ruhezeit von {{from}} bis {{to}} Uhr.', blocked: 'Im Handy blockiert. Bitte in den Handy-Einstellungen erlauben.',
+    title: 'Benachrichtigungen', off: 'aus', settings: 'Einstellungen',
+    offText: 'Du bekommst gerade keine Benachrichtigungen.',
+    blocked: 'Im Handy blockiert. Bitte in den Handy-Einstellungen erlauben.',
     unsupported: 'Dieses Gerät unterstützt keine Benachrichtigungen.', needsInstall: 'Lege die App zuerst auf den Home-Bildschirm.',
   },
   photo: { add: 'Foto hinzufügen', change: 'Foto ändern', remove: 'Foto entfernen' },
