@@ -23,6 +23,7 @@ export type Employee = {
   language: 'de' | 'en' | 'ar';
   is_active: boolean;
   push_enabled: boolean;
+  push_only_on_duty: boolean;
   quiet_hours_enabled: boolean;
   quiet_from: string;
   quiet_to: string;
@@ -32,6 +33,7 @@ export type Employee = {
   job_title: string;
   phone_visible: boolean;
   birthday_visible: boolean;
+  last_seen_visible: boolean;
   access_enabled: boolean;
 };
 

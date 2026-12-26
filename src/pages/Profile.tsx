@@ -79,6 +79,21 @@ export function Profile() {
           />
           <span>{t('profile.pushAll')}</span>
         </label>
+        {employee.push_enabled && (
+          <div role="radiogroup" aria-label={t('profile.pushWhen')}>
+            {[false, true].map((onlyDuty) => (
+              <label key={String(onlyDuty)} className="check">
+                <input
+                  type="radio" name="push-when"
+                  checked={(employee.push_only_on_duty ?? false) === onlyDuty}
+                  onChange={() => save({ push_only_on_duty: onlyDuty })}
+                />
+                <span>{onlyDuty ? t('profile.pushOnDuty') : t('profile.pushAlways')}</span>
+              </label>
+            ))}
+            {employee.push_only_on_duty && <p className="small muted">{t('profile.pushOnDutyHint')}</p>}
+          </div>
+        )}
         <p className="small muted" style={{ marginTop: 8 }}>{t('profile.pushOnThisDevice')}</p>
         <div className="stack">
           <PushToggle onChange={setPush} allowDisable />
@@ -126,6 +141,11 @@ export function Profile() {
           <input type="checkbox" checked={employee.birthday_visible} onChange={(e) => save({ birthday_visible: e.target.checked })} />
           <span>{t('profile.birthdayVisible')}</span>
         </label>
+        <label className="check">
+          <input type="checkbox" checked={employee.last_seen_visible ?? true} onChange={(e) => save({ last_seen_visible: e.target.checked })} />
+          <span>{t('profile.lastSeenVisible')}</span>
+        </label>
+        <p className="small muted">{t('profile.lastSeenHint')}</p>
       </section>
 
       {!isStandalone() && (

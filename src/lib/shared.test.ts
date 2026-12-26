@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizePhone } from '../../supabase/functions/_shared/phone.ts';
+import { isMuted, isOnDuty } from '../../supabase/functions/_shared/mute.ts';
 import { isInQuietHours, minutesNowIn, toMinutes } from '../../supabase/functions/_shared/quiet-hours.ts';
 
 describe('normalizePhone', () => {
@@ -33,5 +34,26 @@ describe('quiet hours', () => {
   it('berlin time', () => {
     expect(minutesNowIn('Europe/Berlin', new Date('2026-12-20T12:30:00Z'))).toBe(13 * 60 + 30);
     expect(minutesNowIn('Europe/Berlin', new Date('2026-07-20T12:30:00Z'))).toBe(14 * 60 + 30);
+  });
+});
+
+describe('notification settings', () => {
+  const always = { push_enabled: true, push_only_on_duty: false, quiet_hours_enabled: false, quiet_from: '21:00', quiet_to: '07:00' };
+  const onlyDuty = { ...always, push_only_on_duty: true };
+  const noon = toMinutes('12:00');
+  it('always: duty does not matter', () => expect(isMuted(always, false, noon)).toBe(false));
+  it('only on duty', () => {
+    expect(isMuted(onlyDuty, false, noon)).toBe(true);
+    expect(isMuted(onlyDuty, true, noon)).toBe(false);
+  });
+  it('switched off or quiet hours win over duty', () => {
+    expect(isMuted({ ...onlyDuty, push_enabled: false }, true, noon)).toBe(true);
+    expect(isMuted({ ...onlyDuty, quiet_hours_enabled: true }, true, toMinutes('23:00'))).toBe(true);
+  });
+  it('duty ends by itself', () => {
+    const now = new Date('2026-12-26T12:00:00Z');
+    expect(isOnDuty('2026-12-26T12:01:00Z', now)).toBe(true);
+    expect(isOnDuty('2026-12-26T11:59:00Z', now)).toBe(false);
+    expect(isOnDuty(null, now)).toBe(false);
   });
 });

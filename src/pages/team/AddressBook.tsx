@@ -1,14 +1,17 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase, type Department } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { ChatIcon, MailIcon, PhoneIcon, SearchIcon } from '../../components/Icons';
 import { Avatar } from '../../components/Avatar';
+import { presenceKind, useWhileVisible } from '../../lib/presence';
+import { formatDay, formatTime } from '../../lib/format';
 
 type Person = {
   id: string; first_name: string; last_name: string; job_title: string; role: string;
   department_ids: string[]; phone: string | null; email: string | null; birthday_md: string | null;
+  last_seen_at?: string | null; on_duty?: boolean;
 };
 
 const CACHE = 'rundai.addressbook';
@@ -16,25 +19,45 @@ const CACHE = 'rundai.addressbook';
 // Telefonnummer gut lesbar: +49 170 1234567
 const pretty = (p: string) => (p.startsWith('+49') ? `0${p.slice(3, 6)} ${p.slice(6)}` : p);
 
+function LastSeen({ at }: { at: string | null | undefined }) {
+  const { t } = useTranslation();
+  const kind = presenceKind(at);
+  if (!at || kind === 'unknown') return null;
+  if (kind === 'online') return <div className="small last-seen online">{t('team.onlineNow')}</div>;
+  return (
+    <div className="small muted last-seen">
+      {kind === 'recent'
+        ? t('team.lastSeenAt', { day: formatDay(at), time: formatTime(at) })
+        : t('team.lastSeenOn', { day: formatDay(at) })}
+    </div>
+  );
+}
+
 export function AddressBook() {
   const { t } = useTranslation();
   const nav = useNavigate();
   const { employee } = useAuth();
   const [people, setPeople] = useState<Person[] | null>(() => {
     const c = localStorage.getItem(CACHE);
-    return c ? JSON.parse(c) : null;
+    // „Im Dienst“ gilt nur für jetzt und wird nie aus dem Zwischenspeicher gezeigt
+    return c ? (JSON.parse(c) as Person[]).map((p) => ({ ...p, on_duty: false })) : null;
   });
   const [departments, setDepartments] = useState<Department[]>([]);
   const [q, setQ] = useState('');
   const [dept, setDept] = useState<string>('');
 
-  useEffect(() => {
+  // Lädt auch später nach, damit „online“ aktuell bleibt
+  const loadPeople = useCallback(() => {
     supabase.rpc('address_book').then(({ data }) => {
       if (data) {
         setPeople(data as Person[]);
         localStorage.setItem(CACHE, JSON.stringify(data));
       }
     });
+  }, []);
+  useWhileVisible(loadPeople);
+
+  useEffect(() => {
     supabase.from('departments').select('id, name, sort_order').order('sort_order').then(({ data }) => setDepartments(data ?? []));
   }, []);
 
@@ -75,8 +98,10 @@ export function AddressBook() {
               <Avatar id={p.id} name={name} />
               <div className="grow">
                 <div className="title ellipsis">{name}{p.id === employee?.id && <span className="muted small"> · {t('tasks.me')}</span>}</div>
+                {p.on_duty && <span className="chip ok duty-chip">{t('duty.on')}</span>}
                 {sub && <div className="small muted ellipsis">{sub}</div>}
                 {p.phone && <div className="small muted phone-number" dir="ltr">{pretty(p.phone)}</div>}
+                {p.id !== employee?.id && <LastSeen at={p.last_seen_at} />}
               </div>
               {p.id !== employee?.id && (
                 <div className="person-actions">

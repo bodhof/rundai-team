@@ -48,7 +48,8 @@ export function NotifySwitch() {
   const hint = needsInstall ? t('notify.needsInstall')
     : device === 'denied' ? t('notify.blocked')
     : device === 'unsupported' ? t('notify.unsupported')
-    : on && employee.quiet_hours_enabled ? t('notify.onQuiet', { from: employee.quiet_from.slice(0, 5), to: employee.quiet_to.slice(0, 5) })
+    : on && employee.quiet_hours_enabled && !employee.push_only_on_duty ? t('notify.onQuiet', { from: employee.quiet_from.slice(0, 5), to: employee.quiet_to.slice(0, 5) })
+    : on && employee.push_only_on_duty ? t('notify.onDutyOnly')
     : on ? t('notify.onText') : t('notify.offText');
 
   return (

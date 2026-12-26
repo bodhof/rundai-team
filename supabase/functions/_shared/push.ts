@@ -1,7 +1,8 @@
-// Gemeinsamer Push-Versand für alle Server-Funktionen. Beachtet Stummschaltung und Ruhezeiten.
+// Gemeinsamer Push-Versand für alle Server-Funktionen. Beachtet Stummschaltung, "nur im Dienst" und Ruhezeiten.
 import webpush from 'npm:web-push@3.6.7';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
-import { isInQuietHours, minutesNowIn } from './quiet-hours.ts';
+import { isMuted, isOnDuty } from './mute.ts';
+import { minutesNowIn } from './quiet-hours.ts';
 
 let configured = false;
 function configure() {
@@ -29,7 +30,7 @@ export async function pushToEmployees(
 
   const { data: recipients, error } = await admin
     .from('employees')
-    .select('id, language, push_enabled, quiet_hours_enabled, quiet_from, quiet_to, push_subscriptions(id, endpoint, p256dh, auth)')
+    .select('id, language, push_enabled, push_only_on_duty, quiet_hours_enabled, quiet_from, quiet_to, employee_presence(on_duty_until), push_subscriptions(id, endpoint, p256dh, auth)')
     .in('id', ids)
     .eq('is_active', true);
   if (error) throw error;
@@ -41,7 +42,9 @@ export async function pushToEmployees(
 
   await Promise.all(
     (recipients ?? []).map(async (r) => {
-      const muted = !r.push_enabled || (r.quiet_hours_enabled && isInQuietHours(r.quiet_from, r.quiet_to, now));
+      // Eins-zu-eins-Beziehung: die Datenbank liefert ein einzelnes Objekt, die Typen kennen nur Listen
+      const presence = r.employee_presence as unknown as { on_duty_until: string | null } | null;
+      const muted = isMuted(r, isOnDuty(presence?.on_duty_until), now);
       if (muted && !opts.ignoreQuiet) {
         skipped++;
         return;

@@ -8,6 +8,7 @@ import { formatDay, locale, todayISO } from '../../lib/format';
 import { CakeIcon, ImageIcon, PollIcon, StarBadgeIcon } from '../../components/Icons';
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
+import { DutySwitch } from '../../components/DutySwitch';
 import { NotifySwitch } from '../../components/NotifySwitch';
 import { InstallCard } from '../../components/InstallHelp';
 import { Avatar } from '../../components/Avatar';
@@ -75,6 +76,7 @@ export function Feed() {
       </div>
 
       <InstallCard />
+      <DutySwitch />
       <NotifySwitch />
 
       {party.length > 0 && (
