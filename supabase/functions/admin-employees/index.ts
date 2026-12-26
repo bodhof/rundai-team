@@ -1,6 +1,7 @@
 // Mitarbeitende anlegen, ändern, sperren und entsperren. Nur für Manager und Inhaber.
 import { adminClient, getCaller, HttpError, isManagerCaller, isOwnerCaller, json, serve } from '../_shared/http.ts';
 import { enableAccess, ensureAuthUser, lockLogin, setActive, setDepartments } from '../_shared/employees.ts';
+import { isLang, type Lang } from '../_shared/languages.ts';
 import { normalizePhone } from '../_shared/phone.ts';
 
 type EmployeeInput = {
@@ -9,7 +10,7 @@ type EmployeeInput = {
   phone: string;
   email?: string | null;
   role?: 'employee' | 'manager' | 'owner';
-  language?: 'de' | 'en' | 'ar';
+  language?: Lang;
   department_ids?: string[];
   job_title?: string;
   birthday?: string | null;
@@ -32,7 +33,7 @@ function clean(input: EmployeeInput) {
   const role = input.role ?? 'employee';
   if (!['employee', 'manager', 'owner'].includes(role)) throw new HttpError(400, 'role_invalid');
   const language = input.language ?? 'de';
-  if (!['de', 'en', 'ar'].includes(language)) throw new HttpError(400, 'language_invalid');
+  if (!isLang(language)) throw new HttpError(400, 'language_invalid');
   return {
     first_name, last_name: (input.last_name ?? '').trim(), phone, email, role, language,
     job_title: (input.job_title ?? '').trim(),

@@ -113,9 +113,9 @@ function DocRow({ doc, sub }: { doc: KbDocument; sub?: string }) {
     <Link to={`/wissen/${doc.id}`} className="list-item">
       <DocBadge kind={doc.kind} />
       <span className="grow">
-        <Translated text={doc.title} lang={doc.lang} as="div" className="title" />
+        <Translated text={doc.title} lang={doc.lang} as="div" className="title" inList />
         {sub ? <span className="small muted clamp"><bdi>{sub}</bdi></span>
-          : doc.description ? <Translated text={doc.description} lang={doc.lang} as="div" className="small muted clamp" />
+          : doc.description ? <Translated text={doc.description} lang={doc.lang} as="div" className="small muted clamp" inList />
           : <span className="small muted">{t('kb.updated', { date: formatDay(doc.updated_at) })}</span>}
       </span>
     </Link>

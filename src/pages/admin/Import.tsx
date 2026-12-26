@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { callFunction } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
+import type { Language } from '../../i18n';
 import { formatPhone } from '../../../supabase/functions/_shared/phone.ts';
 
 type PreviewUser = {
@@ -15,7 +16,7 @@ type PreviewUser = {
   birthday: string | null;
   hire_date: string | null;
   job_title: string;
-  language: 'de' | 'en' | 'ar';
+  language: Language;
   has_photo?: boolean;
   problem: string | null;
 };

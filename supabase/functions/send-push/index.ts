@@ -4,11 +4,15 @@
 //   { "employee_ids": [...], "department_ids": [...], "title": "...", "body": "...", "url": "/..." }
 //                                             → nur Manager und Inhaber
 import { adminClient, getCaller, HttpError, isManagerCaller, json, serve } from '../_shared/http.ts';
-import { pushToEmployees } from '../_shared/push.ts';
+import type { Lang } from '../_shared/languages.ts';
+import { pushToEmployees, type PushText } from '../_shared/push.ts';
 
-const TEST_TEXT = {
+const TEST_TEXT: Record<Lang, PushText> = {
   de: { title: 'Rundai.Team', body: 'Push funktioniert. Schön, dass du dabei bist!' },
   en: { title: 'Rundai.Team', body: 'Notifications are working. Welcome aboard!' },
+  cs: { title: 'Rundai.Team', body: 'Oznámení fungují. Vítej v týmu!' },
+  hu: { title: 'Rundai.Team', body: 'Az értesítések működnek. Üdvözlünk a csapatban!' },
+  sq: { title: 'Rundai.Team', body: 'Njoftimet funksionojnë. Mirë se erdhe në ekip!' },
   ar: { title: 'Rundai.Team', body: 'الإشعارات تعمل. أهلاً بك في الفريق!' },
 };
 

@@ -314,7 +314,7 @@ function TaskRow({ x, me, names, listName, inMyDay, onToggle, onStar, onOpen }: 
     <div className={`list-item task-row ${x.completed_at ? 'done' : ''}`}>
       <button className="check-btn" onClick={onToggle} aria-label={t('tasks.complete')}><CheckCircle done={!!x.completed_at} /></button>
       <button className="grow task-main" onClick={onOpen}>
-        <Translated text={x.title} lang={x.lang} className="title" />
+        <Translated text={x.title} lang={x.lang} className="title" inList />
         {meta.length > 0 && <div className="task-meta small muted">{meta}</div>}
       </button>
       <button className={`star-btn ${x.important ? 'on' : ''}`} onClick={onStar} aria-label={t('tasks.important')}><StarIcon filled={x.important} /></button>

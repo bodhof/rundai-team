@@ -3,18 +3,22 @@ import { initReactI18next } from 'react-i18next';
 import de from './de';
 import en from './en';
 import ar from './ar';
+import cs from './cs';
+import hu from './hu';
+import sq from './sq';
+import { isLang, type Lang } from '../../supabase/functions/_shared/languages.ts';
 
-export const LANGUAGES = ['de', 'en', 'ar'] as const;
-export type Language = (typeof LANGUAGES)[number];
+export { LANGUAGES } from '../../supabase/functions/_shared/languages.ts';
+export type Language = Lang;
 export const RTL_LANGUAGES: Language[] = ['ar'];
 
 const STORAGE_KEY = 'rundai.lang';
 
 function initialLanguage(): Language {
-  const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
-  if (stored && LANGUAGES.includes(stored)) return stored;
-  const nav = navigator.language.slice(0, 2) as Language;
-  return LANGUAGES.includes(nav) ? nav : 'de';
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (isLang(stored)) return stored;
+  const nav = navigator.language.slice(0, 2);
+  return isLang(nav) ? nav : 'de';
 }
 
 function applyDirection(lng: string) {
@@ -23,8 +27,12 @@ function applyDirection(lng: string) {
   document.documentElement.dir = dir;
 }
 
+export const resources: Record<Language, { translation: object }> = {
+  de: { translation: de }, en: { translation: en }, cs: { translation: cs }, hu: { translation: hu }, sq: { translation: sq }, ar: { translation: ar },
+};
+
 i18n.use(initReactI18next).init({
-  resources: { de: { translation: de }, en: { translation: en }, ar: { translation: ar } },
+  resources,
   lng: initialLanguage(),
   fallbackLng: 'de',
   interpolation: { escapeValue: false },

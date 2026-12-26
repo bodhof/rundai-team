@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import type { Language } from '../i18n';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -20,7 +21,7 @@ export type Employee = {
   phone: string;
   email: string | null;
   role: Role;
-  language: 'de' | 'en' | 'ar';
+  language: Language;
   is_active: boolean;
   push_enabled: boolean;
   push_only_on_duty: boolean;

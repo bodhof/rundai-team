@@ -7,8 +7,8 @@ import { todayISO } from '../../lib/format';
 import { compressImage, signedUrl, uploadFile } from '../../lib/storage';
 import { useSignedUrl } from '../../lib/useSignedUrl';
 import { CheckCircle, ImageIcon, StarIcon } from '../../components/Icons';
-import { Translated } from '../../components/Translated';
-import { useAutoTranslate } from '../../lib/translate';
+import { TranslateToggle } from '../../components/Translated';
+import { useContentTranslation } from '../../lib/translate';
 
 const RECURRENCES: Recurrence[] = ['daily', 'weekdays', 'weekly', 'monthly'];
 
@@ -28,8 +28,7 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
   const proofUrl = useSignedUrl('tasks', task.proof_path);
   const sharedList = list && list.owner_id === null;
   const canDelete = task.created_by === me || isManager;
-  const titleTr = useAutoTranslate(task.title, task.lang);
-  const notesTr = useAutoTranslate(task.notes, task.lang);
+  const tr = useContentTranslation([task.title, task.notes, ...task.task_steps.map((s) => s.title)], task.lang);
   const [interval, setInterval_] = useState(String(task.recurrence_interval ?? 1));
   useEffect(() => setInterval_(String(task.recurrence_interval ?? 1)), [task.id, task.recurrence_interval]);
 
@@ -108,7 +107,8 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
         />
         <button className={`star-btn ${task.important ? 'on' : ''}`} onClick={() => update({ important: !task.important })}><StarIcon filled={task.important} /></button>
       </div>
-      {titleTr && <p className="small muted" style={{ marginTop: 4 }} dir="auto">{titleTr}</p>}
+      {tr.show(task.title) !== task.title && <p className="small muted" style={{ marginTop: 4 }} dir="auto">{tr.show(task.title)}</p>}
+      <TranslateToggle tr={tr} />
       {error && <div className="notice error">{error}</div>}
 
       <div className="card tight">
@@ -117,7 +117,7 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
             <button className="check-btn small" onClick={async () => { await supabase.from('task_steps').update({ done: !s.done }).eq('id', s.id); onChange(); }}>
               <CheckCircle done={s.done} />
             </button>
-            <span className={`grow ${s.done ? 'strike' : ''}`}><Translated text={s.title} lang={task.lang} /></span>
+            <span className={`grow ${s.done ? 'strike' : ''}`}><span dir="auto">{tr.show(s.title)}</span></span>
             <button className="btn ghost small" onClick={async () => { await supabase.from('task_steps').delete().eq('id', s.id); onChange(); }} aria-label={t('tasks.deleteStep')}>✕</button>
           </div>
         ))}
@@ -208,7 +208,7 @@ export function TaskDetail({ task, list, lists, inMyDay, names, onChange, onClos
         <span>{t('tasks.notes')}</span>
         <textarea rows={3} dir="auto" value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== task.notes && update({ notes })} />
       </label>
-      {notesTr && <p className="small muted" dir="auto" style={{ whiteSpace: 'pre-wrap' }}>{notesTr}</p>}
+      {tr.show(task.notes) !== task.notes && <p className="small muted" dir="auto" style={{ whiteSpace: 'pre-wrap' }}>{tr.show(task.notes)}</p>}
 
       <p className="small muted">
         {task.created_by && t('tasks.createdBy', { name: names.get(task.created_by) ?? '' })}

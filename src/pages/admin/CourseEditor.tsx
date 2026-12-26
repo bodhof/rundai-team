@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase, type Department } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
+import { LANGUAGES } from '../../i18n';
 import type { Course, Lesson } from '../../lib/training';
 import { uploadFile, compressImage } from '../../lib/storage';
 import { formatDay } from '../../lib/format';
@@ -98,7 +99,7 @@ export function CourseEditor() {
               <label className="field">
                 <span>{t('courses.language')}</span>
                 <select value={course.lang} onChange={(e) => save({ lang: e.target.value })}>
-                  {['de', 'en', 'ar'].map((l) => <option key={l} value={l}>{t(`lang.${l}`)}</option>)}
+                  {LANGUAGES.map((l) => <option key={l} value={l}>{t(`lang.${l}`)}</option>)}
                 </select>
               </label>
             </div>

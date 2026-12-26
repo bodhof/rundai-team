@@ -22,6 +22,9 @@ describe('Connecteam-Felder', () => {
   it('Sprache', () => {
     expect(mapLanguage('ar-SA')).toBe('ar');
     expect(mapLanguage('de')).toBe('de');
+    expect(mapLanguage('cs-CZ')).toBe('cs');
+    expect(mapLanguage('hu_HU')).toBe('hu');
+    expect(mapLanguage('sq-XK')).toBe('sq');
     expect(mapLanguage('ro')).toBe('en');
     expect(mapLanguage(null)).toBe('de');
   });

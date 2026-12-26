@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { cachedFeed, loadCelebrations, loadFeed, loadPinned, type Celebration, type Post } from '../../lib/feed';
-import { formatDay, locale, todayISO } from '../../lib/format';
+import { formatDay, formatLongDate, todayISO } from '../../lib/format';
 import { CakeIcon, ImageIcon, PollIcon, StarBadgeIcon } from '../../components/Icons';
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
@@ -71,7 +71,7 @@ export function Feed() {
   return (
     <div className="feed">
       <div className="greeting">
-        <p className="muted">{new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <p className="muted">{formatLongDate(todayISO())}</p>
         <h1>{greeting(t)}, {employee?.first_name}</h1>
       </div>
 

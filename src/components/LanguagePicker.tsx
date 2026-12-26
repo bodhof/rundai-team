@@ -5,7 +5,7 @@ export function LanguagePicker({ value, onChange }: { value?: Language; onChange
   const { t, i18n } = useTranslation();
   const current = value ?? (i18n.language as Language);
   return (
-    <div className="segmented" role="radiogroup" aria-label={t('lang.choose')}>
+    <div className="segmented languages" role="radiogroup" aria-label={t('lang.choose')}>
       {LANGUAGES.map((l) => (
         <button
           key={l}

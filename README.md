@@ -10,19 +10,19 @@ Team-App des Bodenmaiser Hof (ersetzt Connecteam). Installierbare Web-App (PWA) 
 - Mitarbeitende, Abteilungen (mehrfach möglich), Rollen (`employee`, `manager`, `owner`), Sperren
 - Import der Mitarbeiterliste aus Connecteam (Vorschau und Übernahme)
 - Web Push mit selbst einstellbaren Ruhezeiten (Zeitzone Europe/Berlin)
-- Oberfläche in Deutsch, Englisch und Arabisch (RTL), Gestaltung nach CI
+- Oberfläche in Deutsch, Englisch, Tschechisch, Ungarisch, Albanisch und Arabisch (RTL), Gestaltung nach CI
 - Chat (Abteilungen automatisch, Gruppen, Einzelchats, Ankündigungen, Fotos, Dateien, Sprachnachrichten, Lesebestätigung, Echtzeit)
 - Aufgaben im Stil von Microsoft To Do (Mein Tag, Listen, Schritte, Wiederholung, Zuweisung, Foto-Nachweis)
 - Schulungen (Lektionen mit PDF/Bild/Video, Quiz serverseitig ausgewertet, Zuweisung, Fristen, Fortschritt)
 - Wissensdatenbank (Ordner je Abteilung oder für alle; PDF, Word, Excel, PowerPoint, Bilder, Videos direkt in der App lesbar, Volltextsuche)
-- Automatische Übersetzung über DeepL (Secret `DEEPL_API_KEY`, Zwischenspeicher in `translation_cache`)
+- Übersetzung von Inhalten über DeepL, von selbst und per Knopf (Secret `DEEPL_API_KEY`, Zwischenspeicher in `translation_cache`)
 
 ## Aufbau
 
 ```
 src/                     App (React, Vite, vite-plugin-pwa)
   sw.ts                  Service Worker: Offline-Start, Push-Anzeige
-  i18n/                  Texte de/en/ar (en und ar sind gegen de typgeprüft)
+  i18n/                  Texte je Sprache, alle gegen de.ts typgeprüft. Sprachliste: supabase/functions/_shared/languages.ts
   pages/                 Login, Einrichtung, Profil, Verwaltung
   lib/docs/              Dokumente lesen (pdf.js, mammoth, eigener Excel-Leser), erst beim Öffnen geladen
 scripts/copy-pdfjs.mjs   legt die Zusatzdateien von pdf.js nach public/pdfjs (automatisch vor dev/build)

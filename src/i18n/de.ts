@@ -1,6 +1,7 @@
+import { LANG_NAMES } from './pack';
 const de = {
   app: { name: 'Rundai.Team', close: 'Schließen', loading: 'Lädt …', save: 'Speichern', saved: 'Gespeichert', cancel: 'Abbrechen', back: 'Zurück', error: 'Das hat nicht geklappt. Bitte versuche es noch einmal.', offline: 'Kein Internet. Änderungen werden geladen, sobald wieder Netz da ist.', notConfigured: 'Die App ist noch nicht mit dem Server verbunden. Siehe Anleitung, Schritt 2.' },
-  lang: { de: 'Deutsch', en: 'English', ar: 'العربية', choose: 'Sprache' },
+  lang: { ...LANG_NAMES, choose: 'Sprache' },
   login: {
     notReleased: 'Dein Zugang ist noch nicht freigeschaltet. Bitte melde dich bei deiner Führungskraft.',
     welcome: 'Willkommen im Team',
@@ -42,7 +43,12 @@ const de = {
   },
   nav: { home: 'Start', team: 'Team', chat: 'Chat', tasks: 'Aufgaben', training: 'Schulungen', knowledge: 'Wissen', profile: 'Profil', admin: 'Verwaltung' },
   time: { today: 'Heute', tomorrow: 'Morgen', yesterday: 'Gestern' },
-  content: { translated: 'Übersetzt · Original', showTranslation: 'Übersetzung zeigen' },
+  content: {
+    translated: 'Übersetzt · Original', showTranslation: 'Übersetzung zeigen',
+    translate: 'Übersetzen', translating: 'Wird übersetzt …', failed: 'Die Übersetzung ist gerade nicht verfügbar.', same: 'Das ist schon in deiner Sprache.',
+    doc: 'Dokument übersetzen', docMore: 'Weiter übersetzen', docOriginal: 'Original zeigen',
+    docHint: 'Automatisch übersetzter Text, ohne Bilder und Layout. Es gilt das Original.', docNoText: 'In diesem Dokument ist kein lesbarer Text.',
+  },
   chat: {
     newDirect: 'Neuer Chat', empty: 'Noch keine Chats.', noMessages: 'Noch keine Nachrichten', formerColleague: 'Ehemalige Person',
     photo: '📷 Foto', voice: '🎤 Sprachnachricht', file: '📎 Datei', direct: 'Einzelchat', members: '{{count}} Mitglieder', members_one: '1 Mitglied',

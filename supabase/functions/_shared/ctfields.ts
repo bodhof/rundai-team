@@ -1,6 +1,8 @@
 // Felder aus Connecteam erkennen: Geburtstag, Eintrittsdatum, Funktion.
 // Connecteam liefert diese als frei benannte "custom fields", deshalb wird nach Typ und Namen gesucht.
 
+import { isLang, type Lang } from './languages.ts';
+
 export type CtCustomField = { name: string; type: string; value: unknown };
 
 const BIRTHDAY = /geburt|birth/i;
@@ -59,9 +61,9 @@ export function extractProfile(fields: CtCustomField[] = []) {
   };
 }
 
-export function mapLanguage(locale?: string | null): 'de' | 'en' | 'ar' {
+export function mapLanguage(locale?: string | null): Lang {
   const l = (locale ?? '').toLowerCase();
-  if (l.startsWith('ar')) return 'ar';
-  if (l.startsWith('de') || !l) return 'de';
-  return 'en';
+  if (!l) return 'de';
+  const code = l.split(/[-_]/)[0];
+  return isLang(code) ? code : 'en';
 }

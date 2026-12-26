@@ -211,12 +211,12 @@ function Bubble({ m, own, sender, canSeeReaders, canDelete, onReaders, onDelete 
   }
   return (
     <div className={`bubble-row ${own ? 'own' : ''}`}>
-      <div className="bubble" onClick={() => (canSeeReaders || canDelete) && setMenu(!menu)}>
+      <div className="bubble" onClick={() => setMenu(!menu)}>
         {sender && <div className="sender">{sender}</div>}
         {m.attachment_path && <Attachment m={m} />}
-        {m.body && <Translated text={m.body} lang={m.lang} as="div" />}
+        {m.body && <Translated text={m.body} lang={m.lang} as="div" offer={menu && !own} />}
         <div className="meta">{formatTime(m.created_at)}</div>
-        {menu && (
+        {menu && (canSeeReaders || canDelete) && (
           <div className="bubble-menu">
             {canSeeReaders && <button className="btn ghost small" onClick={onReaders}>{t('chat.readBy')}</button>}
             {canDelete && <button className="btn ghost small danger-text" onClick={onDelete}>{t('chat.delete')}</button>}
