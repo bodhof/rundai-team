@@ -14,6 +14,8 @@ export default defineConfig({
       includeAssets: ['logo-negativ.png', 'icons/apple-touch-icon.png'],
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+        // Anzeige von PDF, Word usw. wird erst beim ersten Öffnen geladen, nicht auf jedes Handy im Voraus
+        globIgnores: ['assets/reader/**', 'pdfjs/**'],
       },
       manifest: {
         name: 'Rundai.Team',
@@ -35,6 +37,15 @@ export default defineConfig({
       devOptions: { enabled: false },
     }),
   ],
+  build: {
+    rollupOptions: { output: {
+      chunkFileNames: (c) => (c.name.startsWith('workbox-window') ? 'assets/[name]-[hash].js' : 'assets/reader/[name]-[hash].js'),
+    } },
+  },
+  worker: {
+    format: 'es',
+    rollupOptions: { output: { entryFileNames: 'assets/reader/[name]-[hash].js' } },
+  },
   test: {
     include: ['src/**/*.test.ts'],
   },

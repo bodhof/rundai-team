@@ -14,6 +14,7 @@ Team-App des Bodenmaiser Hof (ersetzt Connecteam). Installierbare Web-App (PWA) 
 - Chat (Abteilungen automatisch, Gruppen, Einzelchats, Ankündigungen, Fotos, Dateien, Sprachnachrichten, Lesebestätigung, Echtzeit)
 - Aufgaben im Stil von Microsoft To Do (Mein Tag, Listen, Schritte, Wiederholung, Zuweisung, Foto-Nachweis)
 - Schulungen (Lektionen mit PDF/Bild/Video, Quiz serverseitig ausgewertet, Zuweisung, Fristen, Fortschritt)
+- Wissensdatenbank (Ordner je Abteilung oder für alle; PDF, Word, Excel, PowerPoint, Bilder, Videos direkt in der App lesbar, Volltextsuche)
 - Automatische Übersetzung über DeepL (Secret `DEEPL_API_KEY`, Zwischenspeicher in `translation_cache`)
 
 ## Aufbau
@@ -23,6 +24,8 @@ src/                     App (React, Vite, vite-plugin-pwa)
   sw.ts                  Service Worker: Offline-Start, Push-Anzeige
   i18n/                  Texte de/en/ar (en und ar sind gegen de typgeprüft)
   pages/                 Login, Einrichtung, Profil, Verwaltung
+  lib/docs/              Dokumente lesen (pdf.js, mammoth, eigener Excel-Leser), erst beim Öffnen geladen
+scripts/copy-pdfjs.mjs   legt die Zusatzdateien von pdf.js nach public/pdfjs (automatisch vor dev/build)
 supabase/
   migrations/            Datenbank mit Zugriffsregeln (RLS)
   functions/

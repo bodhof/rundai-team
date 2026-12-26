@@ -103,3 +103,9 @@ export const SettingsIcon = () => (
 export const SearchIcon = () => (
   <svg viewBox="0 0 24 24" {...base} aria-hidden width="18" height="18"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
 );
+export const BookIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.2 8.5 1.8 2-1.6 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5z" /><path d="M12 6.5V20" /></svg>
+);
+export const FolderIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden><path d="M3.5 6.5a1.5 1.5 0 011.5-1.5h4l2 2.5h8a1.5 1.5 0 011.5 1.5v8.5a1.5 1.5 0 01-1.5 1.5H5a1.5 1.5 0 01-1.5-1.5z" /></svg>
+);
