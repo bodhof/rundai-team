@@ -54,7 +54,7 @@ const en: Messages = {
   chat: {
     newDirect: 'New chat', empty: 'No chats yet.', noMessages: 'No messages yet', formerColleague: 'Former colleague',
     photo: '📷 Photo', voice: '🎤 Voice message', file: '📎 File', direct: 'Direct chat', members: '{{count}} members', members_one: '1 member',
-    mutedShort: 'muted', older: 'Load older messages', deleted: 'Message deleted', deleteConfirm: 'Delete this message?',
+    mutedShort: 'muted', older: 'Load older messages', newer: 'Load newer messages', deleted: 'Message deleted', deleteConfirm: 'Delete this message?',
     readBy: 'Read by', read: 'Read', notRead: 'Not read yet', delete: 'Delete', notFound: 'This chat does not exist (any more).',
     announcementOnly: 'Only managers post here. You receive all announcements.', mute: 'Mute this chat',
     muteHint: 'You will not get notifications for this chat. You can still see messages here.',
@@ -92,9 +92,14 @@ const en: Messages = {
     name: 'Name', announcementHint: 'Only managers post in announcement channels, everyone else reads.', addDepartment: 'Add whole department',
     deleteConfirm: 'Delete group “{{name}}” with all messages?',
   },
+  search: {
+    title: 'Search', everywhere: 'Search everywhere', inChats: 'Search chats', inTasks: 'Search tasks', inCourses: 'Search training', everything: 'Everything',
+    intro: 'Searches your chats, tasks, training and the knowledge base.', tooShort: 'Enter at least two letters.',
+    none: 'Nothing found.', more: 'Show more', allIn: 'All results in “{{area}}”',
+  },
   kb: {
     title: 'Knowledge base', search: 'Search all documents', folders: 'Folders', latest: 'Recently added',
-    count: '{{count}} documents', count_one: '1 document', empty: 'No documents here yet.', noResults: 'Nothing found.',
+    count: '{{count}} documents', count_one: '1 document', empty: 'No documents here yet.',
     manage: 'Manage', notFound: 'This document no longer exists.', updated: 'As of {{date}}',
     download: 'Download file', loadFailed: 'The document could not be displayed. Please reload the page.', reload: 'Reload',
     zoomIn: 'Larger', zoomOut: 'Smaller', page: 'Page {{n}}', tableCut: 'Only the beginning of the table is shown here. The file contains everything.',

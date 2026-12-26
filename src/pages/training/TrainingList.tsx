@@ -5,10 +5,12 @@ import { supabase } from '../../lib/supabase';
 import type { MyCourse } from '../../lib/training';
 import { formatDay } from '../../lib/format';
 import { Translated } from '../../components/Translated';
+import { SearchBox, SearchResults, useSearchQuery } from '../../components/Search';
 import { TrainingIcon } from '../../components/Icons';
 
 export function TrainingList() {
   const { t } = useTranslation();
+  const { query, setQuery } = useSearchQuery();
   const [rows, setRows] = useState<MyCourse[] | null>(null);
   const [error, setError] = useState(false);
 
@@ -19,12 +21,21 @@ export function TrainingList() {
   if (error) return <div className="notice error">{t('app.error')}</div>;
   if (!rows) return <p className="muted">{t('app.loading')}</p>;
 
-  const open = rows.filter((r) => r.status !== 'done');
-  const done = rows.filter((r) => r.status === 'done');
-
   return (
     <>
       <h1>{t('nav.training')}</h1>
+      {(query || rows.length > 0) && <SearchBox query={query} onQuery={setQuery} label={t('search.inCourses')} />}
+      {query ? <SearchResults query={query} areas={['courses']} /> : <Courses rows={rows} />}
+    </>
+  );
+}
+
+function Courses({ rows }: { rows: MyCourse[] }) {
+  const { t } = useTranslation();
+  const open = rows.filter((r) => r.status !== 'done');
+  const done = rows.filter((r) => r.status === 'done');
+  return (
+    <>
       {rows.length === 0 && (
         <div className="card empty">
           <TrainingIcon />

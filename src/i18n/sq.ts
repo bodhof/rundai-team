@@ -54,7 +54,7 @@ const sq: Pack = {
   chat: {
     newDirect: 'Bisedë e re', empty: 'Ende nuk ka biseda.', noMessages: 'Ende nuk ka mesazhe', formerColleague: 'Ish-koleg/e',
     photo: '📷 Foto', voice: '🎤 Mesazh zanor', file: '📎 Skedar', direct: 'Bisedë private', members: '{{count}} anëtarë', members_one: '1 anëtar',
-    mutedShort: 'pa zë', older: 'Ngarko mesazhe më të vjetra', deleted: 'Mesazhi u fshi', deleteConfirm: 'Ta fshij këtë mesazh?',
+    mutedShort: 'pa zë', older: 'Ngarko mesazhe më të vjetra', newer: 'Ngarko mesazhe më të reja', deleted: 'Mesazhi u fshi', deleteConfirm: 'Ta fshij këtë mesazh?',
     readBy: 'Lexuar nga', read: 'Lexuar', notRead: 'Ende pa lexuar', delete: 'Fshi', notFound: 'Kjo bisedë nuk ekziston (më).',
     announcementOnly: 'Këtu shkruajnë vetëm menaxherët. Ti i merr të gjitha njoftimet.', mute: 'Hiqi zërin kësaj bisede',
     muteHint: 'Nuk do të marrësh më njoftime për këtë bisedë. Mesazhet i sheh ende këtu.',
@@ -92,9 +92,14 @@ const sq: Pack = {
     name: 'Emri', announcementHint: 'Në kanalet e njoftimeve shkruajnë vetëm menaxherët, të tjerët i lexojnë.', addDepartment: 'Shto të gjithë departamentin',
     deleteConfirm: 'Ta fshij grupin “{{name}}” me të gjitha mesazhet?',
   },
+  search: {
+    title: 'Kërkimi', everywhere: 'Kërko kudo', inChats: 'Kërko në biseda', inTasks: 'Kërko në detyra', inCourses: 'Kërko në trajnime', everything: 'Të gjitha',
+    intro: 'Kërkon në bisedat, detyrat, trajnimet e tua dhe në bazën e njohurive.', tooShort: 'Shkruaj të paktën dy shkronja.',
+    none: 'Nuk u gjet asgjë.', more: 'Shfaq më shumë', allIn: 'Të gjitha rezultatet te “{{area}}”',
+  },
   kb: {
     title: 'Baza e njohurive', search: 'Kërko në të gjitha dokumentet', folders: 'Dosjet', latest: 'Shtuar së fundi',
-    count: '{{count}} dokumente', count_one: '1 dokument', empty: 'Këtu ende nuk ka dokumente.', noResults: 'Nuk u gjet asgjë.',
+    count: '{{count}} dokumente', count_one: '1 dokument', empty: 'Këtu ende nuk ka dokumente.',
     manage: 'Menaxho', notFound: 'Ky dokument nuk ekziston (më).', updated: 'Përditësuar më {{date}}',
     download: 'Shkarko skedarin', loadFailed: 'Dokumenti nuk mund të shfaqej. Të lutem ringarko faqen.', reload: 'Ringarko',
     zoomIn: 'Më i madh', zoomOut: 'Më i vogël', page: 'Faqja {{n}}', tableCut: 'Këtu sheh vetëm fillimin e tabelës. E plota gjendet në skedar.',

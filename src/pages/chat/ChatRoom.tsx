@@ -1,25 +1,51 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { useUnread } from '../../lib/unread';
-import { notifyMessage, type ChannelKind, type Message } from '../../lib/chat';
+import { channelTitle, MESSAGE_FIELDS, notifyMessage, type ChannelKind, type Message } from '../../lib/chat';
 import { formatDay, formatTime } from '../../lib/format';
 import { compressImage, uploadFile } from '../../lib/storage';
+import { useBack } from '../../lib/useBack';
 import { useSignedUrl } from '../../lib/useSignedUrl';
 import { Translated } from '../../components/Translated';
 import { Sheet } from '../../components/Sheet';
 import { BackIcon, CameraIcon, MicIcon, SendIcon, StopIcon } from '../../components/Icons';
-import { channelTitle } from './ChatList';
 
 type Channel = { id: string; kind: ChannelKind; name: string | null; is_all_staff: boolean };
 type Member = { employee_id: string; name: string; role: string };
 const PAGE = 50;
 
+const messagesOf = (channelId: string) => supabase.from('messages').select(MESSAGE_FIELDS).eq('channel_id', channelId);
+const newestFirst = { ascending: false };
+
+// Die neuesten Nachrichten, oder die rund um eine bestimmte (aus der Suche geöffnet)
+async function loadMessages(channelId: string, around: string | null): Promise<{ list: Message[]; older: boolean; newer: boolean }> {
+  if (around) {
+    const { data: target } = await messagesOf(channelId).eq('id', around).maybeSingle();
+    if (target) {
+      const half = PAGE / 2;
+      const [before, after] = await Promise.all([
+        messagesOf(channelId).lt('created_at', target.created_at).order('created_at', newestFirst).limit(half),
+        messagesOf(channelId).gte('created_at', target.created_at).order('created_at').limit(half),
+      ]);
+      const [b, a] = [(before.data ?? []) as Message[], (after.data ?? []) as Message[]];
+      return { list: [...b.reverse(), ...a], older: b.length === half, newer: a.length === half };
+    }
+  }
+  const { data } = await messagesOf(channelId).order('created_at', newestFirst).limit(PAGE);
+  const list = (data ?? []) as Message[];
+  return { older: list.length === PAGE, newer: false, list: list.reverse() };
+}
+
 export function ChatRoom() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
+  const nav = useNavigate();
+  const back = useBack('/chat');
+  const [search] = useSearchParams();
+  const wanted = search.get('nachricht');
   const { employee, isManager } = useAuth();
   const { refresh: refreshUnread } = useUnread();
   const [channel, setChannel] = useState<Channel | null>(null);
@@ -27,6 +53,10 @@ export function ChatRoom() {
   const [members, setMembers] = useState<Member[]>([]);
   const [messages, setMessages] = useState<Message[]>([]);
   const [hasMore, setHasMore] = useState(false);
+  // true: Zwischen den gezeigten und den neuesten Nachrichten fehlen noch welche
+  const [hasNewer, setHasNewer] = useState(false);
+  const gap = useRef(false);
+  const scrollTo = useRef<string | null>(null);
   const [muted, setMuted] = useState(false);
   const [showMembers, setShowMembers] = useState(false);
   const [readersOf, setReadersOf] = useState<string | null>(null);
@@ -41,14 +71,19 @@ export function ChatRoom() {
     supabase.rpc('mark_channel_read', { p_channel: id }).then(() => refreshUnread());
   }, [id, refreshUnread]);
 
+  const showGap = (newer: boolean) => {
+    gap.current = newer;
+    setHasNewer(newer);
+  };
+
   useEffect(() => {
     if (!id || !employee) return;
     let alive = true;
     (async () => {
-      const [{ data: ch }, { data: mem }, { data: msgs }, { data: me }, { data: list }] = await Promise.all([
+      const [{ data: ch }, { data: mem }, msgs, { data: me }, { data: list }] = await Promise.all([
         supabase.from('channels').select('id, kind, name, is_all_staff').eq('id', id).single(),
         supabase.rpc('channel_member_list', { p_channel: id }),
-        supabase.from('messages').select('*').eq('channel_id', id).order('created_at', { ascending: false }).limit(PAGE),
+        loadMessages(id, wanted),
         supabase.from('channel_members').select('muted').eq('channel_id', id).eq('employee_id', employee.id).maybeSingle(),
         supabase.rpc('my_channels'),
       ]);
@@ -56,12 +91,17 @@ export function ChatRoom() {
       if (!ch) return setError('notFound');
       setChannel(ch as Channel);
       setMembers((mem ?? []) as Member[]);
-      setMessages(((msgs ?? []) as Message[]).reverse());
-      setHasMore((msgs ?? []).length === PAGE);
+      const found = wanted && msgs.list.some((m) => m.id === wanted) ? wanted : null;
+      scrollTo.current = found;
+      stickToBottom.current = !found;
+      setMessages(msgs.list);
+      setHasMore(msgs.older);
+      showGap(msgs.newer);
       setMuted(Boolean(me?.muted));
       const row = (list ?? []).find((r: { id: string }) => r.id === id);
       setTitle(channelTitle({ name: row?.name ?? ch.name, kind: ch.kind }, t));
-      markRead();
+      // Bei einer Lücke hat man die neuesten Nachrichten noch nicht gesehen
+      if (!msgs.newer) markRead();
     })();
 
     const sub = supabase
@@ -71,20 +111,26 @@ export function ChatRoom() {
         setMessages((prev) => {
           const i = prev.findIndex((x) => x.id === m.id);
           if (i >= 0) return prev.map((x) => (x.id === m.id ? m : x));
-          return [...prev, m];
+          // Neue Nachrichten nicht hinter eine Lücke hängen, sie kommen beim Nachladen
+          return p.eventType === 'INSERT' && !gap.current ? [...prev, m] : prev;
         });
-        if (document.visibilityState === 'visible') markRead();
+        if (!gap.current && document.visibilityState === 'visible') markRead();
       })
       .subscribe();
     return () => {
       alive = false;
       supabase.removeChannel(sub);
     };
-  }, [id, employee, markRead, t]);
+  }, [id, wanted, employee, markRead, t]);
 
   useLayoutEffect(() => {
-    if (stickToBottom.current) bottom.current?.scrollIntoView({ block: 'end' });
-  }, [messages]);
+    if (scrollTo.current) {
+      const target = document.getElementById(`nachricht-${scrollTo.current}`);
+      if (!target) return;
+      scrollTo.current = null;
+      target.scrollIntoView({ block: 'center' });
+    } else if (stickToBottom.current) bottom.current?.scrollIntoView({ block: 'end' });
+  }, [messages, channel]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -97,12 +143,30 @@ export function ChatRoom() {
   async function loadOlder() {
     if (!id || messages.length === 0) return;
     stickToBottom.current = false;
-    const { data } = await supabase
-      .from('messages').select('*').eq('channel_id', id)
+    const { data } = await messagesOf(id)
       .lt('created_at', messages[0].created_at)
       .order('created_at', { ascending: false }).limit(PAGE);
     setMessages((prev) => [...((data ?? []) as Message[]).reverse(), ...prev]);
     setHasMore((data ?? []).length === PAGE);
+  }
+
+  async function loadNewer() {
+    if (!id || messages.length === 0) return;
+    stickToBottom.current = false;
+    const { data, error } = await messagesOf(id)
+      .gt('created_at', messages[messages.length - 1].created_at)
+      .order('created_at').limit(PAGE);
+    if (error) return;
+    setMessages((prev) => [...prev, ...(data as Message[])]);
+    const newer = data.length === PAGE;
+    showGap(newer);
+    if (!newer) markRead();
+  }
+
+  function onSent() {
+    stickToBottom.current = true;
+    // Mitten im Verlauf geschrieben: zu den neuesten Nachrichten springen, dort steht die eigene
+    if (gap.current) nav(`/chat/${id}`, { replace: true, state: { back } });
   }
 
   async function toggleMute() {
@@ -125,7 +189,7 @@ export function ChatRoom() {
   return (
     <div className="chat-room">
       <div className="chat-head">
-        <Link to="/chat" className="icon-btn" aria-label={t('app.back')}><BackIcon /></Link>
+        <Link to={back} className="icon-btn" aria-label={t('app.back')}><BackIcon /></Link>
         <button className="chat-title" onClick={() => setShowMembers(true)}>
           <span className="title ellipsis">{title}</span>
           <span className="small muted">
@@ -147,7 +211,7 @@ export function ChatRoom() {
           lastDay = day;
           const own = m.sender_id === employee.id;
           return (
-            <div key={m.id}>
+            <div key={m.id} id={`nachricht-${m.id}`} className={m.id === wanted ? 'found' : undefined}>
               {showDay && <div className="day-sep"><span>{formatDay(m.created_at)}</span></div>}
               <Bubble
                 m={m}
@@ -161,11 +225,14 @@ export function ChatRoom() {
             </div>
           );
         })}
+        {hasNewer && (
+          <button className="btn ghost small" style={{ width: '100%' }} onClick={loadNewer}>{t('chat.newer')}</button>
+        )}
         <div ref={bottom} />
       </div>
 
       {canWrite ? (
-        <Composer channelId={channel.id} lang={employee.language} senderId={employee.id} onSent={() => (stickToBottom.current = true)} />
+        <Composer channelId={channel.id} lang={employee.language} senderId={employee.id} onSent={onSent} />
       ) : (
         <div className="composer readonly small muted">{t('chat.announcementOnly')}</div>
       )}

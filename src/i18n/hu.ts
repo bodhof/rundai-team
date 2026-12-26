@@ -53,7 +53,7 @@ const hu: Pack = {
   chat: {
     newDirect: 'Új chat', empty: 'Még nincsenek chatek.', noMessages: 'Még nincsenek üzenetek', formerColleague: 'Korábbi munkatárs',
     photo: '📷 Fotó', voice: '🎤 Hangüzenet', file: '📎 Fájl', direct: 'Privát chat', members: '{{count}} tag', members_one: '1 tag',
-    mutedShort: 'némítva', older: 'Régebbi üzenetek betöltése', deleted: 'Az üzenet törölve', deleteConfirm: 'Törlöd ezt az üzenetet?',
+    mutedShort: 'némítva', older: 'Régebbi üzenetek betöltése', newer: 'Újabb üzenetek betöltése', deleted: 'Az üzenet törölve', deleteConfirm: 'Törlöd ezt az üzenetet?',
     readBy: 'Olvasta', read: 'Elolvasva', notRead: 'Még nem olvasta', delete: 'Törlés', notFound: 'Ez a chat (már) nem létezik.',
     announcementOnly: 'Ide csak a menedzserek írnak. Minden közleményt megkapsz.', mute: 'Chat némítása',
     muteHint: 'Ebből a chatből nem kapsz majd értesítést. Az üzeneteket itt továbbra is látod.',
@@ -91,9 +91,14 @@ const hu: Pack = {
     name: 'Név', announcementHint: 'A közleménycsatornákba csak menedzserek írnak, a többiek olvassák.', addDepartment: 'Teljes részleg hozzáadása',
     deleteConfirm: 'Törlöd a(z) „{{name}}” csoportot az összes üzenettel együtt?',
   },
+  search: {
+    title: 'Keresés', everywhere: 'Keresés mindenhol', inChats: 'Keresés a chatekben', inTasks: 'Keresés a feladatokban', inCourses: 'Keresés a képzésekben', everything: 'Minden',
+    intro: 'Keres a chatjeidben, feladataidban, képzéseidben és a tudásbázisban.', tooShort: 'Írj be legalább két betűt.',
+    none: 'Nincs találat.', more: 'Több megjelenítése', allIn: 'Összes találat itt: „{{area}}”',
+  },
   kb: {
     title: 'Tudástár', search: 'Keresés az összes dokumentumban', folders: 'Mappák', latest: 'Legutóbb hozzáadva',
-    count: '{{count}} dokumentum', count_one: '1 dokumentum', empty: 'Itt még nincsenek dokumentumok.', noResults: 'Nincs találat.',
+    count: '{{count}} dokumentum', count_one: '1 dokumentum', empty: 'Itt még nincsenek dokumentumok.',
     manage: 'Kezelés', notFound: 'Ez a dokumentum (már) nem létezik.', updated: 'Állapot: {{date}}',
     download: 'Fájl letöltése', loadFailed: 'A dokumentumot nem sikerült megjeleníteni. Kérjük, töltsd be újra az oldalt.', reload: 'Újratöltés',
     zoomIn: 'Nagyobb', zoomOut: 'Kisebb', page: '{{n}}. oldal', tableCut: 'Itt csak a táblázat eleje látható. A teljes tartalom a fájlban van.',

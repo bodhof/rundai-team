@@ -15,6 +15,7 @@ import { Admin } from './pages/admin/Admin';
 import { Feed } from './pages/feed/Feed';
 import { Knowledge } from './pages/knowledge/Knowledge';
 import { DocumentView } from './pages/knowledge/DocumentView';
+import { Search } from './pages/Search';
 import { AddressBook } from './pages/team/AddressBook';
 
 export function App() {
@@ -54,6 +55,7 @@ export function App() {
         <Route path="/wissen" element={<Knowledge />} />
         <Route path="/wissen/ordner/:folderId" element={<Knowledge />} />
         <Route path="/wissen/:id" element={<DocumentView />} />
+        <Route path="/suche" element={<Search />} />
         <Route path="/profil" element={<Profile />} />
         <Route path="/verwaltung/*" element={<Admin />} />
         <Route path="*" element={<Navigate to="/start" replace />} />

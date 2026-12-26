@@ -29,6 +29,17 @@ export type Message = {
   deleted_at: string | null;
 };
 
+// Alle Felder von Message. Bewusst ohne search_folded, das braucht nur die Suche auf dem Server.
+export const MESSAGE_FIELDS = 'id, channel_id, sender_id, body, lang, attachment_path, attachment_type, attachment_name, created_at, deleted_at';
+
+export function channelTitle(c: Pick<ChannelRow, 'name' | 'kind'>, t: (k: string) => string) {
+  return c.name || (c.kind === 'direct' ? t('chat.formerColleague') : t('nav.chat'));
+}
+
+export function attachmentLabel(type: string | null, t: (k: string) => string) {
+  return type === 'image' ? t('chat.photo') : type === 'audio' ? t('chat.voice') : t('chat.file');
+}
+
 const CACHE = 'rundai.channels';
 
 export async function loadChannels(): Promise<ChannelRow[]> {

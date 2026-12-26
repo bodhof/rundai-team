@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
@@ -7,6 +7,7 @@ import type { Course, Lesson, QuizQuestion } from '../../lib/training';
 import { useSignedUrl } from '../../lib/useSignedUrl';
 import { Translated, TranslateToggle } from '../../components/Translated';
 import { BackIcon, CheckCircle } from '../../components/Icons';
+import { useBack } from '../../lib/useBack';
 import { useContentTranslation } from '../../lib/translate';
 
 type Progress = { lessons_done: string[]; quiz_score: number | null; quiz_passed: boolean | null; completed_at: string | null };
@@ -15,11 +16,13 @@ export function CourseView() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
   const { employee } = useAuth();
+  const back = useBack('/schulungen');
+  const [search] = useSearchParams();
   const [course, setCourse] = useState<Course | null>(null);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [quiz, setQuiz] = useState<QuizQuestion[]>([]);
   const [progress, setProgress] = useState<Progress | null>(null);
-  const [openLesson, setOpenLesson] = useState<string | null>(null);
+  const [openLesson, setOpenLesson] = useState<string | null>(search.get('lektion'));
   const [error, setError] = useState(false);
 
   const load = useCallback(async () => {
@@ -59,7 +62,7 @@ export function CourseView() {
   return (
     <>
       <div className="page-head">
-        <Link to="/schulungen" className="icon-btn" aria-label={t('app.back')}><BackIcon /></Link>
+        <Link to={back} className="icon-btn" aria-label={t('app.back')}><BackIcon /></Link>
         <h1 style={{ marginBottom: 0 }} className="grow"><Translated text={course.title} lang={course.lang} /></h1>
       </div>
       {progress.completed_at && <div className="notice ok">✓ {t('training.completedMsg')}</div>}

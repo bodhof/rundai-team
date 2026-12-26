@@ -2,21 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
-import { cachedChannels, loadChannels, type ChannelRow } from '../../lib/chat';
+import { attachmentLabel, cachedChannels, channelTitle, loadChannels, type ChannelRow } from '../../lib/chat';
 import { formatListTime } from '../../lib/format';
 import { Sheet } from '../../components/Sheet';
 import { ColleaguePicker } from '../../components/ColleaguePicker';
 import { useAuth } from '../../lib/auth';
-import { MegaphoneIcon, PeopleIcon } from '../../components/Icons';
-import { Avatar } from '../../components/Avatar';
-
-export function channelTitle(c: Pick<ChannelRow, 'name' | 'kind'>, t: (k: string) => string) {
-  return c.name || (c.kind === 'direct' ? t('chat.formerColleague') : t('nav.chat'));
-}
+import { ChannelAvatar } from '../../components/ChannelAvatar';
+import { SearchBox, SearchResults, useSearchQuery } from '../../components/Search';
 
 export function ChatList() {
   const { t } = useTranslation();
   const nav = useNavigate();
+  const { query, setQuery } = useSearchQuery();
   const { employee } = useAuth();
   const [rows, setRows] = useState<ChannelRow[] | null>(cachedChannels());
   const [picking, setPicking] = useState(false);
@@ -45,7 +42,7 @@ export function ChatList() {
 
   function preview(c: ChannelRow) {
     if (!c.last_sender && !c.last_body && !c.last_attachment_type) return t('chat.noMessages');
-    const what = c.last_body || (c.last_attachment_type === 'image' ? t('chat.photo') : c.last_attachment_type === 'audio' ? t('chat.voice') : t('chat.file'));
+    const what = c.last_body || attachmentLabel(c.last_attachment_type, t);
     return c.kind === 'direct' ? what : `${c.last_sender ?? ''}: ${what}`;
   }
 
@@ -55,18 +52,16 @@ export function ChatList() {
         <h1>{t('nav.chat')}</h1>
         <button className="btn small" onClick={() => setPicking(true)}>+ {t('chat.newDirect')}</button>
       </div>
+      {(query || (rows && rows.length > 0)) && <SearchBox query={query} onQuery={setQuery} label={t('search.inChats')} />}
+      {query && <SearchResults query={query} areas={['chats']} />}
       {error && !rows && <div className="notice error">{t('app.error')}</div>}
       {!rows && !error && <p className="muted">{t('app.loading')}</p>}
       {rows && rows.length === 0 && <div className="card empty"><p className="muted">{t('chat.empty')}</p></div>}
-      {rows && rows.length > 0 && (
+      {!query && rows && rows.length > 0 && (
         <div className="list">
           {rows.map((c) => (
             <Link key={c.id} to={`/chat/${c.id}`} className="list-item">
-              {c.kind === 'direct' ? <Avatar id={c.other_employee_id} name={c.name ?? '?'} /> : (
-                <div className={`avatar ${c.kind === 'announcement' ? 'orange' : 'ink'}`}>
-                  {c.kind === 'announcement' ? <MegaphoneIcon /> : <PeopleIcon />}
-                </div>
-              )}
+              <ChannelAvatar kind={c.kind} name={c.name} otherEmployeeId={c.other_employee_id} />
               <div className="grow">
                 <div className="row-between">
                   <span className="title ellipsis">{channelTitle(c, t)}</span>

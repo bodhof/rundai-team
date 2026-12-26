@@ -15,6 +15,7 @@ Team-App des Bodenmaiser Hof (ersetzt Connecteam). Installierbare Web-App (PWA) 
 - Aufgaben im Stil von Microsoft To Do (Mein Tag, Listen, Schritte, Wiederholung, Zuweisung, Foto-Nachweis)
 - Schulungen (Lektionen mit PDF/Bild/Video, Quiz serverseitig ausgewertet, Zuweisung, Fristen, Fortschritt)
 - Wissensdatenbank (Ordner je Abteilung oder für alle; PDF, Word, Excel, PowerPoint, Bilder, Videos direkt in der App lesbar, Volltextsuche)
+- Suche in Chats, Aufgaben, Schulungen und Wissensdatenbank (`search_*`-Funktionen in der Datenbank, prüfen die Zugriffsrechte selbst)
 - Übersetzung von Inhalten über DeepL, von selbst und per Knopf (Secret `DEEPL_API_KEY`, Zwischenspeicher in `translation_cache`)
 
 ## Aufbau
