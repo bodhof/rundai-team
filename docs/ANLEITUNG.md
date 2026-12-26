@@ -39,6 +39,12 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
   - Beim Import kannst du viele Dateien auf einmal auswählen. Sie sind sofort sichtbar, es wird niemand benachrichtigt.
   - „Neue Version hochladen“ ersetzt die Datei, der Platz in der App bleibt gleich.
   - Alte Formate (.doc, .xls, .ppt) bitte vorher in Office als .docx, .xlsx, .pptx oder PDF speichern. Word-Dokumente erscheinen als gut lesbarer Fließtext. Soll das Layout genau erhalten bleiben, importiere ein PDF.
+- **Suche.** Die Lupe oben (am Computer „Suche“ im Seitenmenü) durchsucht Chats, Aufgaben, Schulungen und Wissen auf einmal. In jedem dieser Bereiche gibt es zusätzlich ein eigenes Suchfeld.
+  - Gefunden werden Chat-Namen und Nachrichten, Titel, Notizen und Schritte von Aufgaben (auch erledigte), Titel und Texte von Schulungen und ihren Lektionen sowie der Inhalt der Dokumente. Ein Tipp auf den Treffer öffnet genau diese Stelle, im Chat also die Nachricht.
+  - Jede Person findet nur, was sie auch sonst sehen darf. Auch Manager finden keine Nachrichten aus Chats, in denen sie nicht Mitglied sind.
+  - Groß- und Kleinschreibung sowie Akzente spielen keine Rolle: „kuche“ findet „Küche“, „strasse“ findet „Straße“.
+  - Übersetzte Texte findet man auch in der eigenen Sprache, sobald sie in der App schon einmal übersetzt angezeigt wurden. Bei Dokumenten gilt das nur für Titel und Beschreibung.
+  - Nicht durchsucht werden Sprachnachrichten, Fotos und der Inhalt von Dateien in Chats, Aufgaben und Schulungen.
 - **Übersetzung.** Chatnachrichten, Beiträge, Kommentare, Umfragen, Aufgaben und Schulungen aus einer anderen Sprache erscheinen in der Sprache, die die lesende Person eingestellt hat.
   - Ein Tipp auf „Übersetzt · Original“ zeigt den Originaltext.
   - Wurde ein Text nicht von selbst übersetzt, steht daneben der Knopf „Übersetzen“. Schreibt jemand im Chat in einer anderen Sprache als der, die er in der App eingestellt hat, tippe die Nachricht an, dann erscheint der Knopf ebenfalls.

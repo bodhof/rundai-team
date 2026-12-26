@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { signedUrl } from '../../lib/storage';
 import { DOC_FIELDS, type KbDocument } from '../../lib/knowledge';
+import { useBack } from '../../lib/useBack';
 import { formatDay } from '../../lib/format';
 import { Translated } from '../../components/Translated';
 import { DocReader } from '../../components/docs/DocReader';
@@ -18,6 +19,8 @@ export function DocumentView() {
   const [doc, setDoc] = useState<Doc | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<'kb.notFound' | 'app.error' | null>(null);
+
+  const back = useBack(doc ? `/wissen/ordner/${doc.folder_id}` : '/wissen');
 
   useEffect(() => {
     let alive = true;
@@ -43,7 +46,7 @@ export function DocumentView() {
   return (
     <>
       <div className="page-head">
-        <Link to={doc ? `/wissen/ordner/${doc.folder_id}` : '/wissen'} className="icon-btn" aria-label={t('app.back')}><BackIcon /></Link>
+        <Link to={back} className="icon-btn" aria-label={t('app.back')}><BackIcon /></Link>
         {doc && <h1><Translated text={doc.title} lang={doc.lang} /></h1>}
       </div>
       {error && <div className="notice error">{t(error)}</div>}

@@ -53,7 +53,7 @@ const cs: Pack = {
   chat: {
     newDirect: 'Nový chat', empty: 'Zatím žádné chaty.', noMessages: 'Zatím žádné zprávy', formerColleague: 'Bývalý člen týmu',
     photo: '📷 Fotka', voice: '🎤 Hlasová zpráva', file: '📎 Soubor', direct: 'Soukromý chat', members: '{{count}} členů', members_one: '1 člen', members_few: '{{count}} členové',
-    mutedShort: 'ztlumeno', older: 'Načíst starší zprávy', deleted: 'Zpráva byla smazána', deleteConfirm: 'Smazat tuto zprávu?',
+    mutedShort: 'ztlumeno', older: 'Načíst starší zprávy', newer: 'Načíst novější zprávy', deleted: 'Zpráva byla smazána', deleteConfirm: 'Smazat tuto zprávu?',
     readBy: 'Přečetli', read: 'Přečteno', notRead: 'Zatím nepřečteno', delete: 'Smazat', notFound: 'Tento chat (už) neexistuje.',
     announcementOnly: 'Sem píšou jen manažeři. Dostáváš všechna oznámení.', mute: 'Ztlumit tento chat',
     muteHint: 'Z tohoto chatu ti pak nebudou chodit oznámení. Zprávy tu uvidíš i nadále.',
@@ -91,9 +91,14 @@ const cs: Pack = {
     name: 'Název', announcementHint: 'Do kanálů oznámení píšou jen manažeři, všichni ostatní je čtou.', addDepartment: 'Přidat celé oddělení',
     deleteConfirm: 'Smazat skupinu „{{name}}“ se všemi zprávami?',
   },
+  search: {
+    title: 'Hledání', everywhere: 'Hledat všude', inChats: 'Hledat v chatech', inTasks: 'Hledat v úkolech', inCourses: 'Hledat ve školeních', everything: 'Vše',
+    intro: 'Prohledá tvoje chaty, úkoly, školení a znalostní databázi.', tooShort: 'Zadej alespoň dvě písmena.',
+    none: 'Nic nenalezeno.', more: 'Zobrazit další', allIn: 'Všechny výsledky v části „{{area}}“',
+  },
   kb: {
     title: 'Znalostní databáze', search: 'Hledat ve všech dokumentech', folders: 'Složky', latest: 'Naposledy přidané',
-    count: '{{count}} dokumentů', count_one: '1 dokument', count_few: '{{count}} dokumenty', empty: 'Zatím tu nejsou žádné dokumenty.', noResults: 'Nic nenalezeno.',
+    count: '{{count}} dokumentů', count_one: '1 dokument', count_few: '{{count}} dokumenty', empty: 'Zatím tu nejsou žádné dokumenty.',
     manage: 'Spravovat', notFound: 'Tento dokument (už) neexistuje.', updated: 'Stav k {{date}}',
     download: 'Stáhnout soubor', loadFailed: 'Dokument se nepodařilo zobrazit. Načti prosím stránku znovu.', reload: 'Načíst znovu',
     zoomIn: 'Větší', zoomOut: 'Menší', page: 'Strana {{n}}', tableCut: 'Tady vidíš jen začátek tabulky. Celá je v souboru.',

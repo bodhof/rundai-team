@@ -52,7 +52,7 @@ const de = {
   chat: {
     newDirect: 'Neuer Chat', empty: 'Noch keine Chats.', noMessages: 'Noch keine Nachrichten', formerColleague: 'Ehemalige Person',
     photo: '📷 Foto', voice: '🎤 Sprachnachricht', file: '📎 Datei', direct: 'Einzelchat', members: '{{count}} Mitglieder', members_one: '1 Mitglied',
-    mutedShort: 'stumm', older: 'Ältere Nachrichten laden', deleted: 'Nachricht gelöscht', deleteConfirm: 'Diese Nachricht löschen?',
+    mutedShort: 'stumm', older: 'Ältere Nachrichten laden', newer: 'Neuere Nachrichten laden', deleted: 'Nachricht gelöscht', deleteConfirm: 'Diese Nachricht löschen?',
     readBy: 'Gelesen von', read: 'Gelesen', notRead: 'Noch nicht gelesen', delete: 'Löschen', notFound: 'Diesen Chat gibt es nicht (mehr).',
     announcementOnly: 'Hier schreiben nur Manager. Du bekommst alle Ankündigungen.', mute: 'Diesen Chat stummschalten',
     muteHint: 'Du bekommst dann keine Benachrichtigungen für diesen Chat. Nachrichten siehst du weiterhin hier.',
@@ -90,9 +90,14 @@ const de = {
     name: 'Name', announcementHint: 'In Ankündigungskanälen schreiben nur Manager, alle anderen lesen mit.', addDepartment: 'Ganze Abteilung hinzufügen',
     deleteConfirm: 'Gruppe „{{name}}“ mit allen Nachrichten löschen?',
   },
+  search: {
+    title: 'Suche', everywhere: 'Überall suchen', inChats: 'In Chats suchen', inTasks: 'In Aufgaben suchen', inCourses: 'In Schulungen suchen', everything: 'Alles',
+    intro: 'Durchsucht deine Chats, Aufgaben, Schulungen und die Wissensdatenbank.', tooShort: 'Gib mindestens zwei Buchstaben ein.',
+    none: 'Nichts gefunden.', more: 'Mehr anzeigen', allIn: 'Alle Treffer in „{{area}}“',
+  },
   kb: {
     title: 'Wissensdatenbank', search: 'In allen Dokumenten suchen', folders: 'Ordner', latest: 'Zuletzt hinzugefügt',
-    count: '{{count}} Dokumente', count_one: '1 Dokument', empty: 'Hier sind noch keine Dokumente.', noResults: 'Nichts gefunden.',
+    count: '{{count}} Dokumente', count_one: '1 Dokument', empty: 'Hier sind noch keine Dokumente.',
     manage: 'Verwalten', notFound: 'Dieses Dokument gibt es nicht (mehr).', updated: 'Stand {{date}}',
     download: 'Datei herunterladen', loadFailed: 'Das Dokument konnte nicht angezeigt werden. Bitte lade die Seite neu.', reload: 'Neu laden',
     zoomIn: 'Größer', zoomOut: 'Kleiner', page: 'Seite {{n}}', tableCut: 'Hier siehst du nur den Anfang der Tabelle. Alles steht in der Datei.',

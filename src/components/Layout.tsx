@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { useUnread } from '../lib/unread';
 import { reportOnline, useWhileVisible } from '../lib/presence';
-import { AdminIcon, BookIcon, ChatIcon, HomeIcon, ProfileIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
+import { AdminIcon, BookIcon, ChatIcon, HomeIcon, ProfileIcon, SearchIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
 import { Wordmark } from './Wordmark';
 import { Avatar } from './Avatar';
 
@@ -27,7 +27,7 @@ export function Layout() {
     };
   }, []);
 
-  // Unten auf dem Handy: fünf Bereiche. Team, Profil und Verwaltung liegen oben rechts
+  // Unten auf dem Handy: fünf Bereiche. Suche, Team, Profil und Verwaltung liegen oben rechts
   // (am Computer stehen alle im Seitenmenü).
   const items = [
     { to: '/start', label: t('nav.home'), icon: <HomeIcon /> },
@@ -37,6 +37,7 @@ export function Layout() {
     { to: '/wissen', label: t('nav.knowledge'), icon: <BookIcon /> },
   ];
   const deskOnly = [
+    { to: '/suche', label: t('search.title'), icon: <SearchIcon /> },
     { to: '/team', label: t('nav.team'), icon: <TeamIcon /> },
     ...(isManager ? [{ to: '/verwaltung', label: t('nav.admin'), icon: <AdminIcon /> }] : []),
     { to: '/profil', label: t('nav.profile'), icon: <ProfileIcon /> },
@@ -50,6 +51,7 @@ export function Layout() {
       <header className="topbar">
         <Wordmark />
         <div className="topbar-actions">
+          <Link to="/suche" className="icon-btn" aria-label={t('search.title')}><SearchIcon /></Link>
           <Link to="/team" className="icon-btn" aria-label={t('nav.team')}><TeamIcon /></Link>
           {isManager && (
             <Link to="/verwaltung" className="icon-btn" aria-label={t('nav.admin')}><SettingsIcon /></Link>

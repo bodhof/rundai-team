@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
 import { loadKnowledge, type Folder, type KbDocument } from '../../lib/knowledge';
 import { formatDay } from '../../lib/format';
 import { Translated } from '../../components/Translated';
+import { SearchBox, SearchResults, useSearchQuery } from '../../components/Search';
 import { DocBadge } from '../../components/DocBadge';
-import { BackIcon, BookIcon, FolderIcon, SearchIcon } from '../../components/Icons';
-
-type Hit = { id: string; snippet: string | null };
+import { BackIcon, BookIcon, FolderIcon } from '../../components/Icons';
 
 export function Knowledge() {
   const { folderId } = useParams<{ folderId: string }>();
@@ -17,33 +15,12 @@ export function Knowledge() {
   const { isManager } = useAuth();
   const [data, setData] = useState<{ folders: Folder[]; documents: KbDocument[] } | null>(null);
   const [error, setError] = useState(false);
-  const [q, setQ] = useState('');
-  const [hits, setHits] = useState<Hit[] | null>(null);
+  const { query, setQuery } = useSearchQuery();
 
   useEffect(() => {
     loadKnowledge().then(setData, () => setError(true));
   }, []);
 
-  useEffect(() => setQ(''), [folderId]);
-
-  // Suche läuft auf dem Server, weil sie auch den Inhalt der Dokumente durchsucht
-  useEffect(() => {
-    setHits(null);
-    if (!q.trim()) return;
-    let alive = true;
-    const timer = setTimeout(async () => {
-      const { data, error } = await supabase.rpc('kb_search', { p_query: q });
-      if (!alive) return;
-      if (error) setError(true);
-      else setHits(data as Hit[]);
-    }, 300);
-    return () => {
-      alive = false;
-      clearTimeout(timer);
-    };
-  }, [q]);
-
-  const byId = useMemo(() => new Map(data?.documents.map((d) => [d.id, d])), [data]);
   const folderName = useMemo(() => new Map(data?.folders.map((f) => [f.id, f.name])), [data]);
 
   if (error) return <div className="notice error">{t('app.error')}</div>;
@@ -60,24 +37,10 @@ export function Knowledge() {
         <h1>{folderId ? folderName.get(folderId) ?? t('kb.title') : t('kb.title')}</h1>
         {isManager && <Link to="/verwaltung/wissen" className="btn secondary small">{t('kb.manage')}</Link>}
       </div>
-      {!folderId && documents.length > 0 && (
-        <div className="search">
-          <SearchIcon />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('kb.search')} aria-label={t('kb.search')} />
-        </div>
-      )}
+      {!folderId && (query || documents.length > 0) && <SearchBox query={query} onQuery={setQuery} label={t('kb.search')} />}
 
-      {q.trim() ? (
-        !hits ? <p className="muted">{t('app.loading')}</p>
-          : hits.length === 0 ? <p className="muted center">{t('kb.noResults')}</p>
-          : (
-            <div className="list">
-              {hits.map((h) => {
-                const d = byId.get(h.id);
-                return d && <DocRow key={d.id} doc={d} sub={h.snippet ?? folderName.get(d.folder_id) ?? ''} />;
-              })}
-            </div>
-          )
+      {query && !folderId ? (
+        <SearchResults query={query} areas={['documents']} />
       ) : folderId ? (
         inFolder.length ? <div className="list">{inFolder.map((d) => <DocRow key={d.id} doc={d} />)}</div> : <Empty />
       ) : documents.length === 0 ? <Empty /> : (

@@ -54,7 +54,7 @@ const ar: Messages = {
   chat: {
     newDirect: 'محادثة جديدة', empty: 'لا توجد محادثات بعد.', noMessages: 'لا توجد رسائل بعد', formerColleague: 'زميل سابق',
     photo: '📷 صورة', voice: '🎤 رسالة صوتية', file: '📎 ملف', direct: 'محادثة فردية', members: '{{count}} أعضاء', members_one: 'عضو واحد',
-    mutedShort: 'صامت', older: 'تحميل الرسائل الأقدم', deleted: 'تم حذف الرسالة', deleteConfirm: 'حذف هذه الرسالة؟',
+    mutedShort: 'صامت', older: 'تحميل الرسائل الأقدم', newer: 'تحميل الرسائل الأحدث', deleted: 'تم حذف الرسالة', deleteConfirm: 'حذف هذه الرسالة؟',
     readBy: 'قرأها', read: 'مقروءة', notRead: 'لم تُقرأ بعد', delete: 'حذف', notFound: 'هذه المحادثة غير موجودة (بعد الآن).',
     announcementOnly: 'يكتب هنا المديرون فقط. ستصلك جميع الإعلانات.', mute: 'كتم هذه المحادثة',
     muteHint: 'لن تصلك إشعارات لهذه المحادثة. ستظل ترى الرسائل هنا.',
@@ -92,9 +92,14 @@ const ar: Messages = {
     name: 'الاسم', announcementHint: 'في قنوات الإعلانات يكتب المديرون فقط، والباقون يقرؤون.', addDepartment: 'إضافة القسم بالكامل',
     deleteConfirm: 'حذف المجموعة „{{name}}“ مع جميع الرسائل؟',
   },
+  search: {
+    title: 'البحث', everywhere: 'ابحث في كل مكان', inChats: 'ابحث في المحادثات', inTasks: 'ابحث في المهام', inCourses: 'ابحث في التدريب', everything: 'الكل',
+    intro: 'يبحث في محادثاتك ومهامك وتدريباتك وفي قاعدة المعرفة.', tooShort: 'أدخل حرفين على الأقل.',
+    none: 'لم يتم العثور على شيء.', more: 'عرض المزيد', allIn: 'كل النتائج في «{{area}}»',
+  },
   kb: {
     title: 'قاعدة المعرفة', search: 'البحث في جميع المستندات', folders: 'المجلدات', latest: 'أضيف مؤخراً',
-    count: '{{count}} مستندات', count_one: 'مستند واحد', empty: 'لا توجد مستندات هنا بعد.', noResults: 'لم يتم العثور على شيء.',
+    count: '{{count}} مستندات', count_one: 'مستند واحد', empty: 'لا توجد مستندات هنا بعد.',
     manage: 'إدارة', notFound: 'هذا المستند لم يعد موجوداً.', updated: 'آخر تحديث {{date}}',
     download: 'تنزيل الملف', loadFailed: 'تعذّر عرض المستند. يرجى إعادة تحميل الصفحة.', reload: 'إعادة التحميل',
     zoomIn: 'تكبير', zoomOut: 'تصغير', page: 'صفحة {{n}}', tableCut: 'يظهر هنا بداية الجدول فقط. الملف يحتوي على كل شيء.',

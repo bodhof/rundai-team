@@ -35,12 +35,16 @@ export type Task = {
 
 export type TaskData = { lists: TaskList[]; tasks: Task[]; myDay: Set<string> };
 
-export async function loadTasks(employeeId: string): Promise<TaskData> {
+const UUID = /^[0-9a-f-]{36}$/i;
+
+// alsoTask: diese Aufgabe auch laden, wenn sie schon länger erledigt ist (z. B. aus der Suche geöffnet)
+export async function loadTasks(employeeId: string, alsoTask?: string | null): Promise<TaskData> {
   await supabase.rpc('ensure_default_list');
   const since = new Date(Date.now() - 14 * 86400000).toISOString();
+  const also = alsoTask && UUID.test(alsoTask) ? `,id.eq.${alsoTask}` : '';
   const [lists, tasks, myDay] = await Promise.all([
     supabase.from('task_lists').select('*, task_list_members(employee_id)').order('created_at'),
-    supabase.from('tasks').select('*, task_steps(*), task_attachments(count)').or(`completed_at.is.null,completed_at.gt.${since}`).order('created_at'),
+    supabase.from('tasks').select('*, task_steps(*), task_attachments(count)').or(`completed_at.is.null,completed_at.gt.${since}${also}`).order('created_at'),
     supabase.from('task_my_day').select('task_id').eq('employee_id', employeeId).eq('day', todayISO()),
   ]);
   if (lists.error || tasks.error) throw lists.error ?? tasks.error;

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/auth';
@@ -7,6 +7,7 @@ import { loadTasks, SMART, type SmartKey, type Task, type TaskData, type TaskLis
 import { formatDay, formatLongDate, isOverdue, todayISO } from '../../lib/format';
 import { CalendarIcon, CheckCircle, ListIcon, PeopleIcon, RepeatIcon, StarIcon, SunIcon, UserIcon, BackIcon } from '../../components/Icons';
 import { Translated } from '../../components/Translated';
+import { SearchBox, SearchResults, useSearchQuery } from '../../components/Search';
 import { Sheet } from '../../components/Sheet';
 import { TaskDetail } from './TaskDetail';
 import { ListForm } from './ListForm';
@@ -19,21 +20,25 @@ const SMART_ICON: Record<SmartKey, JSX.Element> = {
 
 export function Tasks() {
   const { key } = useParams<{ key?: string }>();
-  const [search] = useSearchParams();
+  const [search, setSearch] = useSearchParams();
+  const { query, setQuery } = useSearchQuery();
+  const { state } = useLocation();
   const { t } = useTranslation();
   const nav = useNavigate();
   const wide = useWide();
   const { employee, isManager } = useAuth();
   const [data, setData] = useState<TaskData | null>(null);
   const [error, setError] = useState(false);
-  const [openTask, setOpenTask] = useState<string | null>(search.get('task'));
+  const linkedTask = search.get('task');
+  const linked = useRef(linkedTask);
+  const [openTask, setOpenTask] = useState<string | null>(linkedTask);
   const [listForm, setListForm] = useState<TaskList | 'new' | null>(null);
   const [colleagues, setColleagues] = useState<Colleague[]>([]);
 
   const reload = useCallback(async () => {
     if (!employee) return;
     try {
-      setData(await loadTasks(employee.id));
+      setData(await loadTasks(employee.id, linked.current));
       setError(false);
     } catch {
       setError(true);
@@ -52,8 +57,35 @@ export function Tasks() {
     };
   }, [reload]);
 
+  // Aufgabe aus einem Link öffnen (Suche oder Benachrichtigung)
+  useEffect(() => {
+    if (!linkedTask) {
+      // Mit der Zurück-Taste verlassen
+      if (linked.current) setOpenTask(null);
+      linked.current = null;
+      return;
+    }
+    setOpenTask(linkedTask);
+    if (linked.current === linkedTask) return;
+    linked.current = linkedTask;
+    reload();
+  }, [linkedTask, reload]);
+
+  function closeTask() {
+    setOpenTask(null);
+    if (!linkedTask) return;
+    // Aus der Suche geöffnet: zurück zu den Ergebnissen
+    if ((state as { back?: string } | null)?.back) return nav(-1);
+    setSearch((p) => {
+      p.delete('task');
+      return p;
+    }, { replace: true });
+  }
+
   const names = useMemo(() => new Map(colleagues.map((c) => [c.id, fullName(c)])), [colleagues]);
   const active = key ?? (wide ? 'heute' : undefined);
+  // Während der Suche ist keine Liste ausgewählt
+  const selected = query ? undefined : active;
 
   if (error && !data) return <div className="notice error">{t('app.error')}</div>;
   if (!data || !employee) return <p className="muted">{t('app.loading')}</p>;
@@ -73,7 +105,7 @@ export function Tasks() {
     <div className="tasks-nav">
       <div className="list">
         {SMART.map((s) => (
-          <Link key={s} to={`/aufgaben/${s}`} className={`list-item ${active === s ? 'selected' : ''}`}>
+          <Link key={s} to={`/aufgaben/${s}`} className={`list-item ${selected === s ? 'selected' : ''}`}>
             <span className={`smart-icon ${s}`}>{SMART_ICON[s]}</span>
             <span className="grow title">{t(`tasks.smart.${s}`)}</span>
             {counts[s] > 0 && <span className="small muted">{counts[s]}</span>}
@@ -82,17 +114,20 @@ export function Tasks() {
       </div>
       <h3 className="section-label">{t('tasks.myLists')}</h3>
       <div className="list">
-        {personal.map((l) => <ListLink key={l.id} l={l} active={active === l.id} count={open.filter((x) => x.list_id === l.id).length} />)}
+        {personal.map((l) => <ListLink key={l.id} l={l} active={selected === l.id} count={open.filter((x) => x.list_id === l.id).length} />)}
       </div>
       {shared.length > 0 && <h3 className="section-label">{t('tasks.sharedLists')}</h3>}
       {shared.length > 0 && (
         <div className="list">
-          {shared.map((l) => <ListLink key={l.id} l={l} active={active === l.id} count={open.filter((x) => x.list_id === l.id).length} shared />)}
+          {shared.map((l) => <ListLink key={l.id} l={l} active={selected === l.id} count={open.filter((x) => x.list_id === l.id).length} shared />)}
         </div>
       )}
       <button className="btn ghost" onClick={() => setListForm('new')}>+ {t('tasks.newList')}</button>
     </div>
   );
+
+  const searchBox = <SearchBox query={query} onQuery={setQuery} label={t('search.inTasks')} />;
+  const results = query ? <SearchResults query={query} areas={['tasks']} /> : null;
 
   const content = active ? (
     <TaskListView
@@ -119,18 +154,20 @@ export function Tasks() {
         <div className="split">
           <aside>
             <h1>{t('nav.tasks')}</h1>
+            {searchBox}
             {nav_}
           </aside>
-          <section>{content}</section>
+          <section>{results ?? content}</section>
         </div>
       ) : active ? content : (
         <>
           <h1>{t('nav.tasks')}</h1>
-          {nav_}
+          {searchBox}
+          {results ?? nav_}
         </>
       )}
 
-      <Sheet open={!!current} onClose={() => setOpenTask(null)}>
+      <Sheet open={!!current} onClose={closeTask}>
         {current && (
           <TaskDetail
             task={current}
@@ -139,7 +176,7 @@ export function Tasks() {
             inMyDay={data.myDay.has(current.id)}
             names={names}
             onChange={reload}
-            onClose={() => setOpenTask(null)}
+            onClose={closeTask}
           />
         )}
       </Sheet>
