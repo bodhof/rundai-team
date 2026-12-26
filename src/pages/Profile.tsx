@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
-import { callFunction } from '../lib/supabase';
 import { formatPhone } from '../../supabase/functions/_shared/phone.ts';
 import { LanguagePicker } from '../components/LanguagePicker';
 import { PushToggle } from '../components/PushToggle';
+import { TestPush } from '../components/TestPush';
 import { InstallHelp } from '../components/InstallHelp';
 import { isStandalone } from '../lib/platform';
 import type { PushState } from '../lib/push';
@@ -23,16 +23,6 @@ export function Profile() {
     setNotice(null);
     try {
       await updateMe(patch);
-    } catch {
-      setNotice({ kind: 'error', text: t('app.error') });
-    }
-  }
-
-  async function sendTest() {
-    setNotice(null);
-    try {
-      await callFunction('send-push', { test: true });
-      setNotice({ kind: 'ok', text: t('profile.testSent') });
     } catch {
       setNotice({ kind: 'error', text: t('app.error') });
     }
@@ -97,11 +87,7 @@ export function Profile() {
         <p className="small muted" style={{ marginTop: 8 }}>{t('profile.pushOnThisDevice')}</p>
         <div className="stack">
           <PushToggle onChange={setPush} allowDisable />
-          {push === 'on' && (
-            <button className="btn secondary" onClick={sendTest}>
-              {t('profile.test')}
-            </button>
-          )}
+          {push === 'on' && <TestPush className="btn secondary" />}
         </div>
       </section>
 

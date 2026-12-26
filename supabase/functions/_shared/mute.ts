@@ -13,8 +13,12 @@ export type NotifyPrefs = {
 export const isOnDuty = (until: string | null | undefined, now = new Date()): boolean =>
   !!until && new Date(until) > now;
 
-export function isMuted(p: NotifyPrefs, onDuty: boolean, nowMinutes: number): boolean {
-  if (!p.push_enabled) return true;
-  if (p.push_only_on_duty && !onDuty) return true;
-  return p.quiet_hours_enabled && isInQuietHours(p.quiet_from, p.quiet_to, nowMinutes);
+export type MuteReason = 'off' | 'off_duty' | 'quiet';
+
+// Liefert den Grund oder null, wenn die Person Benachrichtigungen bekommt
+export function muteReason(p: NotifyPrefs, onDuty: boolean, nowMinutes: number): MuteReason | null {
+  if (!p.push_enabled) return 'off';
+  if (p.push_only_on_duty && !onDuty) return 'off_duty';
+  if (p.quiet_hours_enabled && isInQuietHours(p.quiet_from, p.quiet_to, nowMinutes)) return 'quiet';
+  return null;
 }

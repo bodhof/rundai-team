@@ -156,6 +156,13 @@ const hu: Pack = {
     onText: 'A csapatod látja ezt. Magától kikapcsol ekkor: {{time}}.',
     offText: 'Kapcsold be, amikor munkába érsz.',
   },
+  testPush: {
+    button: 'Tesztüzenet küldése', sent: 'A tesztüzenet úton van.',
+    offDuty: 'Nem küldtünk semmit: most nem vagy szolgálatban. A beállításod tehát működik.',
+    quiet: 'Nem küldtünk semmit: most csendes időszakod van.',
+    off: 'Nem küldtünk semmit: az értesítéseid ki vannak kapcsolva.',
+    noDevice: 'Egy eszközt sem értünk el. A profilodban kapcsold ki, majd újra be az értesítéseket ezen az eszközön.',
+  },
   notify: {
     onDutyOnly: 'Csak amikor szolgálatban vagy.',
     title: 'Értesítések', on: 'be', off: 'ki', settings: 'Beállítások',
@@ -212,8 +219,6 @@ const hu: Pack = {
     quietOn: 'Csendes időszak bekapcsolva',
     from: 'Kezdete',
     to: 'Vége',
-    test: 'Tesztüzenet küldése',
-    testSent: 'A tesztüzenet úton van.',
     logout: 'Kijelentkezés',
     install: 'Alkalmazás telepítése',
   },

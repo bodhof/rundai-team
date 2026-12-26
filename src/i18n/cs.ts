@@ -156,6 +156,13 @@ const cs: Pack = {
     onText: 'Tvůj tým to vidí. Samo skončí v {{time}}.',
     offText: 'Zapni, až přijdeš do práce.',
   },
+  testPush: {
+    button: 'Poslat zkušební zprávu', sent: 'Zkušební zpráva je na cestě.',
+    offDuty: 'Nic nebylo odesláno: Momentálně nejsi ve službě. Tvoje nastavení tedy funguje.',
+    quiet: 'Nic nebylo odesláno: Právě máš dobu klidu.',
+    off: 'Nic nebylo odesláno: Tvoje oznámení jsou vypnutá.',
+    noDevice: 'Žádné zařízení nebylo dosaženo. V profilu vypni oznámení na tomto zařízení a znovu je zapni.',
+  },
   notify: {
     onDutyOnly: 'Jen když jsi ve službě.',
     title: 'Oznámení', on: 'zapnuto', off: 'vypnuto', settings: 'Nastavení',
@@ -212,8 +219,6 @@ const cs: Pack = {
     quietOn: 'Doba klidu zapnutá',
     from: 'Od',
     to: 'Do',
-    test: 'Poslat zkušební zprávu',
-    testSent: 'Zkušební zpráva je na cestě.',
     logout: 'Odhlásit se',
     install: 'Nainstalovat aplikaci',
   },

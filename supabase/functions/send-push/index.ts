@@ -1,6 +1,6 @@
 // Push-Benachrichtigungen verschicken.
 //   { "config": true }                        → liefert den öffentlichen Push-Schlüssel
-//   { "test": true }                          → Testnachricht an die eigenen Geräte (immer erlaubt)
+//   { "test": true }                          → Testnachricht an die eigenen Geräte (immer erlaubt, beachtet die eigenen Einstellungen)
 //   { "employee_ids": [...], "department_ids": [...], "title": "...", "body": "...", "url": "/..." }
 //                                             → nur Manager und Inhaber
 import { adminClient, getCaller, HttpError, isManagerCaller, json, serve } from '../_shared/http.ts';
@@ -24,7 +24,7 @@ serve(async (req) => {
 
   if (body.test === true) {
     if ('service' in caller) throw new HttpError(400, 'test_needs_user');
-    return json(await pushToEmployees(admin, [caller.employeeId], (l) => TEST_TEXT[l] ?? TEST_TEXT.de, { ignoreQuiet: true }));
+    return json(await pushToEmployees(admin, [caller.employeeId], (l) => TEST_TEXT[l] ?? TEST_TEXT.de));
   }
 
   if (!isManagerCaller(caller)) throw new HttpError(403, 'not_allowed');

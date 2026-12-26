@@ -157,6 +157,13 @@ const sq: Pack = {
     onText: 'Ekipi yt e sheh këtë. Mbaron vetë në orën {{time}}.',
     offText: 'Aktivizoje kur të vish në punë.',
   },
+  testPush: {
+    button: 'Dërgo mesazh prove', sent: 'Mesazhi i provës është rrugës.',
+    offDuty: 'Nuk u dërgua asgjë: nuk je në shërbim tani. Pra, cilësimi yt funksionon.',
+    quiet: 'Nuk u dërgua asgjë: tani ke orët e qetësisë.',
+    off: 'Nuk u dërgua asgjë: njoftimet e tua janë të çaktivizuara.',
+    noDevice: 'Nuk u arrit asnjë pajisje. Te profili, çaktivizo njoftimet në këtë pajisje dhe aktivizoji përsëri.',
+  },
   notify: {
     onDutyOnly: 'Vetëm kur je në shërbim.',
     title: 'Njoftimet', on: 'aktive', off: 'joaktive', settings: 'Cilësimet',
@@ -213,8 +220,6 @@ const sq: Pack = {
     quietOn: 'Orët e qetësisë aktive',
     from: 'Nga',
     to: 'Deri',
-    test: 'Dërgo mesazh prove',
-    testSent: 'Mesazhi i provës është rrugës.',
     logout: 'Dil',
     install: 'Instalo aplikacionin',
   },

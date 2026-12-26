@@ -2,7 +2,7 @@
 import webpush from 'npm:web-push@3.6.7';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import type { Lang } from './languages.ts';
-import { isMuted, isOnDuty } from './mute.ts';
+import { isOnDuty, muteReason, type MuteReason } from './mute.ts';
 import { minutesNowIn } from './quiet-hours.ts';
 
 let configured = false;
@@ -22,10 +22,10 @@ export async function pushToEmployees(
   admin: SupabaseClient,
   employeeIds: string[],
   text: (lang: Lang) => PushText,
-  opts: { url?: string; ignoreQuiet?: boolean; tag?: string } = {},
-): Promise<{ sent: number; skipped: number; removed: number }> {
+  opts: { url?: string; tag?: string } = {},
+): Promise<{ sent: number; skipped: number; removed: number; reasons: MuteReason[] }> {
   const ids = [...new Set(employeeIds)];
-  if (ids.length === 0 || !Deno.env.get('VAPID_PRIVATE_KEY')) return { sent: 0, skipped: 0, removed: 0 };
+  if (ids.length === 0 || !Deno.env.get('VAPID_PRIVATE_KEY')) return { sent: 0, skipped: 0, removed: 0, reasons: [] };
   configure();
 
   const { data: recipients, error } = await admin
@@ -37,16 +37,16 @@ export async function pushToEmployees(
 
   const now = minutesNowIn('Europe/Berlin');
   let sent = 0;
-  let skipped = 0;
+  const reasons: MuteReason[] = []; // je stummer Person ein Grund
   const gone: string[] = [];
 
   await Promise.all(
     (recipients ?? []).map(async (r) => {
       // Eins-zu-eins-Beziehung: die Datenbank liefert ein einzelnes Objekt, die Typen kennen nur Listen
       const presence = r.employee_presence as unknown as { on_duty_until: string | null } | null;
-      const muted = isMuted(r, isOnDuty(presence?.on_duty_until), now);
-      if (muted && !opts.ignoreQuiet) {
-        skipped++;
+      const reason = muteReason(r, isOnDuty(presence?.on_duty_until), now);
+      if (reason) {
+        reasons.push(reason);
         return;
       }
       const payload = JSON.stringify({ ...text(r.language as Lang), url: opts.url ?? '/', tag: opts.tag });
@@ -67,7 +67,7 @@ export async function pushToEmployees(
   );
 
   if (gone.length) await admin.from('push_subscriptions').delete().in('id', gone);
-  return { sent, skipped, removed: gone.length };
+  return { sent, skipped: reasons.length, removed: gone.length, reasons };
 }
 
 // Kurze Texte für Benachrichtigungen in allen Sprachen der App
