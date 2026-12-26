@@ -9,6 +9,7 @@ import { CakeIcon, ImageIcon, PollIcon, StarBadgeIcon } from '../../components/I
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
 import { NotifySwitch } from '../../components/NotifySwitch';
+import { InstallCard } from '../../components/InstallHelp';
 import { Avatar } from '../../components/Avatar';
 
 function greeting(t: (k: string) => string) {
@@ -73,6 +74,7 @@ export function Feed() {
         <h1>{greeting(t)}, {employee?.first_name}</h1>
       </div>
 
+      <InstallCard />
       <NotifySwitch />
 
       {party.length > 0 && (

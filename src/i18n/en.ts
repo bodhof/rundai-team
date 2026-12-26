@@ -153,6 +153,14 @@ const en: Messages = {
     unsupported: 'This device does not support notifications.', needsInstall: 'Add the app to your home screen first.',
   },
   photo: { add: 'Add photo', change: 'Change photo', remove: 'Remove photo' },
+  install: {
+    title: 'Add the app to your home screen', introIos: 'Tap “Install app”. We will show you step by step how it works on iPhone.',
+    ios1: 'In Safari, tap the share icon at the bottom.', ios2: 'Scroll down a little and tap “Add to Home Screen”.',
+    ios3: 'Tap “Add” at the top right.', ios4: 'Close Safari and from now on open Rundai.Team with the new icon on your home screen.',
+    iosHint: 'This is the only way notifications work on iPhone. You stay signed in.',
+    copyLink: 'Copy link', copied: 'Link copied. Now paste it into Safari.', understood: 'Got it',
+    cardTitle: 'Use Rundai.Team as an app', cardText: 'Add the app to your home screen to get notifications and always have it at hand.',
+  },
   feed: {
     morning: 'Good morning', day: 'Hello', evening: 'Good evening',
     birthday: 'Birthday', anniversary: '{{count}} years on the team', anniversary_one: '1 year on the team', congratulate: 'Congratulate',

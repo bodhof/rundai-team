@@ -151,6 +151,14 @@ const de = {
     unsupported: 'Dieses Gerät unterstützt keine Benachrichtigungen.', needsInstall: 'Lege die App zuerst auf den Home-Bildschirm.',
   },
   photo: { add: 'Foto hinzufügen', change: 'Foto ändern', remove: 'Foto entfernen' },
+  install: {
+    title: 'App auf den Home-Bildschirm', introIos: 'Tippe auf „App installieren“. Wir zeigen dir dann Schritt für Schritt, wie es auf dem iPhone geht.',
+    ios1: 'Tippe unten in Safari auf das Teilen-Symbol.', ios2: 'Scrolle etwas nach unten und tippe auf „Zum Home-Bildschirm“.',
+    ios3: 'Tippe oben rechts auf „Hinzufügen“.', ios4: 'Schließe Safari und öffne Rundai.Team ab jetzt über das neue Symbol auf dem Home-Bildschirm.',
+    iosHint: 'Nur so funktionieren auf dem iPhone die Benachrichtigungen. Du bleibst angemeldet.',
+    copyLink: 'Link kopieren', copied: 'Link kopiert. Jetzt in Safari einfügen.', understood: 'Verstanden',
+    cardTitle: 'Rundai.Team als App nutzen', cardText: 'Leg die App auf deinen Home-Bildschirm, dann bekommst du Benachrichtigungen und hast sie immer griffbereit.',
+  },
   feed: {
     morning: 'Guten Morgen', day: 'Hallo', evening: 'Guten Abend',
     birthday: 'Geburtstag', anniversary: '{{count}} Jahre im Team', anniversary_one: '1 Jahr im Team', congratulate: 'Gratulieren',
