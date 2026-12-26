@@ -92,7 +92,7 @@ const de = {
   },
   search: {
     title: 'Suche', everywhere: 'Überall suchen', inChats: 'In Chats suchen', inTasks: 'In Aufgaben suchen', inCourses: 'In Schulungen suchen', everything: 'Alles',
-    intro: 'Durchsucht deine Chats, Aufgaben, Schulungen und die Wissensdatenbank.', tooShort: 'Gib mindestens zwei Buchstaben ein.',
+    intro: 'Durchsucht das Team, deine Chats, Aufgaben, Schulungen und die Wissensdatenbank.', tooShort: 'Gib mindestens zwei Buchstaben ein.',
     none: 'Nichts gefunden.', more: 'Mehr anzeigen', allIn: 'Alle Treffer in „{{area}}“',
   },
   kb: {

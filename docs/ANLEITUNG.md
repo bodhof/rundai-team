@@ -39,8 +39,9 @@ Diese Anleitung erklärt, wie die App aufgebaut ist, was du einmalig einrichten 
   - Beim Import kannst du viele Dateien auf einmal auswählen. Sie sind sofort sichtbar, es wird niemand benachrichtigt.
   - „Neue Version hochladen“ ersetzt die Datei, der Platz in der App bleibt gleich.
   - Alte Formate (.doc, .xls, .ppt) bitte vorher in Office als .docx, .xlsx, .pptx oder PDF speichern. Word-Dokumente erscheinen als gut lesbarer Fließtext. Soll das Layout genau erhalten bleiben, importiere ein PDF.
-- **Suche.** Die Lupe oben (am Computer „Suche“ im Seitenmenü) durchsucht Chats, Aufgaben, Schulungen und Wissen auf einmal. In jedem dieser Bereiche gibt es zusätzlich ein eigenes Suchfeld.
-  - Gefunden werden Chat-Namen und Nachrichten, Titel, Notizen und Schritte von Aufgaben (auch erledigte), Titel und Texte von Schulungen und ihren Lektionen sowie der Inhalt der Dokumente. Ein Tipp auf den Treffer öffnet genau diese Stelle, im Chat also die Nachricht.
+- **Suche.** Die Lupe oben (am Computer „Suche“ im Seitenmenü) durchsucht Mitarbeitende, Chats, Aufgaben, Schulungen und Wissen auf einmal. In jedem Bereich gibt es zusätzlich ein eigenes Suchfeld.
+  - Mitarbeitende findet man über Name, Funktion oder Abteilung, mit Anruf- und Chat-Knopf direkt am Treffer. Wer seine Nummer oder „Zuletzt online“ im Profil verbirgt, bei dem bleibt beides auch hier verborgen (Manager sehen beides, wie im Adressbuch).
+  - Gefunden werden außerdem Chat-Namen und Nachrichten, Titel, Notizen und Schritte von Aufgaben (auch erledigte), Titel und Texte von Schulungen und ihren Lektionen sowie der Inhalt der Dokumente. Ein Tipp auf den Treffer öffnet genau diese Stelle, im Chat also die Nachricht.
   - Jede Person findet nur, was sie auch sonst sehen darf. Auch Manager finden keine Nachrichten aus Chats, in denen sie nicht Mitglied sind.
   - Groß- und Kleinschreibung sowie Akzente spielen keine Rolle: „kuche“ findet „Küche“, „strasse“ findet „Straße“.
   - Übersetzte Texte findet man auch in der eigenen Sprache, sobald sie in der App schon einmal übersetzt angezeigt wurden. Bei Dokumenten gilt das nur für Titel und Beschreibung.

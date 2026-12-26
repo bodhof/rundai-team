@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
+import type { PersonContact } from '../components/PersonCard';
 import type { ChannelKind, Message } from './chat';
 import type { DocKind } from './docs/formats';
 
+export type PersonHit = PersonContact & { departments: string[] };
 // Ein Treffer ohne message_id ist ein Chat, dessen Name passt
 export type ChatHit = {
   channel_id: string; kind: ChannelKind; channel_name: string | null; other_employee_id: string | null;
@@ -16,9 +18,9 @@ export type TaskHit = {
 export type CourseHit = { id: string; title: string; lang: string; lesson_id: string | null; snippet: string | null };
 export type DocHit = { id: string; title: string; lang: string; kind: DocKind; folder_name: string; snippet: string | null };
 
-export const AREAS = ['chats', 'tasks', 'courses', 'documents'] as const;
+export const AREAS = ['people', 'chats', 'tasks', 'courses', 'documents'] as const;
 export type Area = (typeof AREAS)[number];
-export type Hits = { chats: ChatHit[]; tasks: TaskHit[]; courses: CourseHit[]; documents: DocHit[] };
+export type Hits = { people: PersonHit[]; chats: ChatHit[]; tasks: TaskHit[]; courses: CourseHit[]; documents: DocHit[] };
 
 export const MIN_LENGTH = 2;
 // Mehr liefert der Server nicht

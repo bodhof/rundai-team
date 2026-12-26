@@ -94,7 +94,7 @@ const en: Messages = {
   },
   search: {
     title: 'Search', everywhere: 'Search everywhere', inChats: 'Search chats', inTasks: 'Search tasks', inCourses: 'Search training', everything: 'Everything',
-    intro: 'Searches your chats, tasks, training and the knowledge base.', tooShort: 'Enter at least two letters.',
+    intro: 'Searches the team, your chats, tasks, training and the knowledge base.', tooShort: 'Enter at least two letters.',
     none: 'Nothing found.', more: 'Show more', allIn: 'All results in “{{area}}”',
   },
   kb: {
