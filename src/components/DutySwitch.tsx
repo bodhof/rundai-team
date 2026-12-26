@@ -2,12 +2,14 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { supabase } from '../lib/supabase';
+import { usesDuty } from '../lib/duty';
 import { useWhileVisible } from '../lib/presence';
 import { formatTime } from '../lib/format';
 import { isOnDuty } from '../../supabase/functions/_shared/mute.ts';
 import { BriefcaseIcon } from './Icons';
 
-// Schalter auf der Startseite: Jede Person sagt selbst, ob sie gerade im Dienst ist
+// Schalter auf der Startseite: Jede Person sagt selbst, ob sie gerade im Dienst ist.
+// Erscheint nur, wenn im Profil „Nur wenn ich im Dienst bin“ gewählt ist.
 export function DutySwitch() {
   const { t } = useTranslation();
   const { employee } = useAuth();
@@ -15,7 +17,7 @@ export function DutySwitch() {
   const [until, setUntil] = useState<string | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const id = employee?.id;
+  const id = employee && usesDuty(employee) ? employee.id : undefined;
 
   const load = useCallback(() => {
     if (!id) return;
@@ -26,7 +28,7 @@ export function DutySwitch() {
   }, [id]);
   useWhileVisible(load);
 
-  if (!employee || until === undefined) return null;
+  if (!id || until === undefined) return null;
   const on = isOnDuty(until);
 
   async function toggle() {

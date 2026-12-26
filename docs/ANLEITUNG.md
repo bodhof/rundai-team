@@ -111,5 +111,5 @@ Ab dann wird automatisch übersetzt. Jede Übersetzung wird gespeichert, deshalb
 - Die App fragt keinen Standort und keine Kontakte ab.
 - Im Team-Adressbuch sehen Kolleginnen und Kollegen Name, Abteilung und Funktion, außerdem Handynummer, E-Mail-Adresse und „Zuletzt online“. Nummer und E-Mail sowie „Zuletzt online“ kann jede Person im Profil ausblenden; Manager und Inhaber sehen sie immer.
 - „Zuletzt online“ heißt nur, dass die App geöffnet war. Gespeichert wird allein der letzte Zeitpunkt, kein Verlauf. Es ist keine Arbeitszeiterfassung.
-- „Im Dienst“ schaltet jede Person selbst auf der Startseite ein und aus. Alle im Team sehen es. Nach 12 Stunden endet es von selbst. Auch hier wird kein Verlauf gespeichert.
+- „Im Dienst“ schaltet jede Person selbst auf der Startseite ein und aus. Alle im Team sehen es. Nach 12 Stunden endet es von selbst. Der Schalter erscheint nur, wenn im Profil „Nur wenn ich im Dienst bin“ gewählt ist. Wer auf „Immer“ wechselt, ist automatisch nicht mehr im Dienst. Auch hier wird kein Verlauf gespeichert.
 - Mit Supabase und dem SMS-Dienst schließt ihr je einen Auftragsverarbeitungsvertrag ab.

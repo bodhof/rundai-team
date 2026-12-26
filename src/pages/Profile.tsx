@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
+import { endsDuty } from '../lib/duty';
+import { supabase } from '../lib/supabase';
 import { formatPhone } from '../../supabase/functions/_shared/phone.ts';
 import { LanguagePicker } from '../components/LanguagePicker';
 import { PushToggle } from '../components/PushToggle';
@@ -18,10 +20,15 @@ export function Profile() {
   const [push, setPush] = useState<PushState | null>(null);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   if (!employee) return null;
+  const me = employee;
 
   async function save(patch: Parameters<typeof updateMe>[0]) {
     setNotice(null);
     try {
+      if (endsDuty(me, patch)) {
+        const { error } = await supabase.rpc('set_on_duty', { p_on: false });
+        if (error) throw error;
+      }
       await updateMe(patch);
     } catch {
       setNotice({ kind: 'error', text: t('app.error') });
