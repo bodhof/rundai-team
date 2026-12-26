@@ -69,20 +69,15 @@ export function CelebrationCard({ celebration: c, onChange }: { celebration: Cel
       <div className="celebration-head">
         <Avatar id={c.employee_id} name={c.name} />
         <div className="grow">
-          <div className="title ellipsis">{c.name}</div>
-          <div className="small muted row-start">
-            <span className="inline-icon">{c.kind === 'birthday' ? <CakeIcon /> : <StarBadgeIcon />}</span>
-            {c.kind === 'birthday' ? t('feed.birthday') : t('feed.anniversary', { count: c.years ?? 0 })}
-            {' · '}{formatDay(c.day)}
+          <div className="title">{c.name}</div>
+          <div className="small muted celebration-day">
+            {c.kind === 'birthday' ? <CakeIcon /> : <StarBadgeIcon />}
+            <span>
+              {c.kind === 'birthday' ? t('feed.birthday') : t('feed.anniversary', { count: c.years ?? 0 })}
+              {' · '}{formatDay(c.day)}
+            </span>
           </div>
-          {c.wishes > 0 && (
-            <button className="wish-count" onClick={toggle} aria-expanded={!!wishes}>
-              <CommentIcon /> {t('feed.wishes', { count: c.wishes })}
-            </button>
-          )}
         </div>
-        {!mine && !wishes && <button className="btn small" onClick={toggle}>{t('feed.congratulate')}</button>}
-        {wishes && <button className="btn ghost small" onClick={toggle}>{t('app.close')}</button>}
       </div>
       {emojis.length > 0 && (
         <div className="reactions">
@@ -96,6 +91,17 @@ export function CelebrationCard({ celebration: c, onChange }: { celebration: Cel
       {(mine || wishes) && given.length > 0 && (
         <div className="reaction-names small muted">
           {given.map((r) => <div key={r.emoji}>{r.emoji} <span dir="auto">{r.names.join(', ')}</span></div>)}
+        </div>
+      )}
+      {(!mine || c.wishes > 0) && (
+        <div className="celebration-actions">
+          {c.wishes > 0 && (
+            <button className="wish-count" onClick={toggle} aria-expanded={!!wishes}>
+              <CommentIcon /> {t('feed.wishes', { count: c.wishes })}
+            </button>
+          )}
+          {!mine && !wishes && <button className="btn small" onClick={toggle}>{t('feed.congratulate')}</button>}
+          {wishes && <button className="btn ghost small" onClick={toggle}>{t('app.close')}</button>}
         </div>
       )}
       {wishes && (
