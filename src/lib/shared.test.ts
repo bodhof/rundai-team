@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizePhone } from '../../supabase/functions/_shared/phone.ts';
-import { isMuted, isOnDuty } from '../../supabase/functions/_shared/mute.ts';
+import { isOnDuty, muteReason } from '../../supabase/functions/_shared/mute.ts';
 import { isInQuietHours, minutesNowIn, toMinutes } from '../../supabase/functions/_shared/quiet-hours.ts';
 
 describe('normalizePhone', () => {
@@ -41,14 +41,14 @@ describe('notification settings', () => {
   const always = { push_enabled: true, push_only_on_duty: false, quiet_hours_enabled: false, quiet_from: '21:00', quiet_to: '07:00' };
   const onlyDuty = { ...always, push_only_on_duty: true };
   const noon = toMinutes('12:00');
-  it('always: duty does not matter', () => expect(isMuted(always, false, noon)).toBe(false));
+  it('always: duty does not matter', () => expect(muteReason(always, false, noon)).toBeNull());
   it('only on duty', () => {
-    expect(isMuted(onlyDuty, false, noon)).toBe(true);
-    expect(isMuted(onlyDuty, true, noon)).toBe(false);
+    expect(muteReason(onlyDuty, false, noon)).toBe('off_duty');
+    expect(muteReason(onlyDuty, true, noon)).toBeNull();
   });
   it('switched off or quiet hours win over duty', () => {
-    expect(isMuted({ ...onlyDuty, push_enabled: false }, true, noon)).toBe(true);
-    expect(isMuted({ ...onlyDuty, quiet_hours_enabled: true }, true, toMinutes('23:00'))).toBe(true);
+    expect(muteReason({ ...onlyDuty, push_enabled: false }, true, noon)).toBe('off');
+    expect(muteReason({ ...onlyDuty, quiet_hours_enabled: true }, true, toMinutes('23:00'))).toBe('quiet');
   });
   it('duty ends by itself', () => {
     const now = new Date('2026-12-26T12:00:00Z');
