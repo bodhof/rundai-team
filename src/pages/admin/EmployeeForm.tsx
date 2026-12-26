@@ -5,15 +5,17 @@ import { useAuth } from '../../lib/auth';
 import { LANGUAGES, type Language } from '../../i18n';
 import type { EmployeeRow } from './Employees';
 import { PhotoEdit } from '../../components/PhotoEdit';
+import { LoginCode } from './LoginCodes';
 
 type Props = {
   employee: EmployeeRow | null;
   departments: Department[];
   onDone: () => void;
+  onChanged: () => void;
   onCancel: () => void;
 };
 
-export function EmployeeForm({ employee, departments, onDone, onCancel }: Props) {
+export function EmployeeForm({ employee, departments, onDone, onChanged, onCancel }: Props) {
   const { t } = useTranslation();
   const { employee: me, isOwner } = useAuth();
   const [form, setForm] = useState({
@@ -34,6 +36,8 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
 
   const isSelf = employee?.id === me?.id;
   const canEdit = isOwner || employee?.role !== 'owner';
+  // Codes von Managern und Inhabern vergibt nur der Inhaber (prüft auch der Server)
+  const canSetCode = isOwner || isSelf || employee?.role === 'employee';
   const roles: Role[] = isOwner ? ['employee', 'manager', 'owner'] : ['employee', 'manager'];
 
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) => setForm((f) => ({ ...f, [k]: v }));
@@ -164,6 +168,7 @@ export function EmployeeForm({ employee, departments, onDone, onCancel }: Props)
             <span>{t('admin.grantNow')}</span>
           </label>
         )}
+        {employee && canSetCode && <LoginCode employee={employee} onChanged={onChanged} />}
         {employee && !employee.access_enabled && (
           <div className="notice info">
             {t('admin.notReleasedText')}

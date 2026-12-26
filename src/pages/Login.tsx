@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supabase, isConfigured } from '../lib/supabase';
+import { callFunction, supabase, isConfigured } from '../lib/supabase';
 import { formatPhone, normalizePhone } from '../../supabase/functions/_shared/phone.ts';
+import { formatLoginCode, LOGIN_CODE_LENGTH } from '../../supabase/functions/_shared/login-code.ts';
 import { LanguagePicker } from '../components/LanguagePicker';
 
 function errorKey(err: { status?: number; message?: string; code?: string }): string {
@@ -13,11 +14,20 @@ function errorKey(err: { status?: number; message?: string; code?: string }): st
   return 'app.error';
 }
 
+// Antworten der Server-Funktion "login-code"
+const FIXED_ERRORS: Record<string, string> = {
+  wrong: 'login.fixedWrong',
+  locked: 'login.fixedLocked',
+  not_released: 'login.notReleased',
+  phone_invalid: 'login.phoneInvalid',
+};
+
 export function Login() {
   const { t } = useTranslation();
   const [phoneInput, setPhoneInput] = useState('');
   const [phone, setPhone] = useState<string | null>(null);
   const [code, setCode] = useState('');
+  const [fixed, setFixed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -46,6 +56,35 @@ export function Login() {
     }
   }
 
+  async function signInFixed(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    const normalized = normalizePhone(phoneInput);
+    if (!normalized) return setError('login.phoneInvalid');
+    setBusy(true);
+    try {
+      const tokens = await callFunction<{ access_token: string; refresh_token: string }>('login-code', { phone: normalized, code });
+      const { error } = await supabase.auth.setSession(tokens);
+      if (error) throw error;
+    } catch (err) {
+      setError(FIXED_ERRORS[(err as Error).message] ?? 'app.error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Zwischen SMS-Code und festem Code wechseln, die Nummer bleibt stehen
+  function switchTo(toFixed: boolean) {
+    setFixed(toFixed);
+    setPhone(null);
+    setCode('');
+    setError(null);
+  }
+
+  const fixedButton = (
+    <button type="button" className="btn ghost" onClick={() => switchTo(true)}>{t('login.useFixed')}</button>
+  );
+
   return (
     <>
       <section className="hero">
@@ -61,7 +100,41 @@ export function Login() {
         {!isConfigured && <div className="notice error">{t('app.notConfigured')}</div>}
         {error && <div className="notice error" role="alert">{t(error)}</div>}
 
-        {!phone ? (
+        {fixed ? (
+          <form onSubmit={signInFixed} className="card">
+            <label className="field">
+              <span>{t('login.phoneLabel')}</span>
+              <input
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="0170 1234567"
+                value={phoneInput}
+                onChange={(e) => setPhoneInput(e.target.value)}
+                autoFocus={!phoneInput}
+              />
+            </label>
+            <label className="field">
+              <span>{t('login.fixedLabel')}</span>
+              <input
+                className="code long"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={formatLoginCode(code)}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, LOGIN_CODE_LENGTH))}
+                autoFocus={Boolean(phoneInput)}
+              />
+            </label>
+            <p className="muted">{t('login.fixedHint')}</p>
+            <div className="stack">
+              <button className="btn" disabled={busy || !phoneInput.trim() || code.length < LOGIN_CODE_LENGTH}>
+                {busy ? t('app.loading') : t('login.confirm')}
+              </button>
+              <button type="button" className="btn ghost" onClick={() => switchTo(false)}>{t('login.useSms')}</button>
+            </div>
+          </form>
+        ) : !phone ? (
           <form onSubmit={sendCode} className="card">
             <label className="field">
               <span>{t('login.phoneLabel')}</span>
@@ -76,9 +149,12 @@ export function Login() {
               />
             </label>
             <p className="muted">{t('login.phoneHint')}</p>
-            <button className="btn" disabled={busy || !phoneInput.trim()}>
-              {busy ? t('app.loading') : t('login.sendCode')}
-            </button>
+            <div className="stack">
+              <button className="btn" disabled={busy || !phoneInput.trim()}>
+                {busy ? t('app.loading') : t('login.sendCode')}
+              </button>
+              {fixedButton}
+            </div>
           </form>
         ) : (
           <form onSubmit={verify} className="card">
@@ -106,6 +182,7 @@ export function Login() {
               <button type="button" className="btn ghost" onClick={() => sendCode()} disabled={busy}>
                 {t('login.resend')}
               </button>
+              {fixedButton}
               <button
                 type="button"
                 className="btn ghost"

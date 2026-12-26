@@ -22,3 +22,6 @@ verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
 
 [functions.translate]
 verify_jwt = false  # Die Funktion prüft die Anmeldung selbst
+
+[functions.login-code]
+verify_jwt = false  # Anmeldung mit festem Code, hier ist noch niemand angemeldet

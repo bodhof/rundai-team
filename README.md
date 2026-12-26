@@ -7,6 +7,7 @@ Team-App des Bodenmaiser Hof (ersetzt Connecteam). Installierbare Web-App (PWA) 
 ## Stand
 
 - Anmeldung per SMS-Code (Supabase Phone Auth, keine Selbstregistrierung)
+- Ersatzweise Anmeldung mit Handynummer und festem Code (8 Ziffern, nur als bcrypt-Prüfwert gespeichert, Sperre nach Fehlversuchen)
 - Mitarbeitende, Abteilungen (mehrfach möglich), Rollen (`employee`, `manager`, `owner`), Sperren
 - Import der Mitarbeiterliste aus Connecteam (Vorschau und Übernahme)
 - Web Push mit selbst einstellbaren Ruhezeiten (Zeitzone Europe/Berlin)
@@ -31,6 +32,7 @@ supabase/
   migrations/            Datenbank mit Zugriffsregeln (RLS)
   functions/
     admin-employees/     Mitarbeitende anlegen, ändern, sperren (Manager/Inhaber)
+    login-code/          Anmeldung mit festem Code, ohne vorherige Anmeldung erreichbar
     import-connecteam/   Import aus Connecteam (Inhaber)
     send-push/           Push senden (Test, Ankündigung), beachtet Ruhezeiten
     notify/              Benachrichtigung zu neuer Nachricht, Aufgabe, Schulung
@@ -61,7 +63,7 @@ npx supabase db push
 npx web-push generate-vapid-keys            # einmalig
 npx supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:...
 npx supabase secrets set CONNECTEAM_API_KEY=...          # nur für den Import
-npx supabase functions deploy admin-employees import-connecteam send-push
+npx supabase functions deploy
 ```
 
 Im Dashboard: Phone-Provider (SMS-Dienst) aktivieren und „Allow new users to sign up“ ausschalten.
