@@ -90,8 +90,9 @@ Ab dann wird automatisch übersetzt. Jede Übersetzung wird gespeichert, deshalb
 - **Neue Person:** Verwaltung → Mitarbeitende → „Person hinzufügen“. Vorname und Handynummer reichen. Die Person öffnet dann den Link zur App und meldet sich mit ihrer Nummer an.
 - **Person verlässt das Haus oder verliert das Handy:** Person antippen → „Zugang sperren“. Das wirkt sofort.
 - **Neue Nummer:** Person antippen, Nummer ändern, speichern. Die Anmeldung läuft dann über die neue Nummer.
+- **Benachrichtigungen nur im Dienst:** Im Profil „Nur wenn ich im Dienst bin“ wählen und bei Arbeitsbeginn auf der Startseite „Im Dienst“ einschalten. Wer das Einschalten vergisst, bekommt nichts aufs Handy.
 - **Abteilungen ändern:** Verwaltung → Abteilungen.
-- **Jemand bekommt keine Benachrichtigungen:** Im Profil der Person prüfen lassen, ob „Benachrichtigungen erhalten“ an ist, ob gerade Ruhezeit ist und ob die Testnachricht ankommt. Auf dem iPhone funktionieren Benachrichtigungen nur, wenn die App auf dem Home-Bildschirm liegt (ab iOS 16.4).
+- **Jemand bekommt keine Benachrichtigungen:** Im Profil der Person prüfen lassen, ob „Benachrichtigungen erhalten“ an ist, ob „Nur wenn ich im Dienst bin“ gewählt ist, ob gerade Ruhezeit ist und ob die Testnachricht ankommt. Auf dem iPhone funktionieren Benachrichtigungen nur, wenn die App auf dem Home-Bildschirm liegt (ab iOS 16.4).
 
 ## Hinweise für iPhone und Android
 
@@ -102,5 +103,7 @@ Ab dann wird automatisch übersetzt. Jede Übersetzung wird gespeichert, deshalb
 
 - Alle Daten liegen bei Supabase in Frankfurt.
 - Die App fragt keinen Standort und keine Kontakte ab.
-- Kolleginnen und Kollegen sehen untereinander nur Namen und Abteilungen, keine Handynummern oder E-Mail-Adressen. Diese sehen nur Manager und Inhaber.
+- Im Team-Adressbuch sehen Kolleginnen und Kollegen Name, Abteilung und Funktion, außerdem Handynummer, E-Mail-Adresse und „Zuletzt online“. Nummer und E-Mail sowie „Zuletzt online“ kann jede Person im Profil ausblenden; Manager und Inhaber sehen sie immer.
+- „Zuletzt online“ heißt nur, dass die App geöffnet war. Gespeichert wird allein der letzte Zeitpunkt, kein Verlauf. Es ist keine Arbeitszeiterfassung.
+- „Im Dienst“ schaltet jede Person selbst auf der Startseite ein und aus. Alle im Team sehen es. Nach 12 Stunden endet es von selbst. Auch hier wird kein Verlauf gespeichert.
 - Mit Supabase und dem SMS-Dienst schließt ihr je einen Auftragsverarbeitungsvertrag ab.

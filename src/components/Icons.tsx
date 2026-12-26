@@ -109,3 +109,6 @@ export const BookIcon = () => (
 export const FolderIcon = () => (
   <svg viewBox="0 0 24 24" {...base} aria-hidden><path d="M3.5 6.5a1.5 1.5 0 011.5-1.5h4l2 2.5h8a1.5 1.5 0 011.5 1.5v8.5a1.5 1.5 0 01-1.5 1.5H5a1.5 1.5 0 01-1.5-1.5z" /></svg>
 );
+export const BriefcaseIcon = () => (
+  <svg viewBox="0 0 24 24" {...base} aria-hidden width="22" height="22"><rect x="3.5" y="7.5" width="17" height="12" rx="2" /><path d="M9 7.5V6a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 6v1.5M3.5 12.5h17" /></svg>
+);

@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../lib/auth';
 import { useUnread } from '../lib/unread';
+import { reportOnline, useWhileVisible } from '../lib/presence';
 import { AdminIcon, BookIcon, ChatIcon, HomeIcon, ProfileIcon, SettingsIcon, TasksIcon, TeamIcon, TrainingIcon } from './Icons';
 import { Wordmark } from './Wordmark';
 import { Avatar } from './Avatar';
@@ -13,6 +14,7 @@ export function Layout() {
   const { unread } = useUnread();
   const { pathname } = useLocation();
   const [online, setOnline] = useState(navigator.onLine);
+  useWhileVisible(reportOnline);
 
   useEffect(() => {
     const on = () => setOnline(true);

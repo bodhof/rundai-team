@@ -434,6 +434,9 @@ input.bare:focus { outline: none; }
 .person .title { font-weight: 600; }
 .phone-number { font-variant-numeric: tabular-nums; }
 html[dir='rtl'] .phone-number { text-align: right; }
+.duty-chip { margin: 2px 0; padding: 2px 9px; font-size: .78rem; }
+.last-seen.online { color: var(--ok); font-weight: 600; }
+.last-seen.online::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-inline-end: 6px; }
 .person-actions { display: flex; gap: 6px; flex-shrink: 0; }
 .round-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #f3eee6; color: var(--ink); cursor: pointer; text-decoration: none; }
 .round-btn svg { width: 19px; height: 19px; }
@@ -455,7 +458,8 @@ html[dir='rtl'] .phone-number { text-align: right; }
 .notify-switch .small a { color: var(--terracotta-dark); white-space: nowrap; }
 .notify-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
 .notify-switch.on .notify-icon { background: #e3efdf; color: var(--ok); }
-.notify-switch.off .notify-icon { background: #f8e7e2; color: var(--danger); }
+.notify-switch.duty.off .notify-icon { background: var(--cream-dark); color: var(--ink-soft); }
+.notify-switch.off:not(.duty) .notify-icon { background: #f8e7e2; color: var(--danger); }
 .switch { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 0; background: #d8d1c4; cursor: pointer; flex-shrink: 0; padding: 0; transition: background .2s ease; }
 .switch span { position: absolute; top: 3px; inset-inline-start: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: inset-inline-start .2s ease; }
 .switch.on { background: var(--ok); }
