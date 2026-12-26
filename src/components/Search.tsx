@@ -8,9 +8,10 @@ import { attachmentLabel, channelTitle } from '../lib/chat';
 import { ChannelAvatar } from './ChannelAvatar';
 import { DocBadge } from './DocBadge';
 import { CheckCircle, SearchIcon, TrainingIcon } from './Icons';
+import { PersonCard } from './PersonCard';
 import { Translated } from './Translated';
 
-const NAV_KEY: Record<Area, string> = { chats: 'nav.chat', tasks: 'nav.tasks', courses: 'nav.training', documents: 'nav.knowledge' };
+const NAV_KEY: Record<Area, string> = { people: 'nav.team', chats: 'nav.chat', tasks: 'nav.tasks', courses: 'nav.training', documents: 'nav.knowledge' };
 const PER_AREA = 5;
 const PAGE = 30;
 
@@ -76,6 +77,7 @@ function Results({ query, areas, onArea }: { query: string; areas: readonly Area
   if (!found.length) return <p className="muted center" role="status">{t('search.none')}</p>;
 
   const rows: Record<Area, () => ReactNode> = {
+    people: () => hits.people?.map((h) => <PersonCard key={h.id} p={h} departments={h.departments} />),
     chats: () => hits.chats?.map((h) => <ChatRow key={h.message_id ?? h.channel_id} h={h} query={query} />),
     tasks: () => hits.tasks?.map((h) => <TaskRow key={h.id} h={h} query={query} />),
     courses: () => hits.courses?.map((h) => <CourseRow key={h.id} h={h} query={query} />),
@@ -86,7 +88,7 @@ function Results({ query, areas, onArea }: { query: string; areas: readonly Area
       {found.map((a) => (
         <section key={a}>
           {!single && <h2 className="section-label">{t(NAV_KEY[a])}</h2>}
-          <div className="list">{rows[a]()}</div>
+          <div className={a === 'people' ? 'people-grid' : 'list'}>{rows[a]()}</div>
           {more[a] && !single && onArea && (
             <button className="btn ghost small" onClick={() => onArea(a)}>{t('search.allIn', { area: t(NAV_KEY[a]) })}</button>
           )}

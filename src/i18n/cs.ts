@@ -93,7 +93,7 @@ const cs: Pack = {
   },
   search: {
     title: 'Hledání', everywhere: 'Hledat všude', inChats: 'Hledat v chatech', inTasks: 'Hledat v úkolech', inCourses: 'Hledat ve školeních', everything: 'Vše',
-    intro: 'Prohledá tvoje chaty, úkoly, školení a znalostní databázi.', tooShort: 'Zadej alespoň dvě písmena.',
+    intro: 'Prohledá tým, tvoje chaty, úkoly, školení a znalostní databázi.', tooShort: 'Zadej alespoň dvě písmena.',
     none: 'Nic nenalezeno.', more: 'Zobrazit další', allIn: 'Všechny výsledky v části „{{area}}“',
   },
   kb: {

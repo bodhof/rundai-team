@@ -93,7 +93,7 @@ const hu: Pack = {
   },
   search: {
     title: 'Keresés', everywhere: 'Keresés mindenhol', inChats: 'Keresés a chatekben', inTasks: 'Keresés a feladatokban', inCourses: 'Keresés a képzésekben', everything: 'Minden',
-    intro: 'Keres a chatjeidben, feladataidban, képzéseidben és a tudásbázisban.', tooShort: 'Írj be legalább két betűt.',
+    intro: 'Keres a csapatban, a chatjeidben, feladataidban, képzéseidben és a tudásbázisban.', tooShort: 'Írj be legalább két betűt.',
     none: 'Nincs találat.', more: 'Több megjelenítése', allIn: 'Összes találat itt: „{{area}}”',
   },
   kb: {

@@ -94,7 +94,7 @@ const sq: Pack = {
   },
   search: {
     title: 'Kërkimi', everywhere: 'Kërko kudo', inChats: 'Kërko në biseda', inTasks: 'Kërko në detyra', inCourses: 'Kërko në trajnime', everything: 'Të gjitha',
-    intro: 'Kërkon në bisedat, detyrat, trajnimet e tua dhe në bazën e njohurive.', tooShort: 'Shkruaj të paktën dy shkronja.',
+    intro: 'Kërkon në ekip, në bisedat, detyrat, trajnimet e tua dhe në bazën e njohurive.', tooShort: 'Shkruaj të paktën dy shkronja.',
     none: 'Nuk u gjet asgjë.', more: 'Shfaq më shumë', allIn: 'Të gjitha rezultatet te “{{area}}”',
   },
   kb: {
